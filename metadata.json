@@ -1,0 +1,8 @@
+{
+  "name": "Remix NIEVE Learnings",
+  "description": "Scalable modern educational web application foundation for NIEVE Learnings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

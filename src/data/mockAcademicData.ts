@@ -1,0 +1,270 @@
+import { Grade, Subject, Chapter, Topic, Lesson, Stream } from '../types/academic';
+import { BoardType } from '../context/UserPreferencesContext';
+import { buildStableChapterId } from '../utils/academicValidation';
+import { cgbseClass10Subjects, cgbseClass10Chapters } from './cgbseClass10Data';
+import { cgbseClass1Subjects, cgbseClass1Chapters } from './cgbseClass1Data';
+import { cgbseClass2Subjects, cgbseClass2Chapters } from './cgbseClass2Data';
+import { cgbseClass3Subjects, cgbseClass3Chapters } from './cgbseClass3Data';
+import { cgbseClass4Subjects, cgbseClass4Chapters } from './cgbseClass4Data';
+import { cgbseClass5Subjects, cgbseClass5Chapters } from './cgbseClass5Data';
+import { cgbseClass6Subjects, cgbseClass6Chapters } from './cgbseClass6Data';
+import { cgbseClass7Subjects, cgbseClass7Chapters } from './cgbseClass7Data';
+import { cgbseClass8Subjects, cgbseClass8Chapters } from './cgbseClass8Data';
+import { cgbseClass9Subjects, cgbseClass9Chapters } from './cgbseClass9Data';
+import { cgbseClass11ScienceSubjects, cgbseClass11Chapters } from './cgbseClass11Data';
+import { cgbseClass12ScienceSubjects, cgbseClass12Chapters } from './cgbseClass12Data';
+
+export const mockGrades: Grade[] = [
+  // Primary
+  { id: 'g1', name: 'Class 1', description: 'Foundational learning and basic skills', level: 1, group: 'primary' },
+  { id: 'g2', name: 'Class 2', description: 'Early childhood education', level: 2, group: 'primary' },
+  { id: 'g3', name: 'Class 3', description: 'Primary cognitive development', level: 3, group: 'primary' },
+  { id: 'g4', name: 'Class 4', description: 'Basic sciences and arithmetic', level: 4, group: 'primary' },
+  { id: 'g5', name: 'Class 5', description: 'Transition to middle school concepts', level: 5, group: 'primary' },
+  // Middle
+  { id: 'g6', name: 'Class 6', description: 'Introduction to distinct sciences', level: 6, group: 'middle' },
+  { id: 'g7', name: 'Class 7', description: 'Intermediate middle school', level: 7, group: 'middle' },
+  { id: 'g8', name: 'Class 8', description: 'Pre-secondary foundational concepts', level: 8, group: 'middle' },
+  // Secondary
+  { id: 'g9', name: 'Class 9', description: 'Secondary foundation', level: 9, group: 'secondary' },
+  { id: 'g10', name: 'Class 10', description: 'Secondary board examination year', level: 10, group: 'secondary' },
+  // Higher Secondary
+  { id: 'g11', name: 'Class 11', description: 'Higher secondary stream selection', level: 11, group: 'higher-secondary' },
+  { id: 'g12', name: 'Class 12', description: 'Higher secondary board examination year', level: 12, group: 'higher-secondary' },
+];
+
+const CGBSE_SUBJECTS_BY_GRADE: Record<string, Subject[]> = {
+  g1: cgbseClass1Subjects,
+  g2: cgbseClass2Subjects,
+  g3: cgbseClass3Subjects,
+  g4: cgbseClass4Subjects,
+  g5: cgbseClass5Subjects,
+  g6: cgbseClass6Subjects,
+  g7: cgbseClass7Subjects,
+  g8: cgbseClass8Subjects,
+  g9: cgbseClass9Subjects,
+  g10: cgbseClass10Subjects,
+};
+
+const CGBSE_CHAPTERS_BY_SUBJECT: Record<string, string[]> = {
+  ...cgbseClass1Chapters,
+  ...cgbseClass2Chapters,
+  ...cgbseClass3Chapters,
+  ...cgbseClass4Chapters,
+  ...cgbseClass5Chapters,
+  ...cgbseClass6Chapters,
+  ...cgbseClass7Chapters,
+  ...cgbseClass8Chapters,
+  ...cgbseClass9Chapters,
+  ...cgbseClass10Chapters,
+  ...cgbseClass11Chapters,
+  ...cgbseClass12Chapters,
+};
+
+const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
+  'cgbse-g10-hin-c1': [
+    {
+      id: 'cgbse-g10-hin-c1-t1',
+      chapterId: 'cgbse-g10-hin-c1',
+      name: 'अभ्यास के प्रश्न — पाठ से',
+      description: 'पाठ्यपुस्तक अभ्यास के प्रश्न एवं उत्तर संरचना',
+      order: 1,
+      durationMinutes: 20,
+      type: 'reading',
+    },
+    {
+      id: 'cgbse-g10-hin-c1-t2',
+      chapterId: 'cgbse-g10-hin-c1',
+      name: 'पाठ से आगे',
+      description: 'चिंतन एवं पाठ से आगे के प्रश्न एवं उत्तर संरचना',
+      order: 2,
+      durationMinutes: 15,
+      type: 'reading',
+    },
+    {
+      id: 'cgbse-g10-hin-c1-t3',
+      chapterId: 'cgbse-g10-hin-c1',
+      name: 'भाषा के बारे में',
+      description: 'व्याकरण एवं भाषा-बोध के प्रश्न एवं उत्तर संरचना',
+      order: 3,
+      durationMinutes: 15,
+      type: 'reading',
+    },
+    {
+      id: 'cgbse-g10-hin-c1-t4',
+      chapterId: 'cgbse-g10-hin-c1',
+      name: 'परियोजना कार्य',
+      description: 'परियोजना एवं गतिविधि संबंधी कार्य संरचना',
+      order: 4,
+      durationMinutes: 10,
+      type: 'interactive',
+    },
+  ],
+  'cgbse-g10-math-c1': [
+    {
+      id: 'cgbse-g10-math-c1-ex1',
+      chapterId: 'cgbse-g10-math-c1',
+      name: 'Exercise 1',
+      description: 'Practice problems, definitions, and questions for Exercise 1.',
+      order: 1,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c1-ex2',
+      chapterId: 'cgbse-g10-math-c1',
+      name: 'Exercise 2',
+      description: 'Practice problems, algebraic operations, and questions for Exercise 2.',
+      order: 2,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c1-ex3',
+      chapterId: 'cgbse-g10-math-c1',
+      name: 'Exercise 3',
+      description: 'Practice problems, factor theorem, and questions for Exercise 3.',
+      order: 3,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c1-ex4',
+      chapterId: 'cgbse-g10-math-c1',
+      name: 'Exercise 4',
+      description: 'Practice problems, remainder theorem, and questions for Exercise 4.',
+      order: 4,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+  ],
+};
+
+// Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
+const CBSE_SUBJECTS_BY_GRADE: Record<string, Subject[]> = {};
+const CBSE_CHAPTERS_BY_SUBJECT: Record<string, string[]> = {};
+const CBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {};
+
+export const fetchGrades = async (board: BoardType): Promise<Grade[]> => {
+  return new Promise((resolve) =>
+    setTimeout(() => resolve(mockGrades.map((g) => ({ ...g, id: `${board}-${g.id}` }))), 300)
+  );
+};
+
+export const fetchSubjectsByGrade = async (
+  gradeId: string,
+  board: BoardType,
+  stream?: Stream
+): Promise<Subject[]> => {
+  return new Promise((resolve) =>
+    setTimeout(() => {
+      if (!gradeId.startsWith(`${board}-`)) {
+        return resolve([]);
+      }
+
+      const originalGradeId = gradeId.replace(/^cgbse-|^cbse-/, '');
+      const grade = mockGrades.find((g) => g.id === originalGradeId);
+      if (!grade) return resolve([]);
+
+      if (board === 'cbse') {
+        const cbseKey = stream ? `${originalGradeId}-${stream}` : originalGradeId;
+        return resolve(CBSE_SUBJECTS_BY_GRADE[cbseKey] ?? []);
+      }
+
+      if (originalGradeId === 'g11') {
+        return resolve(stream === 'science' ? cgbseClass11ScienceSubjects : []);
+      }
+
+      if (originalGradeId === 'g12') {
+        return resolve(stream === 'science' ? cgbseClass12ScienceSubjects : []);
+      }
+
+      return resolve(CGBSE_SUBJECTS_BY_GRADE[originalGradeId] ?? []);
+    }, 300)
+  );
+};
+
+export const fetchChaptersBySubject = async (
+  subjectId: string,
+  _subjectName: string,
+  board: BoardType,
+  _totalChapters: number = 0
+): Promise<Chapter[]> => {
+  return new Promise((resolve) =>
+    setTimeout(() => {
+      if (!subjectId.startsWith(`${board}-`)) {
+        return resolve([]);
+      }
+
+      const chapterRegistry =
+        board === 'cgbse' ? CGBSE_CHAPTERS_BY_SUBJECT : CBSE_CHAPTERS_BY_SUBJECT;
+      const topicRegistry =
+        board === 'cgbse' ? CGBSE_TOPICS_BY_CHAPTER : CBSE_TOPICS_BY_CHAPTER;
+
+      const chapterNames = chapterRegistry[subjectId];
+      if (!chapterNames || chapterNames.length === 0) {
+        return resolve([]);
+      }
+
+      const chapters: Chapter[] = chapterNames.map((name, i) => {
+        const id = buildStableChapterId(subjectId, name);
+        const isHinCh1 = id === 'cgbse-g10-hin-c1';
+        const isMathCh1 = id === 'cgbse-g10-math-c1';
+        const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
+
+        return {
+          id,
+          subjectId,
+          name,
+          description: isHinCh1
+            ? 'कवि: केदारनाथ अग्रवाल'
+            : isMathCh1
+            ? 'Polynomials concept modules and 4 chapter exercises.'
+            : `Learn about ${name}.`,
+          order: i + 1,
+          totalTopics: authoredTopicsCount,
+        };
+      });
+
+      return resolve(chapters);
+    }, 300)
+  );
+};
+
+export const fetchTopicsByChapter = async (
+  chapterId: string,
+  _chapterName: string,
+  board: BoardType,
+  _totalTopics: number = 0
+): Promise<Topic[]> => {
+  return new Promise((resolve) =>
+    setTimeout(() => {
+      if (!chapterId.startsWith(`${board}-`)) {
+        return resolve([]);
+      }
+
+      const topicRegistry =
+        board === 'cgbse' ? CGBSE_TOPICS_BY_CHAPTER : CBSE_TOPICS_BY_CHAPTER;
+
+      return resolve(topicRegistry[chapterId] ?? []);
+    }, 300)
+  );
+};
+
+export const fetchLessonByTopic = async (
+  topicId: string,
+  _topicName: string,
+  board: BoardType
+): Promise<Lesson | null> => {
+  return new Promise((resolve) =>
+    setTimeout(() => {
+      if (!topicId.startsWith(`${board}-`)) {
+        return resolve(null);
+      }
+
+      // No generic cross-board placeholder lessons; return null until authored lesson exists
+      return resolve(null);
+    }, 300)
+  );
+};
+

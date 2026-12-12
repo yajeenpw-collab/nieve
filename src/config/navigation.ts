@@ -95,6 +95,37 @@ export const NAV_GROUP_LABELS: Record<string, string> = {
   tools: 'Intelligence & Account',
 };
 
+export interface DrawerNavGroup {
+  id: 'learn' | 'practice-ai';
+  label: string;
+  items: Array<{
+    id: SectionId;
+    label: string;
+    iconName: string;
+    badge?: string;
+  }>;
+}
+
+export const DRAWER_NAV_GROUPS: DrawerNavGroup[] = [
+  {
+    id: 'learn',
+    label: 'LEARN',
+    items: [
+      { id: 'home', label: 'Home', iconName: 'LayoutDashboard' },
+      { id: 'classes', label: 'Classes', iconName: 'GraduationCap' },
+    ],
+  },
+  {
+    id: 'practice-ai',
+    label: 'PRACTICE & AI',
+    items: [
+      { id: 'practice', label: 'Practice', iconName: 'Flame', badge: 'Soon' },
+      { id: 'tests', label: 'Tests', iconName: 'Award', badge: 'Soon' },
+      { id: 'nieve-ai', label: 'NIEVE AI', iconName: 'Sparkles', badge: 'Soon' },
+    ],
+  },
+];
+
 export const SECTION_ARCHITECTURES: Record<SectionId, SectionArchitecture> = {
   home: {
     id: 'home',

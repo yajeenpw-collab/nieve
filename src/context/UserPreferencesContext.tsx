@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useState } from 'react';
 import { Grade } from '../types/academic';
 import { isValidGrade } from '../utils/academicValidation';
 
@@ -55,7 +55,7 @@ export const UserPreferencesProvider: React.FC<{ children: React.ReactNode }> = 
 
   const [myClass, setMyClassState] = useState<Grade | null>(() => readPersistedMyClass(board));
 
-  const setMyClass = (grade: Grade | null) => {
+  const setMyClass = useCallback((grade: Grade | null) => {
     const validGrade = grade && isValidGrade(grade) && grade.id.startsWith(`${board}-`) ? grade : null;
     setMyClassState(validGrade);
     try {
@@ -68,9 +68,9 @@ export const UserPreferencesProvider: React.FC<{ children: React.ReactNode }> = 
     } catch {
       // Ignore storage quota or private-mode errors
     }
-  };
+  }, [board]);
 
-  const setBoard = (newBoard: BoardType) => {
+  const setBoard = useCallback((newBoard: BoardType) => {
     setBoardState(newBoard);
     setMyClassState(readPersistedMyClass(newBoard));
     try {
@@ -78,7 +78,7 @@ export const UserPreferencesProvider: React.FC<{ children: React.ReactNode }> = 
     } catch {
       // Ignore storage quota or private-mode errors
     }
-  };
+  }, []);
 
   return (
     <UserPreferencesContext.Provider value={{ myClass, setMyClass, board, setBoard }}>

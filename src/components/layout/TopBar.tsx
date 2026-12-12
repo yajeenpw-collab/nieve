@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Menu, Search, Bell, Sparkles, SlidersHorizontal, ArrowUpRight, GraduationCap } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, Search, Bell, Sparkles, ArrowUpRight, GraduationCap } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useUserPreferences } from '../../context/UserPreferencesContext';
 import { useClassesState } from '../../views/classes/ClassesStateContext';
@@ -26,90 +26,108 @@ export const TopBar: React.FC = () => {
   const [quickSearchInput, setQuickSearchInput] = useState('');
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const filteredSections = NAVIGATION_ITEMS.filter(
     (item) =>
       item.label.toLowerCase().includes(quickSearchInput.toLowerCase()) ||
       item.description.toLowerCase().includes(quickSearchInput.toLowerCase())
   );
 
+  const isClassesSection = activeSection === 'classes';
+
   return (
     <>
       <header
         id="app-topbar"
-        className="h-16 border-b border-slate-200/90 bg-white/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 transition-all"
+        className="h-14 sm:h-16 border-b border-slate-200/90 bg-white/95 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30 transition-all"
       >
-        {/* Left Side: Mobile Menu Button & Breadcrumbs */}
-        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        {/* Left Side: Mobile Menu Button & Single Section Context */}
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            className="lg:hidden p-2 -ml-1 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
             aria-label="Open mobile menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <div className="hidden sm:block">
-            <Breadcrumbs items={breadcrumbs} onNavigate={setActiveSection} />
+          <div className="hidden sm:flex items-center min-w-0">
+            {isClassesSection ? (
+              <span className="text-sm font-bold text-slate-900 tracking-tight whitespace-nowrap">
+                Classes
+              </span>
+            ) : (
+              <Breadcrumbs items={breadcrumbs} onNavigate={setActiveSection} />
+            )}
           </div>
 
-          <div className="sm:hidden flex items-center gap-2">
+          <div className="sm:hidden flex items-center min-w-0">
             <span className="font-bold text-sm text-slate-900 truncate">
               {currentSectionMeta.label}
             </span>
-            {currentSectionMeta.badge && (
-              <Badge variant={currentSectionMeta.badgeVariant || 'brand'} size="sm">
-                {currentSectionMeta.badge}
-              </Badge>
-            )}
           </div>
         </div>
 
         {/* Right Side: Global Search Trigger, Quick Actions, Profile Preview */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Quick Search Trigger */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 text-slate-600 hover:text-slate-700 text-xs transition-colors shadow-2xs"
+            className="flex items-center justify-center gap-2 px-2.5 sm:px-3 py-1.5 min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 text-slate-600 hover:text-slate-700 text-xs transition-colors shadow-2xs shrink-0 whitespace-nowrap"
             title="Search sections and tools (Ctrl + K)"
+            aria-label="Search modules"
           >
-            <Search className="w-3.5 h-3.5 text-slate-600" />
+            <Search className="w-3.5 h-3.5 text-slate-600 shrink-0" />
             <span className="hidden md:inline text-slate-600">Search modules...</span>
             <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-200 rounded text-slate-600">
               ⌘K
             </kbd>
           </button>
 
-          {/* Quick Jump to NIEVE AI trigger (Design preview) */}
+          {/* Quick Jump to NIEVE AI trigger */}
           <Button
             variant={activeSection === 'nieve-ai' ? 'primary' : 'subtle'}
             size="sm"
-            leftIcon={<Sparkles className="w-3.5 h-3.5" />}
+            leftIcon={<Sparkles className="w-3.5 h-3.5 shrink-0" />}
             onClick={() => setActiveSection('nieve-ai')}
-            className="hidden sm:inline-flex"
+            className="inline-flex whitespace-nowrap shrink-0 px-2.5 sm:px-3"
           >
             NIEVE AI
           </Button>
 
+          {/* Desktop/Tablet My Class quick-access pill (mobile renders cleanly beside board switcher) */}
           {myClass && (
-            <Button
-              variant="subtle"
-              size="sm"
-              leftIcon={<GraduationCap className="w-3.5 h-3.5" />}
-              onClick={() => {
-                resetToGrade();
-                setSelectedGrade(myClass);
-                setActiveSection('classes');
-              }}
-              className="hidden sm:inline-flex"
-            >
-              {myClass.name}
-            </Button>
+            <div className="hidden sm:flex shrink-0">
+              <Button
+                variant="subtle"
+                size="sm"
+                leftIcon={<GraduationCap className="w-3.5 h-3.5 shrink-0" />}
+                onClick={() => {
+                  resetToGrade();
+                  setSelectedGrade(myClass);
+                  setActiveSection('classes');
+                }}
+                className="whitespace-nowrap shrink-0"
+              >
+                {myClass.name}
+              </Button>
+            </div>
           )}
 
-          {/* Notification Trigger Placeholder */}
+          {/* Notification Trigger */}
           <button
             onClick={() => setNotificationsOpen(true)}
-            className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors relative"
+            className="hidden sm:inline-flex p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors relative shrink-0"
             title="System updates"
             aria-label="System notifications"
           >
@@ -120,15 +138,16 @@ export const TopBar: React.FC = () => {
           {/* User Profile trigger */}
           <button
             onClick={() => setActiveSection('profile')}
-            className="flex items-center gap-2 p-1 sm:px-2.5 sm:py-1 rounded-lg hover:bg-slate-100 transition-colors group"
+            className="flex items-center gap-2 p-1 sm:px-2.5 sm:py-1 rounded-lg hover:bg-slate-100 transition-colors group shrink-0"
             title="Go to Profile"
+            aria-label="Go to Profile"
           >
             <Avatar initials="NL" name="Student Learner" size="sm" status="online" />
             <div className="hidden xl:flex flex-col text-left leading-tight">
-              <span className="text-xs font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+              <span className="text-xs font-semibold text-slate-800 group-hover:text-blue-600 transition-colors whitespace-nowrap">
                 Learner Workspace
               </span>
-              <span className="text-[10px] text-slate-600">Foundation Mode</span>
+              <span className="text-[10px] text-slate-600 whitespace-nowrap">Student Account</span>
             </div>
           </button>
         </div>

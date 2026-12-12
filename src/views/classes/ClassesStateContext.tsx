@@ -1,6 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { Grade, Subject, Chapter, Topic, Lesson, Stream } from '../../types/academic';
-import { useUserPreferences } from '../../context/UserPreferencesContext';
+import { BoardType, useUserPreferences } from '../../context/UserPreferencesContext';
+
+export interface ClassesHistorySnapshot {
+  board: BoardType;
+  grade: Grade | null;
+  stream: Stream | null;
+  subject: Subject | null;
+  chapter: Chapter | null;
+  topic: Topic | null;
+}
 
 interface ClassesStateContextType {
   selectedGrade: Grade | null;
@@ -16,6 +25,7 @@ interface ClassesStateContextType {
   selectedLesson: Lesson | null;
   setSelectedLesson: (lesson: Lesson | null) => void;
   resetToGrade: () => void;
+  restoreSnapshot: (snapshot: ClassesHistorySnapshot) => void;
 }
 
 const ClassesStateContext = createContext<ClassesStateContextType | undefined>(undefined);
@@ -134,6 +144,21 @@ export const ClassesStateProvider: React.FC<{ children: React.ReactNode }> = ({ 
     setSelectedLessonState(null);
   }, []);
 
+  const restoreSnapshot = useCallback((snapshot: ClassesHistorySnapshot) => {
+    prevBoardRef.current = snapshot.board;
+    selectedGradeIdRef.current = snapshot.grade?.id ?? null;
+    selectedStreamRef.current = snapshot.stream;
+    selectedSubjectIdRef.current = snapshot.subject?.id ?? null;
+    selectedChapterIdRef.current = snapshot.chapter?.id ?? null;
+    selectedTopicIdRef.current = snapshot.topic?.id ?? null;
+    setSelectedGradeState(snapshot.grade);
+    setSelectedStreamState(snapshot.stream);
+    setSelectedSubjectState(snapshot.subject);
+    setSelectedChapterState(snapshot.chapter);
+    setSelectedTopicState(snapshot.topic);
+    setSelectedLessonState(null);
+  }, []);
+
   return (
     <ClassesStateContext.Provider
       value={{
@@ -150,6 +175,7 @@ export const ClassesStateProvider: React.FC<{ children: React.ReactNode }> = ({ 
         selectedLesson,
         setSelectedLesson,
         resetToGrade,
+        restoreSnapshot,
       }}
     >
       {children}

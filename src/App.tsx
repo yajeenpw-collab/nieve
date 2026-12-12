@@ -19,6 +19,7 @@ import { TestsView } from './views/TestsView';
 import { QuestionBankView } from './views/QuestionBankView';
 import { ProfileView } from './views/ProfileView';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { BrowserHistorySync } from './components/common/BrowserHistorySync';
 
 const SectionRenderer: React.FC = () => {
   const { activeSection, setActiveSection } = useNavigation();
@@ -63,6 +64,7 @@ export default function App() {
       <UserPreferencesProvider>
         <NavigationProvider>
           <ClassesStateProvider>
+            <BrowserHistorySync />
             <AppLayout>
               <SectionRenderer />
             </AppLayout>

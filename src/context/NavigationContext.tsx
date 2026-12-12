@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import React, { createContext, useCallback, useContext, useState, useMemo } from 'react';
 import { BreadcrumbItem, NavItem, SectionArchitecture, SectionId } from '../types';
 import { NAVIGATION_ITEMS, SECTION_ARCHITECTURES } from '../config/navigation';
 
@@ -25,15 +25,15 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const setActiveSection = (id: SectionId) => {
+  const setActiveSection = useCallback((id: SectionId) => {
     setActiveSectionState(id);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const toggleSidebar = () => {
+  const toggleSidebar = useCallback(() => {
     setSidebarCollapsed((prev) => !prev);
-  };
+  }, []);
 
   const currentSectionMeta = useMemo(() => {
     return (

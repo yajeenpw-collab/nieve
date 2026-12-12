@@ -1,16 +1,19 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, Layers } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GraduationCap, User } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
-import { NAVIGATION_ITEMS, NAV_GROUP_LABELS } from '../../config/navigation';
+import { useUserPreferences } from '../../context/UserPreferencesContext';
+import { DRAWER_NAV_GROUPS } from '../../config/navigation';
 import { BrandLogo } from '../brand/BrandLogo';
 import { NavIcon } from '../common/NavIcon';
 import { Badge } from '../ui/Badge';
-import { NavGroup, NavItem } from '../../types';
+import { formatBoardClassLabel } from '../../utils/homeProgress';
 
 export const Sidebar: React.FC = () => {
   const { activeSection, setActiveSection, sidebarCollapsed, toggleSidebar } = useNavigation();
+  const { board, myClass } = useUserPreferences();
 
-  const groups: NavGroup[] = ['core', 'academic', 'assessment', 'tools'];
+  const boardClassLabel = formatBoardClassLabel(board, myClass);
+  const isProfileActive = activeSection === 'profile';
 
   return (
     <aside
@@ -20,7 +23,7 @@ export const Sidebar: React.FC = () => {
       }`}
     >
       {/* Sidebar Header */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100">
+      <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100 shrink-0">
         <BrandLogo collapsed={sidebarCollapsed} size="md" />
         <button
           onClick={toggleSidebar}
@@ -37,85 +40,105 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {/* Navigation List */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
-        {groups.map((groupKey) => {
-          const items = NAVIGATION_ITEMS.filter((item) => item.group === groupKey);
-          if (items.length === 0) return null;
+      <div className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-6">
+        {DRAWER_NAV_GROUPS.map((group) => (
+          <div key={group.id} className="space-y-1">
+            {!sidebarCollapsed && (
+              <div className="px-3 pb-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  {group.label}
+                </span>
+              </div>
+            )}
 
-          return (
-            <div key={groupKey} className="space-y-1">
-              {!sidebarCollapsed && (
-                <div className="px-3 pb-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                    {NAV_GROUP_LABELS[groupKey]}
-                  </span>
-                </div>
-              )}
+            {group.items.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  id={`nav-item-${item.id}`}
+                  onClick={() => setActiveSection(item.id)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all group relative select-none ${
+                    isActive
+                      ? 'bg-blue-50/90 text-blue-700 font-semibold shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                  }`}
+                  title={sidebarCollapsed ? item.label : undefined}
+                >
+                  {isActive && (
+                    <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-blue-600 rounded-r-full" />
+                  )}
 
-              {items.map((item: NavItem) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    id={`nav-item-${item.id}`}
-                    onClick={() => setActiveSection(item.id)}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative select-none ${
+                  <NavIcon
+                    name={item.iconName}
+                    className={`w-4 h-4 shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-blue-50/90 text-blue-700 font-semibold shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                        ? 'text-blue-600'
+                        : 'text-slate-600 group-hover:text-slate-700'
                     }`}
-                    title={sidebarCollapsed ? item.label : undefined}
-                  >
-                    {/* Active accent pill on left border */}
-                    {isActive && (
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-blue-600 rounded-r-full" />
-                    )}
+                  />
 
-                    <NavIcon
-                      name={item.iconName}
-                      className={`w-4 h-4 shrink-0 transition-colors ${
-                        isActive
-                          ? 'text-blue-600'
-                          : 'text-slate-600 group-hover:text-slate-700'
-                      }`}
-                    />
-
-                    {!sidebarCollapsed && (
-                      <div className="flex items-center justify-between w-full overflow-hidden">
-                        <span className="truncate">{item.label}</span>
-                        {item.badge && (
-                          <Badge
-                            variant={item.badgeVariant || 'neutral'}
-                            size="sm"
-                            className="ml-2 scale-90 origin-right"
-                          >
-                            {item.badge}
-                          </Badge>
-                        )}
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          );
-        })}
+                  {!sidebarCollapsed && (
+                    <div className="flex items-center justify-between w-full overflow-hidden">
+                      <span className="truncate">{item.label}</span>
+                      {item.badge && (
+                        <Badge
+                          variant="neutral"
+                          size="sm"
+                          className="ml-2 scale-90 origin-right shrink-0"
+                        >
+                          {item.badge}
+                        </Badge>
+                      )}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </div>
 
-      {/* Footer Foundation Info */}
-      <div className="p-3 border-t border-slate-100 bg-slate-50/50">
+      {/* Student Active Board & Class Context Footer + Profile Link */}
+      <div className="p-3 border-t border-slate-100 bg-slate-50/60 shrink-0 space-y-2">
         {!sidebarCollapsed ? (
-          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-blue-50/60 border border-blue-100/80 text-blue-800">
-            <Layers className="w-4 h-4 text-blue-600 shrink-0" />
-            <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-bold truncate">Architecture Ready</span>
-              <span className="text-[10px] text-blue-700/80 truncate">Modular Foundation v1.0</span>
+          <>
+            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200/80">
+              <GraduationCap className="w-4 h-4 text-blue-600 shrink-0" />
+              <div className="flex flex-col min-w-0">
+                <span className="text-[11px] font-bold text-slate-900 truncate">
+                  {boardClassLabel}
+                </span>
+                <span className="text-[10px] text-slate-500 truncate">
+                  Active Curriculum
+                </span>
+              </div>
             </div>
-          </div>
+            <button
+              onClick={() => setActiveSection('profile')}
+              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                isProfileActive
+                  ? 'bg-blue-50 text-blue-700'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <User className="w-4 h-4 shrink-0" />
+              <span className="truncate">Profile</span>
+            </button>
+          </>
         ) : (
-          <div className="flex justify-center py-1 text-blue-600" title="Architecture Ready (v1.0)">
-            <Layers className="w-5 h-5" />
-          </div>
+          <button
+            onClick={() => setActiveSection('profile')}
+            className={`w-full flex justify-center py-2 rounded-lg transition-colors ${
+              isProfileActive
+                ? 'bg-blue-50 text-blue-700'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+            title={`Profile (${boardClassLabel})`}
+            aria-label="Profile"
+          >
+            <User className="w-4 h-4" />
+          </button>
         )}
       </div>
     </aside>

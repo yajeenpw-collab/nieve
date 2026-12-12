@@ -1,17 +1,20 @@
 import React from 'react';
-import { X, Layers } from 'lucide-react';
+import { X, GraduationCap, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useNavigation } from '../../context/NavigationContext';
-import { NAVIGATION_ITEMS, NAV_GROUP_LABELS } from '../../config/navigation';
+import { useUserPreferences } from '../../context/UserPreferencesContext';
+import { DRAWER_NAV_GROUPS } from '../../config/navigation';
 import { BrandLogo } from '../brand/BrandLogo';
 import { NavIcon } from '../common/NavIcon';
 import { Badge } from '../ui/Badge';
-import { NavGroup, NavItem } from '../../types';
+import { formatBoardClassLabel } from '../../utils/homeProgress';
 
 export const MobileNav: React.FC = () => {
   const { mobileMenuOpen, setMobileMenuOpen, activeSection, setActiveSection } = useNavigation();
+  const { board, myClass } = useUserPreferences();
 
-  const groups: NavGroup[] = ['core', 'academic', 'assessment', 'tools'];
+  const boardClassLabel = formatBoardClassLabel(board, myClass);
+  const isProfileActive = activeSection === 'profile';
 
   return (
     <AnimatePresence>
@@ -32,78 +35,89 @@ export const MobileNav: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 280 }}
-            className="relative w-4/5 max-w-xs bg-white h-full shadow-2xl flex flex-col z-10"
+            className="relative w-4/5 max-w-xs bg-white h-full max-h-screen shadow-2xl flex flex-col z-10 overflow-hidden"
           >
             {/* Drawer Header */}
-            <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100">
+            <div className="h-14 sm:h-16 flex items-center justify-between px-4 border-b border-slate-100 shrink-0">
               <BrandLogo size="md" />
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 rounded-lg text-slate-600 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                className="p-2 rounded-lg text-slate-600 hover:text-slate-800 hover:bg-slate-100 transition-colors"
                 aria-label="Close navigation"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Navigation Links */}
-            <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
-              {groups.map((groupKey) => {
-                const items = NAVIGATION_ITEMS.filter((item) => item.group === groupKey);
-                if (items.length === 0) return null;
-
-                return (
-                  <div key={groupKey} className="space-y-1">
-                    <div className="px-3 pb-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                        {NAV_GROUP_LABELS[groupKey]}
-                      </span>
-                    </div>
-
-                    {items.map((item: NavItem) => {
-                      const isActive = activeSection === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          onClick={() => {
-                            setActiveSection(item.id);
-                          }}
-                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                            isActive
-                              ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-100/80 shadow-2xs'
-                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
-                          }`}
-                        >
-                          <NavIcon
-                            name={item.iconName}
-                            className={`w-4 h-4 shrink-0 ${
-                              isActive ? 'text-blue-600' : 'text-slate-600'
-                            }`}
-                          />
-                          <span className="truncate flex-1 text-left">{item.label}</span>
-                          {item.badge && (
-                            <Badge
-                              variant={item.badgeVariant || 'neutral'}
-                              size="sm"
-                              className="scale-90"
-                            >
-                              {item.badge}
-                            </Badge>
-                          )}
-                        </button>
-                      );
-                    })}
+            {/* Scrollable Navigation Links */}
+            <div className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-6">
+              {DRAWER_NAV_GROUPS.map((group) => (
+                <div key={group.id} className="space-y-1">
+                  <div className="px-3 pb-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      {group.label}
+                    </span>
                   </div>
-                );
-              })}
+
+                  {group.items.map((item) => {
+                    const isActive = activeSection === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveSection(item.id)}
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                          isActive
+                            ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-100/80 shadow-2xs'
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                        }`}
+                      >
+                        <NavIcon
+                          name={item.iconName}
+                          className={`w-4 h-4 shrink-0 ${
+                            isActive ? 'text-blue-600' : 'text-slate-600'
+                          }`}
+                        />
+                        <span className="truncate flex-1 text-left">{item.label}</span>
+                        {item.badge && (
+                          <Badge
+                            variant="neutral"
+                            size="sm"
+                            className="scale-90 shrink-0"
+                          >
+                            {item.badge}
+                          </Badge>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
 
-            {/* Drawer Footer */}
-            <div className="p-4 border-t border-slate-100 bg-slate-50/70">
-              <div className="flex items-center gap-2 text-xs text-slate-600">
-                <Layers className="w-4 h-4 text-blue-600" />
-                <span className="font-medium text-slate-700">NIEVE Learnings Foundation</span>
+            {/* Student Active Board & Class Context Footer + Profile Link */}
+            <div className="p-3 border-t border-slate-100 bg-slate-50/70 shrink-0 space-y-2">
+              <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200/80">
+                <GraduationCap className="w-4 h-4 text-blue-600 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="text-xs font-bold text-slate-900 truncate">
+                    {boardClassLabel}
+                  </span>
+                  <span className="text-[10px] text-slate-500 truncate">
+                    Active Curriculum
+                  </span>
+                </div>
               </div>
+              <button
+                onClick={() => setActiveSection('profile')}
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                  isProfileActive
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                }`}
+              >
+                <User className="w-4 h-4 shrink-0" />
+                <span className="truncate">Profile</span>
+              </button>
             </div>
           </motion.div>
         </div>

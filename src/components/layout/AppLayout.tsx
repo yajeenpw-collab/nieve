@@ -2,7 +2,6 @@ import React from 'react';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
-import { FoundationNotice } from './FoundationNotice';
 import { BoardSelector } from './BoardSelector';
 
 interface AppLayoutProps {
@@ -24,7 +23,6 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <BoardSelector />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <div className="max-w-7xl mx-auto w-full">
-            <FoundationNotice />
             {children}
           </div>
         </main>

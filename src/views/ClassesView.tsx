@@ -1,5 +1,6 @@
 import React from 'react';
-import { ClassesStateProvider, useClassesState } from './classes/ClassesStateContext';
+import { useClassesState } from './classes/ClassesStateContext';
+import { useUserPreferences } from '../context/UserPreferencesContext';
 import { ClassesBreadcrumbs } from './classes/ClassesBreadcrumbs';
 import { GradesView } from './classes/GradesView';
 import { SubjectsView } from './classes/SubjectsView';
@@ -8,10 +9,11 @@ import { TopicsView } from './classes/TopicsView';
 import { LessonView } from './classes/LessonView';
 import { ChapterContentView } from './classes/ChapterContentView';
 import { PolynomialsExerciseView } from './classes/PolynomialsExerciseView';
-import { hasChapterTextbookContent } from '../data/cgbseClass10HindiCh1Data';
+import { getChapterStudyMode } from '../data/chapters/registry';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
 const ClassesContent: React.FC = () => {
+  const { board } = useUserPreferences();
   const {
     selectedGrade,
     selectedStream,
@@ -21,18 +23,18 @@ const ClassesContent: React.FC = () => {
   } = useClassesState();
 
   const isPolynomialsChapter = selectedChapter?.id === 'cgbse-g10-math-c1';
+  const chapterStudyMode = selectedChapter
+    ? getChapterStudyMode(selectedChapter.id, board)
+    : null;
 
-  // Determine current header title and description based on state
+  // Inside active Chapter study views or Exercises, use the compact StudyHeaderStrip
+  // instead of the tall outer SectionHeader so Question 1 starts immediately above the fold.
+  const isInStudyView = Boolean(selectedChapter || selectedTopic);
+
   let title = 'Classes & Curriculum';
   let description = 'Select your class to explore subjects, chapters, and lessons.';
-  
-  if (selectedTopic) {
-    title = selectedTopic.name;
-    description = selectedTopic.description;
-  } else if (selectedChapter) {
-    title = selectedChapter.name;
-    description = selectedChapter.description;
-  } else if (selectedSubject) {
+
+  if (selectedSubject) {
     title = selectedSubject.name;
     description = selectedSubject.description;
   } else if (selectedStream && selectedGrade) {
@@ -40,25 +42,24 @@ const ClassesContent: React.FC = () => {
     title = `${selectedGrade.name} - ${streamName}`;
     description = `Curriculum for ${selectedGrade.name} ${streamName} stream.`;
   } else if (selectedGrade) {
-    title = selectedGrade.group === 'higher-secondary' ? `${selectedGrade.name} Stream Selection` : `${selectedGrade.name} Subjects`;
+    title =
+      selectedGrade.group === 'higher-secondary'
+        ? `${selectedGrade.name} Stream Selection`
+        : `${selectedGrade.name} Subjects`;
     description = selectedGrade.description;
   }
 
   return (
-    <div className="space-y-6">
-      <SectionHeader
-        title={title}
-        description={description}
-        category="Academic Core"
-        badge={
-          selectedTopic
-            ? isPolynomialsChapter
-              ? 'Exercise Active'
-              : 'Lesson Active'
-            : 'Curriculum'
-        }
-        badgeVariant={selectedTopic ? 'brand' : 'neutral'}
-      />
+    <div className={isInStudyView ? 'space-y-3.5' : 'space-y-6'}>
+      {!isInStudyView && (
+        <SectionHeader
+          title={title}
+          description={description}
+          category="Academic Core"
+          badge="Curriculum"
+          badgeVariant="neutral"
+        />
+      )}
 
       <ClassesBreadcrumbs />
 
@@ -67,7 +68,7 @@ const ClassesContent: React.FC = () => {
         {selectedGrade && !selectedSubject && <SubjectsView />}
         {selectedSubject && !selectedChapter && <ChaptersView />}
         {selectedChapter && !selectedTopic && (
-          hasChapterTextbookContent(selectedChapter.id) ? (
+          chapterStudyMode === 'textbook-qa' ? (
             <ChapterContentView chapter={selectedChapter} />
           ) : (
             <TopicsView />

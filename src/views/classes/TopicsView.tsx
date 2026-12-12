@@ -5,7 +5,7 @@ import { useClassesState } from './ClassesStateContext';
 import { useUserPreferences } from '../../context/UserPreferencesContext';
 import {
   getPolynomialsQuestions,
-  PolynomialDivisionQuestion,
+  InteractiveExerciseQuestion,
 } from '../../data/cgbseClass10MathPolynomialsData';
 import { loadChapterModule } from '../../data/chapters/registry';
 import { ExercisesChapterModule } from '../../data/chapters/types';
@@ -149,7 +149,7 @@ export const TopicsView: React.FC = () => {
       return { isReady: true, questionCount: 0, solvedCount: 0, hasStarted: false };
     }
     const moduleMeta = exerciseModule?.exercises.find((e) => e.id === topic.id);
-    const liveQuestions = getPolynomialsQuestions(topic.id) as PolynomialDivisionQuestion[];
+    const liveQuestions = getPolynomialsQuestions(topic.id) as InteractiveExerciseQuestion[];
     const questionCount = moduleMeta ? moduleMeta.questionCount : liveQuestions.length;
     const isReady = questionCount > 0;
     const solvedCount = isReady

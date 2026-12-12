@@ -1,7 +1,7 @@
 import { BoardType } from '../../context/UserPreferencesContext';
 import { ChapterTextbookContent } from '../../types/academic';
 import {
-  PolynomialDivisionQuestion,
+  InteractiveExerciseQuestion,
   PolynomialExerciseInfo,
 } from '../cgbseClass10MathPolynomialsData';
 
@@ -25,7 +25,7 @@ export interface ChapterExerciseSummary extends PolynomialExerciseInfo {
 export interface ExercisesChapterModule extends ChapterModuleBase {
   mode: 'exercises';
   exercises: ChapterExerciseSummary[];
-  verifiedQuestionsByExerciseId: Record<string, PolynomialDivisionQuestion[]>;
+  verifiedQuestionsByExerciseId: Record<string, InteractiveExerciseQuestion[]>;
 }
 
 export interface TextbookQAChapterModule extends ChapterModuleBase {

@@ -8,7 +8,11 @@ import {
   fetchLessonByTopic,
 } from './mockAcademicData';
 import { buildStableChapterId, isValidGrade } from '../utils/academicValidation';
-import { checkDivisionAnswer, VERIFIED_EXERCISE_1_QUESTIONS } from './cgbseClass10MathPolynomialsData';
+import {
+  checkDivisionAnswer,
+  evaluateExerciseQuestion,
+  VERIFIED_EXERCISE_1_QUESTIONS,
+} from './cgbseClass10MathPolynomialsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -125,9 +129,45 @@ test('isValidGrade rejects corrupted localStorage payloads and accepts valid Gra
   );
 });
 
-test('Polynomial division verified Exercise 1 answers evaluate accurately', () => {
+test('All 12 verified Exercise 1 questions evaluate accurately across question types', () => {
+  assert.equal(VERIFIED_EXERCISE_1_QUESTIONS.length, 12);
+
   for (const q of VERIFIED_EXERCISE_1_QUESTIONS) {
-    const res = checkDivisionAnswer(q, q.expectedQuotient, q.expectedRemainder);
-    assert.equal(res.isCorrect, true, `Expected Q${q.questionNumber} to validate as correct`);
+    if (q.questionType === 'division') {
+      const legacyRes = checkDivisionAnswer(q, q.expectedQuotient, q.expectedRemainder);
+      assert.equal(legacyRes.isCorrect, true, `Expected division Q${q.questionNumber} to validate via checkDivisionAnswer`);
+      const genericRes = evaluateExerciseQuestion(q, {
+        questionType: 'division',
+        quotient: q.expectedQuotient,
+        remainder: q.expectedRemainder,
+      });
+      assert.equal(genericRes.isCorrect, true, `Expected division Q${q.questionNumber} to validate via evaluateExerciseQuestion`);
+    } else if (q.questionType === 'prove-division') {
+      const res = evaluateExerciseQuestion(q, {
+        questionType: 'prove-division',
+        quotient: q.expectedQuotient,
+        remainder: q.expectedRemainder,
+      });
+      assert.equal(res.isCorrect, true, `Expected prove-division Q${q.questionNumber} to validate as correct`);
+    } else if (q.questionType === 'expression') {
+      const res = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: q.expectedAnswer,
+      });
+      assert.equal(res.isCorrect, true, `Expected expression Q${q.questionNumber} to validate as correct`);
+    } else if (q.questionType === 'verify-boolean') {
+      const res = evaluateExerciseQuestion(q, {
+        questionType: 'verify-boolean',
+        choice: q.expectedChoice,
+        remainder: q.expectedRemainder,
+      });
+      assert.equal(res.isCorrect, true, `Expected verify-boolean Q${q.questionNumber} to validate as correct`);
+    } else if (q.questionType === 'mcq') {
+      const res = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: q.correctOptionId,
+      });
+      assert.equal(res.isCorrect, true, `Expected mcq Q${q.questionNumber} to validate as correct`);
+    }
   }
 });

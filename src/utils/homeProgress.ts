@@ -2,7 +2,7 @@ import { BoardType } from '../context/UserPreferencesContext';
 import { Chapter, Grade, Subject, Topic } from '../types/academic';
 import {
   getPolynomialsQuestions,
-  PolynomialDivisionQuestion,
+  InteractiveExerciseQuestion,
   POLYNOMIALS_CHAPTER_ID,
   POLYNOMIALS_EXERCISES,
 } from '../data/cgbseClass10MathPolynomialsData';
@@ -50,9 +50,9 @@ export function getRealExercise1Progress(
   }
 
   const exerciseId = 'cgbse-g10-math-c1-ex1';
-  let questions: PolynomialDivisionQuestion[] = [];
+  let questions: InteractiveExerciseQuestion[] = [];
   try {
-    questions = getPolynomialsQuestions(exerciseId) as PolynomialDivisionQuestion[];
+    questions = getPolynomialsQuestions(exerciseId) as InteractiveExerciseQuestion[];
   } catch {
     return null;
   }

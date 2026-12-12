@@ -66,7 +66,7 @@ describe('homeProgress utilities', () => {
     assert.ok(initial);
     assert.equal(initial.hasStarted, false);
     assert.equal(initial.solvedCount, 0);
-    assert.equal(initial.totalQuestions, 3);
+    assert.equal(initial.totalQuestions, 12);
 
     // Record one real correct submission
     submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');

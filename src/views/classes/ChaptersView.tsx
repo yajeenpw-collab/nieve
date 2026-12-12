@@ -1,12 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Chapter } from '../../types/academic';
 import { fetchChaptersBySubject } from '../../data/mockAcademicData';
 import { useClassesState } from './ClassesStateContext';
 import { useUserPreferences } from '../../context/UserPreferencesContext';
-import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { Loader2, Layers, ArrowRight, AlertCircle } from 'lucide-react';
+import {
+  formatChapterDisplayTitle,
+  getChapterReadiness,
+} from '../../utils/contentReadiness';
+import {
+  CGBSE_CLASS_10_GRADE,
+  getRealExercise1Progress,
+} from '../../utils/homeProgress';
+import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
 export const ChaptersView: React.FC = () => {
   const { board } = useUserPreferences();
@@ -50,6 +57,13 @@ export const ChaptersView: React.FC = () => {
     };
   }, [selectedSubject, board, retryTick]);
 
+  const polynomialsProgress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -82,39 +96,112 @@ export const ChaptersView: React.FC = () => {
     );
   }
 
+  const readyChaptersCount = chapters.filter(
+    (ch) => getChapterReadiness(ch.id, board).isReady
+  ).length;
+
   return (
-    <div className="space-y-3">
-      {chapters.map((chapter) => (
-        <Card
-          key={chapter.id}
-          variant="interactive"
-          padding="md"
-          onClick={() => setSelectedChapter(chapter)}
-          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-        >
-          <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 font-mono text-sm font-bold shrink-0">
-              {chapter.order.toString().padStart(2, '0')}
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <span className="tabular-nums">
+          {readyChaptersCount > 0 ? (
+            <>
+              <strong className="font-semibold text-emerald-700">{readyChaptersCount}</strong> of{' '}
+              {chapters.length} chapters ready to study · Remaining syllabus chapters coming soon
+            </>
+          ) : (
+            <>
+              Full syllabus listed ({chapters.length} chapters) · Study chapters coming soon
+            </>
+          )}
+        </span>
+      </div>
+
+      <div className="space-y-3">
+        {chapters.map((chapter) => {
+          const readiness = getChapterReadiness(chapter.id, board);
+          const displayTitle = formatChapterDisplayTitle(chapter.name);
+          const orderLabel = chapter.order.toString().padStart(2, '0');
+          const showPolyProgress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c1' &&
+            Boolean(polynomialsProgress?.hasStarted);
+
+          if (readiness.isReady) {
+            return (
+              <button
+                key={chapter.id}
+                type="button"
+                onClick={() => setSelectedChapter(chapter)}
+                className="w-full text-left bg-white border border-slate-200/90 rounded-xl shadow-2xs hover:shadow-md hover:border-blue-300 transition-all duration-200 cursor-pointer p-4 sm:p-5 group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-700 font-mono tabular-nums text-sm font-bold shrink-0">
+                    {orderLabel}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors tracking-tight">
+                      {displayTitle}
+                    </h3>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-1">
+                      {chapter.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-center pl-13 sm:pl-0">
+                  {showPolyProgress && polynomialsProgress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {polynomialsProgress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${polynomialsProgress.solvedCount}/${polynomialsProgress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  <Badge variant="brand" size="sm">
+                    {readiness.label}
+                  </Badge>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all hidden sm:block shrink-0" />
+                </div>
+              </button>
+            );
+          }
+
+          // Coming Soon chapter: muted, non-interactive, no arrow so students never hit empty screens
+          const comingSoonSubtitle =
+            chapter.description === `Learn about ${chapter.name}.`
+              ? 'Syllabus topic · Study material coming soon'
+              : chapter.description;
+
+          return (
+            <div
+              key={chapter.id}
+              aria-disabled="true"
+              className="w-full bg-slate-50/75 border border-slate-200/75 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 cursor-default select-none"
+            >
+              <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-500 font-mono tabular-nums text-sm font-semibold shrink-0">
+                  {orderLabel}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-700 tracking-tight">
+                    {displayTitle}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 line-clamp-1">
+                    {comingSoonSubtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center shrink-0 self-start sm:self-center pl-13 sm:pl-0">
+                <Badge variant="neutral" size="sm">
+                  {readiness.label}
+                </Badge>
+              </div>
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors tracking-tight">
-                {chapter.name}
-              </h3>
-              <p className="text-xs text-slate-600 mt-1 line-clamp-1">{chapter.description}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto pl-14 sm:pl-0">
-            <Badge variant={chapter.id === 'cgbse-g10-math-c1' ? 'brand' : 'neutral'} size="sm">
-              {chapter.id === 'cgbse-g10-math-c1'
-                ? '4 Exercises'
-                : chapter.totalTopics > 0
-                ? `${chapter.totalTopics} Topics`
-                : 'Coming Soon'}
-            </Badge>
-            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors hidden sm:block" />
-          </div>
-        </Card>
-      ))}
+          );
+        })}
+      </div>
     </div>
   );
 };

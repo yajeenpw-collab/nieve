@@ -1,0 +1,134 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  formatChapterDisplayTitle,
+  getChapterReadiness,
+  getGradeReadiness,
+  getStudentGradeDescription,
+  getSubjectReadiness,
+  isSubjectContentReady,
+} from './contentReadiness';
+import { buildStableChapterId } from './academicValidation';
+
+test('CGBSE Class 10 grade, live subjects, and live chapters report ready status', () => {
+  const grade = getGradeReadiness('cgbse-g10', 'cgbse');
+  assert.equal(grade.status, 'ready');
+  assert.equal(grade.hasLiveContent, true);
+  assert.equal(grade.readyChapterCount, 2);
+  assert.equal(grade.readySubjectCount, 2);
+  assert.equal(grade.label, 'Content Ready');
+
+  const mathSubject = getSubjectReadiness('cgbse-g10-math', 'cgbse', 16);
+  assert.equal(mathSubject.status, 'ready');
+  assert.equal(mathSubject.isReady, true);
+  assert.equal(mathSubject.readyChapterCount, 1);
+  assert.equal(mathSubject.label, '1 Ready');
+  assert.equal(isSubjectContentReady('cgbse-g10-math', 'cgbse'), true);
+
+  const hindiSubject = getSubjectReadiness('cgbse-g10-hin', 'cgbse', 24);
+  assert.equal(hindiSubject.status, 'ready');
+  assert.equal(hindiSubject.isReady, true);
+  assert.equal(hindiSubject.label, '1 Ready');
+
+  const polyChapter = getChapterReadiness('cgbse-g10-math-c1', 'cgbse');
+  assert.equal(polyChapter.status, 'ready');
+  assert.equal(polyChapter.isReady, true);
+  assert.equal(polyChapter.label, '4 Exercises');
+  assert.equal(polyChapter.kind, 'exercises');
+
+  const hindiCh1 = getChapterReadiness('cgbse-g10-hin-c1', 'cgbse');
+  assert.equal(hindiCh1.status, 'ready');
+  assert.equal(hindiCh1.isReady, true);
+  assert.equal(hindiCh1.label, '4 Sections');
+  assert.equal(hindiCh1.kind, 'textbook-qa');
+});
+
+test('CGBSE non-live classes, syllabus-only subjects, and Chapter 2+ report syllabus/coming-soon', () => {
+  const grade9 = getGradeReadiness('cgbse-g9', 'cgbse');
+  assert.equal(grade9.status, 'syllabus-listed');
+  assert.equal(grade9.hasLiveContent, false);
+  assert.equal(grade9.label, 'Syllabus Listed');
+
+  const grade1 = getGradeReadiness('cgbse-g1', 'cgbse');
+  assert.equal(grade1.status, 'syllabus-listed');
+  assert.equal(grade1.label, 'Syllabus Listed');
+
+  const science = getSubjectReadiness('cgbse-g10-sci', 'cgbse', 18);
+  assert.equal(science.status, 'syllabus-only');
+  assert.equal(science.isReady, false);
+  assert.equal(science.readyChapterCount, 0);
+  assert.equal(science.label, 'Syllabus Only');
+  assert.equal(isSubjectContentReady('cgbse-g10-sci', 'cgbse'), false);
+
+  const ch2Id = buildStableChapterId('cgbse-g10-math', 'Linear Equation in two variables');
+  const ch2 = getChapterReadiness(ch2Id, 'cgbse');
+  assert.equal(ch2.status, 'coming-soon');
+  assert.equal(ch2.isReady, false);
+  assert.equal(ch2.label, 'Coming Soon');
+});
+
+test('CBSE board is strictly isolated and never inherits CGBSE readiness', () => {
+  assert.equal(getGradeReadiness('cbse-g10', 'cbse').status, 'coming-soon');
+  assert.equal(getGradeReadiness('cbse-g10', 'cbse').label, 'Coming Soon');
+  assert.equal(getGradeReadiness('cgbse-g10', 'cbse').status, 'coming-soon');
+  assert.equal(getGradeReadiness('cgbse-g10', 'cbse').hasLiveContent, false);
+
+  assert.equal(getSubjectReadiness('cbse-g10-math', 'cbse', 16).status, 'coming-soon');
+  assert.equal(getSubjectReadiness('cgbse-g10-math', 'cbse', 16).isReady, false);
+  assert.equal(isSubjectContentReady('cgbse-g10-math', 'cbse'), false);
+
+  assert.equal(getChapterReadiness('cgbse-g10-math-c1', 'cbse').isReady, false);
+  assert.equal(getChapterReadiness('cgbse-g10-math-c1', 'cbse').label, 'Coming Soon');
+});
+
+test('formatChapterDisplayTitle normalizes English casing while preserving Hindi/Sanskrit and IDs', () => {
+  assert.equal(
+    formatChapterDisplayTitle('Linear Equation in two variables'),
+    'Linear Equation in Two Variables'
+  );
+  assert.equal(
+    formatChapterDisplayTitle('Quadratic Equation in one variable'),
+    'Quadratic Equation in One Variable'
+  );
+  assert.equal(formatChapterDisplayTitle('Co-Ordinate Geometry'), 'Co-ordinate Geometry');
+  assert.equal(
+    formatChapterDisplayTitle('Light: Reflection and Refraction From Plane Surface'),
+    'Light: Reflection and Refraction from Plane Surface'
+  );
+  assert.equal(
+    formatChapterDisplayTitle('How The Little Kite Learned To Fly?'),
+    'How the Little Kite Learned to Fly?'
+  );
+  assert.equal(
+    formatChapterDisplayTitle('Daddy’s Enduring Script'),
+    'Daddy’s Enduring Script'
+  );
+  assert.equal(
+    formatChapterDisplayTitle('Chemistry of Non-Metals'),
+    'Chemistry of Non-Metals'
+  );
+  assert.equal(
+    formatChapterDisplayTitle('चंद्रगहना से लौटती बेर'),
+    'चंद्रगहना से लौटती बेर'
+  );
+  assert.equal(formatChapterDisplayTitle('स्वामी आत्मानन्दः'), 'स्वामी आत्मानन्दः');
+
+  // Verify raw canonical ID generation remains unchanged
+  const rawTitle = 'Linear Equation in two variables';
+  assert.equal(
+    buildStableChapterId('cgbse-g10-math', rawTitle),
+    buildStableChapterId('cgbse-g10-math', 'Linear Equation in two variables')
+  );
+});
+
+test('getStudentGradeDescription returns student-friendly copy with fallback', () => {
+  assert.equal(
+    getStudentGradeDescription(2, 'Early childhood education'),
+    'Building confidence in numbers, language, and nature.'
+  );
+  assert.equal(
+    getStudentGradeDescription(10, 'Secondary board examination year'),
+    'Board exam syllabus, worked examples, and exercises.'
+  );
+  assert.equal(getStudentGradeDescription(99, 'Custom grade'), 'Custom grade');
+});

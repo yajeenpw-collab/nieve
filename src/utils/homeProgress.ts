@@ -7,6 +7,7 @@ import {
   POLYNOMIALS_EXERCISES,
 } from '../data/cgbseClass10MathPolynomialsData';
 import { cgbseClass10Subjects } from '../data/cgbseClass10Data';
+import { isSubjectContentReady } from './contentReadiness';
 
 export interface ExerciseProgressSummary {
   exerciseId: string;
@@ -20,11 +21,6 @@ export interface ExerciseProgressSummary {
   isComplete: boolean;
 }
 
-const CGBSE_LIVE_CONTENT_SUBJECT_IDS = new Set<string>([
-  'cgbse-g10-math',
-  'cgbse-g10-hin',
-]);
-
 export const CGBSE_CLASS_10_GRADE: Grade = {
   id: 'cgbse-g10',
   name: 'Class 10',
@@ -35,11 +31,10 @@ export const CGBSE_CLASS_10_GRADE: Grade = {
 
 /**
  * Returns true only for subjects that have authored live chapters/exercises under the active board.
- * Strictly isolated by board: CBSE never inherits CGBSE live-subject status.
+ * Strictly isolated by board via the shared content-readiness registry.
  */
 export function hasLiveSubjectContent(subjectId: string, board: BoardType): boolean {
-  if (board !== 'cgbse') return false;
-  return CGBSE_LIVE_CONTENT_SUBJECT_IDS.has(subjectId);
+  return isSubjectContentReady(subjectId, board);
 }
 
 /**

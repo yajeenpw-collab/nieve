@@ -13,6 +13,7 @@ import {
   evaluateExerciseQuestion,
   VERIFIED_EXERCISE_1_QUESTIONS,
   VERIFIED_EXERCISE_2_QUESTIONS,
+  VERIFIED_EXERCISE_3_QUESTIONS,
 } from './cgbseClass10MathPolynomialsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
@@ -239,5 +240,91 @@ test('All 17 verified Exercise 2 questions evaluate accurately via evaluateExerc
   assert.equal(
     evaluateExerciseQuestion(q1v, { questionType: 'expression', answer: '269 / 27' }).isCorrect,
     true
+  );
+});
+
+test('All 12 verified Exercise 3 questions evaluate accurately via evaluateExerciseQuestion', () => {
+  assert.equal(VERIFIED_EXERCISE_3_QUESTIONS.length, 12);
+
+  for (const q of VERIFIED_EXERCISE_3_QUESTIONS) {
+    if (q.questionType === 'expression') {
+      assert.equal(q.matchMode, 'factored', `Expected Exercise 3 Q${q.questionNumber} to use factored matchMode`);
+      assert.equal(q.answerPlaceholder, 'Enter factored form');
+      const res = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: q.expectedAnswer,
+      });
+      assert.equal(
+        res.isCorrect,
+        true,
+        `Expected Exercise 3 Q${q.questionNumber} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'mcq') {
+      const correctRes = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: 'opt-a',
+      });
+      assert.equal(correctRes.isCorrect, true, `Expected Exercise 3 Q${q.questionNumber} option A to validate`);
+
+      for (const wrongOptId of ['opt-b', 'opt-c', 'opt-d']) {
+        const wrongRes = evaluateExerciseQuestion(q, {
+          questionType: 'mcq',
+          selectedOptionId: wrongOptId,
+        });
+        assert.equal(
+          wrongRes.isCorrect,
+          false,
+          `Expected Exercise 3 Q${q.questionNumber} option ${wrongOptId} to be rejected`
+        );
+      }
+    }
+  }
+
+  const byNum = (n: number) => VERIFIED_EXERCISE_3_QUESTIONS.find((q) => q.questionNumber === n)!;
+
+  // Reversed factor order and commutative term order
+  assert.equal(
+    evaluateExerciseQuestion(byNum(1), { questionType: 'expression', answer: '(x + 1)(x - 4)' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(3), { questionType: 'expression', answer: '(x - 3)(4 + x)' }).isCorrect,
+    true
+  );
+
+  // Square vs expanded repeated factors
+  assert.equal(
+    evaluateExerciseQuestion(byNum(2), { questionType: 'expression', answer: '(x + 1)^2' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(2), { questionType: 'expression', answer: '(x + 1)²' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(8), { questionType: 'expression', answer: '12(x - 1)²' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(8), { questionType: 'expression', answer: '12(x - 1)^2' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(12), { questionType: 'expression', answer: '(12x + 1)(12x + 1)' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(12), { questionType: 'expression', answer: '(12x + 1)²' }).isCorrect,
+    true
+  );
+
+  // Unfactored inputs must be rejected
+  assert.equal(
+    evaluateExerciseQuestion(byNum(1), { questionType: 'expression', answer: 'x^2 - 3x - 4' }).isCorrect,
+    false
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byNum(8), { questionType: 'expression', answer: '12(x^2 - 2x + 1)' }).isCorrect,
+    false
   );
 });

@@ -670,7 +670,10 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                   )}
                   {question.questionType === 'expression' && (
                     <li>
-                      <strong>{question.answerLabel} is incorrect:</strong> Check the formula substitution and algebraic simplification below.
+                      <strong>{question.answerLabel} is incorrect:</strong>{' '}
+                      {question.matchMode === 'factored'
+                        ? 'Check the middle-term split and factor signs below.'
+                        : 'Check the formula substitution and algebraic simplification below.'}
                     </li>
                   )}
                   {question.questionType === 'verify-boolean' && (

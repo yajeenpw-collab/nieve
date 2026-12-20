@@ -70,6 +70,7 @@ export interface ExpressionExerciseQuestion extends PolynomialQuestion {
   answerPlaceholder: string;
   expectedAnswer: string;
   unitSuffix?: string;
+  matchMode?: 'algebraic' | 'factored';
   formulaHeading: string;
   solutionWorking: string;
   steps: DivisionStep[];
@@ -175,7 +176,7 @@ export const POLYNOMIALS_EXERCISES: PolynomialExerciseInfo[] = [
     id: 'cgbse-g10-math-c1-ex3',
     exerciseNumber: 3,
     title: 'Exercise 3',
-    description: 'Practice problems, factor theorem, and questions for Exercise 3.',
+    description: 'Factorising quadratic polynomials by splitting the middle term.',
   },
   {
     id: 'cgbse-g10-math-c1-ex4',
@@ -718,7 +719,8 @@ export function evaluateExerciseQuestion(
         return evaluateExpressionAnswer(
           question.expectedAnswer,
           attempt.answer,
-          question.unitSuffix
+          question.unitSuffix,
+          question.matchMode
         );
       }
       return { isCorrect: false, answerCorrect: false };
@@ -1420,9 +1422,377 @@ export const VERIFIED_EXERCISE_2_QUESTIONS: InteractiveExerciseQuestion[] = [
   },
 ];
 
+/**
+ * Verified CGBSE Class 10 Mathematics Chapter 1 Exercise 3 Textbook Questions (Q1–Q12)
+ * Topic: Factorisation by Splitting the Middle Term
+ */
+export const VERIFIED_EXERCISE_3_QUESTIONS: InteractiveExerciseQuestion[] = [
+  // Q1
+  {
+    id: 'cgbse-g10-math-c1-ex3-q1',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 1,
+    questionNumber: 1,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: x² − 3x − 4',
+    givenItems: [{ label: 'Polynomial', value: 'x² − 3x − 4', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(x - 4)(x + 1)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      'x² − 3x − 4',
+      '= x² − (4 − 1)x − 4',
+      '= x² − 4x + x − 4',
+      '= x(x − 4) + 1(x − 4)',
+      '= (x − 4)(x + 1)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x² − (4 − 1)x − 4' },
+      { stepNumber: 2, calculation: 'x² − 4x + x − 4' },
+      { stepNumber: 3, calculation: 'x(x − 4) + 1(x − 4)' },
+      { stepNumber: 4, calculation: '(x − 4)(x + 1)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2
+  {
+    id: 'cgbse-g10-math-c1-ex3-q2',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 1,
+    questionNumber: 2,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: x² + 2x + 1',
+    givenItems: [{ label: 'Polynomial', value: 'x² + 2x + 1', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(x + 1)(x + 1)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      'x² + 2x + 1',
+      '= x² + x + x + 1',
+      '= x(x + 1) + 1(x + 1)',
+      '= (x + 1)(x + 1) = (x + 1)²',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x² + x + x + 1' },
+      { stepNumber: 2, calculation: 'x(x + 1) + 1(x + 1)' },
+      { stepNumber: 3, calculation: '(x + 1)(x + 1) = (x + 1)²' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q3
+  {
+    id: 'cgbse-g10-math-c1-ex3-q3',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 1,
+    questionNumber: 3,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: x² + x − 12',
+    givenItems: [{ label: 'Polynomial', value: 'x² + x − 12', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(x + 4)(x - 3)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      'x² + x − 12',
+      '= x² + 4x − 3x − 12',
+      '= x(x + 4) − 3(x + 4)',
+      '= (x + 4)(x − 3)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x² + 4x − 3x − 12' },
+      { stepNumber: 2, calculation: 'x(x + 4) − 3(x + 4)' },
+      { stepNumber: 3, calculation: '(x + 4)(x − 3)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q4
+  {
+    id: 'cgbse-g10-math-c1-ex3-q4',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 2,
+    questionNumber: 4,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: x² − 8x + 15',
+    givenItems: [{ label: 'Polynomial', value: 'x² − 8x + 15', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(x - 3)(x - 5)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      'x² − 8x + 15',
+      '= x² − (5 + 3)x + 15',
+      '= x² − 5x − 3x + 15',
+      '= x(x − 5) − 3(x − 5)',
+      '= (x − 3)(x − 5)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x² − (5 + 3)x + 15' },
+      { stepNumber: 2, calculation: 'x² − 5x − 3x + 15' },
+      { stepNumber: 3, calculation: 'x(x − 5) − 3(x − 5)' },
+      { stepNumber: 4, calculation: '(x − 3)(x − 5)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q5
+  {
+    id: 'cgbse-g10-math-c1-ex3-q5',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 2,
+    questionNumber: 5,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: t² − 4t − 21',
+    givenItems: [{ label: 'Polynomial', value: 't² − 4t − 21', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(t - 7)(t + 3)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      't² − 4t − 21',
+      '= t² − (7 − 3)t − 21',
+      '= t² − 7t + 3t − 21',
+      '= t(t − 7) + 3(t − 7)',
+      '= (t − 7)(t + 3)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 't² − (7 − 3)t − 21' },
+      { stepNumber: 2, calculation: 't² − 7t + 3t − 21' },
+      { stepNumber: 3, calculation: 't(t − 7) + 3(t − 7)' },
+      { stepNumber: 4, calculation: '(t − 7)(t + 3)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q6
+  {
+    id: 'cgbse-g10-math-c1-ex3-q6',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 2,
+    questionNumber: 6,
+    questionType: 'mcq',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: −y² + 35y + 156',
+    options: [
+      { id: 'opt-a', label: 'A', text: '−(y − 39)(y + 4)' },
+      { id: 'opt-b', label: 'B', text: '(y − 39)(y + 4)' },
+      { id: 'opt-c', label: 'C', text: '−(y + 39)(y − 4)' },
+      { id: 'opt-d', label: 'D', text: '(y + 39)(y − 4)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Method 1: −y² + (39 − 4)y + 156 = −y² + 39y − 4y + 156 = −y(y − 39) − 4(y − 39) = (y − 39)(−y − 4) = −(y − 39)(y + 4). Method 2 (rearranging): 156 + 35y − y² = 156 + 39y − 4y − y² = 39(4 + y) − y(4 + y) = (4 + y)(39 − y).',
+    steps: [
+      { stepNumber: 1, calculation: '−y² + (39 − 4)y + 156 = −y² + 39y − 4y + 156' },
+      { stepNumber: 2, calculation: '−y(y − 39) − 4(y − 39) = (y − 39)(−y − 4)' },
+      { stepNumber: 3, calculation: '−(y − 39)(y + 4)' },
+      { stepNumber: 4, calculation: 'Alt: 156 + 39y − 4y − y² = (4 + y)(39 − y)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q7
+  {
+    id: 'cgbse-g10-math-c1-ex3-q7',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 3,
+    questionNumber: 7,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: 7x² − 2x − 5',
+    givenItems: [{ label: 'Polynomial', value: '7x² − 2x − 5', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(7x + 5)(x - 1)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      '7x² − 2x − 5',
+      '= 7x² − (7 − 5)x − 5',
+      '= 7x² − 7x + 5x − 5',
+      '= 7x(x − 1) + 5(x − 1)',
+      '= (7x + 5)(x − 1)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '7x² − (7 − 5)x − 5' },
+      { stepNumber: 2, calculation: '7x² − 7x + 5x − 5' },
+      { stepNumber: 3, calculation: '7x(x − 1) + 5(x − 1)' },
+      { stepNumber: 4, calculation: '(7x + 5)(x − 1)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q8
+  {
+    id: 'cgbse-g10-math-c1-ex3-q8',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 3,
+    questionNumber: 8,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: 12x² − 24x + 12',
+    givenItems: [{ label: 'Polynomial', value: '12x² − 24x + 12', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '12(x - 1)(x - 1)',
+    formulaHeading: 'Common Factor + Identity',
+    solutionWorking: [
+      '12x² − 24x + 12',
+      '= 12(x² − 2x + 1)',
+      'Using a² − 2ab + b² = (a − b)²:',
+      '= 12(x − 1)²',
+      '= 12(x − 1)(x − 1)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '12(x² − 2x + 1)' },
+      { stepNumber: 2, calculation: 'a² − 2ab + b² = (a − b)²' },
+      { stepNumber: 3, calculation: '12(x − 1)² = 12(x − 1)(x − 1)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q9
+  {
+    id: 'cgbse-g10-math-c1-ex3-q9',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 3,
+    questionNumber: 9,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: 6x² − 7x − 3',
+    givenItems: [{ label: 'Polynomial', value: '6x² − 7x − 3', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(2x - 3)(3x + 1)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      '6x² − 7x − 3',
+      '= 6x² − (9 − 2)x − 3',
+      '= 6x² − 9x + 2x − 3',
+      '= 3x(2x − 3) + 1(2x − 3)',
+      '= (2x − 3)(3x + 1)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '6x² − (9 − 2)x − 3' },
+      { stepNumber: 2, calculation: '6x² − 9x + 2x − 3' },
+      { stepNumber: 3, calculation: '3x(2x − 3) + 1(2x − 3)' },
+      { stepNumber: 4, calculation: '(2x − 3)(3x + 1)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q10
+  {
+    id: 'cgbse-g10-math-c1-ex3-q10',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 4,
+    questionNumber: 10,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: 14y² + 19y − 3',
+    givenItems: [{ label: 'Polynomial', value: '14y² + 19y − 3', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(2y + 3)(7y - 1)',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      '14y² + 19y − 3',
+      '= 14y² + (21 − 2)y − 3',
+      '= 14y² + 21y − 2y − 3',
+      '= 7y(2y + 3) − 1(2y + 3)',
+      '= (2y + 3)(7y − 1)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '14y² + (21 − 2)y − 3' },
+      { stepNumber: 2, calculation: '14y² + 21y − 2y − 3' },
+      { stepNumber: 3, calculation: '7y(2y + 3) − 1(2y + 3)' },
+      { stepNumber: 4, calculation: '(2y + 3)(7y − 1)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q11
+  {
+    id: 'cgbse-g10-math-c1-ex3-q11',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 4,
+    questionNumber: 11,
+    questionType: 'mcq',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: √3y² + 9y + 6√3',
+    options: [
+      { id: 'opt-a', label: 'A', text: '(√3y + 3)(y + 2√3)' },
+      { id: 'opt-b', label: 'B', text: '(√3y − 3)(y − 2√3)' },
+      { id: 'opt-c', label: 'C', text: '(√3y + 2)(y + 3√3)' },
+      { id: 'opt-d', label: 'D', text: '(√3y + 3)(y + 3√3)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      '√3y² + (6 + 3)y + 6√3 = √3y² + 6y + 3y + 6√3. Since 6 = 2√3 · √3 and 3 = √3 · √3, factoring gives √3y(y + 2√3) + 3(y + 2√3) = (√3y + 3)(y + 2√3) (equivalently √3(y + √3)(y + 2√3)).',
+    steps: [
+      { stepNumber: 1, calculation: '√3y² + (6 + 3)y + 6√3' },
+      { stepNumber: 2, calculation: '√3y² + 6y + 3y + 6√3' },
+      { stepNumber: 3, calculation: '6 = 2√3 · √3 and 3 = √3 · √3' },
+      { stepNumber: 4, calculation: '√3y(y + 2√3) + 3(y + 2√3)' },
+      { stepNumber: 5, calculation: '(√3y + 3)(y + 2√3) = √3(y + √3)(y + 2√3)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q12
+  {
+    id: 'cgbse-g10-math-c1-ex3-q12',
+    exerciseId: 'cgbse-g10-math-c1-ex3',
+    batchNumber: 4,
+    questionNumber: 12,
+    questionType: 'expression',
+    matchMode: 'factored',
+    questionText:
+      'Factorise the following polynomial by splitting the middle term: 144x² + 24x + 1',
+    givenItems: [{ label: 'Polynomial', value: '144x² + 24x + 1', tone: 'blue' }],
+    answerLabel: 'Factored Form',
+    answerPlaceholder: 'Enter factored form',
+    expectedAnswer: '(12x + 1)^2',
+    formulaHeading: 'Splitting the Middle Term',
+    solutionWorking: [
+      '144x² + 24x + 1',
+      '= 144x² + (12 + 12)x + 1',
+      '= 144x² + 12x + 12x + 1',
+      '= 12x(12x + 1) + 1(12x + 1)',
+      '= (12x + 1)(12x + 1) = (12x + 1)²',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '144x² + (12 + 12)x + 1' },
+      { stepNumber: 2, calculation: '144x² + 12x + 12x + 1' },
+      { stepNumber: 3, calculation: '12x(12x + 1) + 1(12x + 1)' },
+      { stepNumber: 4, calculation: '(12x + 1)(12x + 1) = (12x + 1)²' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+];
+
 const VERIFIED_EXERCISES_BY_ID: Record<string, InteractiveExerciseQuestion[]> = {
   'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
   'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
+  'cgbse-g10-math-c1-ex3': VERIFIED_EXERCISE_3_QUESTIONS,
 };
 
 /**

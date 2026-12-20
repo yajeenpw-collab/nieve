@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   areAlgebraicExpressionsEqual,
+  areFactoredExpressionsEqual,
   evaluateBooleanVerification,
   evaluateDivisionOrProof,
   evaluateExpressionAnswer,
   evaluateMcqAnswer,
   normalizeAlgebraicExpression,
+  parseFactoredForm,
   parseMultivariatePolynomial,
 } from './mathEquivalence';
 
@@ -123,5 +125,40 @@ test('handles rational fraction normalization and equivalence for Remainder Theo
   assert.deepEqual(evaluateExpressionAnswer('269/27', '269 / 27'), {
     isCorrect: true,
     answerCorrect: true,
+  });
+});
+
+test('matches canonical factored forms without expanding unfactored polynomials', () => {
+  // Commutative factor order and term order inside factors
+  assert.equal(areFactoredExpressionsEqual('(x + 1)(x - 4)', '(x - 4)(x + 1)'), true);
+  assert.equal(areFactoredExpressionsEqual('(1 + x)(-4 + x)', '(x - 4)(x + 1)'), true);
+  assert.equal(areFactoredExpressionsEqual('(4 + x)(x − 3)', '(x + 4)(x - 3)'), true);
+  assert.equal(areFactoredExpressionsEqual('(3x + 1)(2x - 3)', '(2x - 3)(3x + 1)'), true);
+
+  // Repeated-factor squares and expanded factor pairs interchangeably
+  assert.equal(areFactoredExpressionsEqual('(x + 1)^2', '(x + 1)(x + 1)'), true);
+  assert.equal(areFactoredExpressionsEqual('(x + 1)²', '(x + 1)(x + 1)'), true);
+  assert.equal(areFactoredExpressionsEqual('12(x - 1)²', '12(x - 1)(x - 1)'), true);
+  assert.equal(areFactoredExpressionsEqual('12(x - 1)^2', '12(x - 1)(x - 1)'), true);
+  assert.equal(areFactoredExpressionsEqual('(12x + 1)(12x + 1)', '(12x + 1)^2'), true);
+  assert.equal(areFactoredExpressionsEqual('(12x + 1)²', '(12x + 1)^2'), true);
+
+  // Reject unfactored original polynomials, partial factors, stray terms, and wrong signs
+  assert.equal(parseFactoredForm('x^2 - 3x - 4'), null);
+  assert.equal(areFactoredExpressionsEqual('x^2 - 3x - 4', '(x - 4)(x + 1)'), false);
+  assert.equal(areFactoredExpressionsEqual('(x^2 - 3x - 4)', '(x - 4)(x + 1)'), false);
+  assert.equal(areFactoredExpressionsEqual('12(x^2 - 2x + 1)', '12(x - 1)(x - 1)'), false);
+  assert.equal(areFactoredExpressionsEqual('(x - 4)(x + 1) + 0', '(x - 4)(x + 1)'), false);
+  assert.equal(areFactoredExpressionsEqual('(x - 4)', '(x - 4)(x + 1)'), false);
+  assert.equal(areFactoredExpressionsEqual('(x + 4)(x - 1)', '(x - 4)(x + 1)'), false);
+  assert.equal(areFactoredExpressionsEqual('-(x - 4)(x + 1)', '(x - 4)(x + 1)'), false);
+
+  assert.deepEqual(evaluateExpressionAnswer('(x - 4)(x + 1)', '(x + 1)(x - 4)', undefined, 'factored'), {
+    isCorrect: true,
+    answerCorrect: true,
+  });
+  assert.deepEqual(evaluateExpressionAnswer('(x - 4)(x + 1)', 'x^2 - 3x - 4', undefined, 'factored'), {
+    isCorrect: false,
+    answerCorrect: false,
   });
 });

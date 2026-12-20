@@ -229,6 +229,153 @@ export function areAlgebraicExpressionsEqual(
   return true;
 }
 
+export interface ParsedFactoredForm {
+  coeff: number;
+  factors: string[];
+}
+
+function getMonomialTotalDegree(monomialKey: string): number {
+  if (!monomialKey) return 0;
+  return monomialKey.split('*').reduce((sum, part) => {
+    const [, powStr] = part.split('^');
+    return sum + (powStr ? Number(powStr) : 1);
+  }, 0);
+}
+
+function canonicalizeFactorPolynomial(polyMap: Map<string, number>): {
+  sign: number;
+  key: string;
+} | null {
+  if (polyMap.size === 0) return null;
+
+  const entries = Array.from(polyMap.entries()).sort(([keyA], [keyB]) => {
+    const degDiff = getMonomialTotalDegree(keyB) - getMonomialTotalDegree(keyA);
+    if (degDiff !== 0) return degDiff;
+    return keyA.localeCompare(keyB);
+  });
+
+  const leadingCoeff = entries[0][1];
+  const sign = leadingCoeff < 0 ? -1 : 1;
+
+  const key = entries
+    .map(([mono, rawCoeff]) => {
+      const normalizedCoeff = sign * rawCoeff;
+      const rounded = Math.abs(normalizedCoeff) < 1e-9 ? 0 : Number(normalizedCoeff.toFixed(9));
+      return `${rounded}:${mono}`;
+    })
+    .join('|');
+
+  return { sign, key };
+}
+
+/**
+ * Parses a factored algebraic expression into a scalar coefficient and a sorted list
+ * of canonical parenthesized factors (e.g., "12(x - 1)^2" -> { coeff: 12, factors: ["1:x^1|-1:", "1:x^1|-1:"] }).
+ *
+ * Intentionally rejects unfactored polynomials (no parenthesized factors) and
+ * expressions with stray top-level addition/subtraction outside parentheses.
+ */
+export function parseFactoredForm(expr: string): ParsedFactoredForm | null {
+  const norm = normalizeAlgebraicExpression(expr);
+  if (!norm) return null;
+
+  if (!/^[a-z0-9+\-.^()]+$/.test(norm)) {
+    return null;
+  }
+
+  let idx = 0;
+  let coeff = 1;
+  const factors: string[] = [];
+
+  // Optional leading sign before the first scalar or factor group
+  if (norm[idx] === '-') {
+    coeff = -1;
+    idx++;
+  } else if (norm[idx] === '+') {
+    idx++;
+  }
+
+  while (idx < norm.length) {
+    // Optional numeric scalar factor (e.g. "12" in "12(x-1)^2")
+    const numMatch = norm.slice(idx).match(/^(\d+(?:\.\d+)?)/);
+    if (numMatch) {
+      const scalar = Number(numMatch[1]);
+      if (!Number.isFinite(scalar)) return null;
+      coeff *= scalar;
+      idx += numMatch[1].length;
+      if (idx >= norm.length) break;
+    }
+
+    // Every remaining component must be a parenthesized factor group "(...)" with optional "^k"
+    if (norm[idx] !== '(') {
+      return null;
+    }
+
+    const closeIdx = norm.indexOf(')', idx + 1);
+    if (closeIdx === -1) return null;
+
+    const inner = norm.slice(idx + 1, closeIdx);
+    // Reject nested parentheses inside a factor group
+    if (!inner || inner.includes('(')) return null;
+
+    const polyMap = parseMultivariatePolynomial(inner);
+    if (!polyMap) return null;
+
+    const canonical = canonicalizeFactorPolynomial(polyMap);
+    if (!canonical) return null;
+
+    idx = closeIdx + 1;
+
+    // Optional positive integer exponent on the factor group (e.g., "(x+1)^2")
+    let exponent = 1;
+    if (idx < norm.length && norm[idx] === '^') {
+      idx++;
+      const expMatch = norm.slice(idx).match(/^(\d+)/);
+      if (!expMatch) return null;
+      exponent = Number(expMatch[1]);
+      if (!Number.isInteger(exponent) || exponent < 1 || exponent > 12) return null;
+      idx += expMatch[1].length;
+    }
+
+    for (let k = 0; k < exponent; k++) {
+      coeff *= canonical.sign;
+      factors.push(canonical.key);
+    }
+  }
+
+  // Must contain at least one parenthesized factor group so unfactored polynomials are rejected
+  if (factors.length === 0) {
+    return null;
+  }
+
+  factors.sort();
+  return { coeff, factors };
+}
+
+/**
+ * Compares two factored expressions strictly by their canonical factor decomposition.
+ * - Ignores whitespace, Unicode minus signs, and `^` vs Unicode superscripts (`²`).
+ * - Allows commutative factor order: `(x + 1)(x - 4)` === `(x - 4)(x + 1)`.
+ * - Allows commutative term order inside factors: `(4 + x)` === `(x + 4)`.
+ * - Treats repeated-factor powers and expanded factor pairs as equal: `(x + 1)^2` === `(x + 1)(x + 1)`.
+ * - Does NOT expand polynomials, so unfactored inputs like `x^2 - 3x - 4` are rejected.
+ */
+export function areFactoredExpressionsEqual(userExpr: string, expectedExpr: string): boolean {
+  const userParsed = parseFactoredForm(userExpr);
+  const expectedParsed = parseFactoredForm(expectedExpr);
+  if (!userParsed || !expectedParsed) return false;
+
+  if (Math.abs(userParsed.coeff - expectedParsed.coeff) > 1e-9) {
+    return false;
+  }
+
+  if (userParsed.factors.length !== expectedParsed.factors.length) {
+    return false;
+  }
+
+  return userParsed.factors.every((factor, index) => factor === expectedParsed.factors[index]);
+}
+
 export type ExerciseAttemptInput =
   | { questionType: 'division'; quotient: string; remainder: string }
   | { questionType: 'prove-division'; quotient: string; remainder: string }
@@ -262,9 +409,13 @@ export function evaluateDivisionOrProof(
 export function evaluateExpressionAnswer(
   expectedAnswer: string,
   userAnswer: string,
-  unitSuffix?: string
+  unitSuffix?: string,
+  matchMode: 'algebraic' | 'factored' = 'algebraic'
 ): ExerciseEvaluationResult {
-  const answerCorrect = areAlgebraicExpressionsEqual(userAnswer, expectedAnswer, { unitSuffix });
+  const answerCorrect =
+    matchMode === 'factored'
+      ? areFactoredExpressionsEqual(userAnswer, expectedAnswer)
+      : areAlgebraicExpressionsEqual(userAnswer, expectedAnswer, { unitSuffix });
   return {
     isCorrect: answerCorrect,
     answerCorrect,

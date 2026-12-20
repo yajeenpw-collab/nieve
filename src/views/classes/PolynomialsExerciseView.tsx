@@ -76,6 +76,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Polynomial Division'
       : topic.id === 'cgbse-g10-math-c1-ex2'
       ? 'Remainder & Factor Theorem'
+      : topic.id === 'cgbse-g10-math-c1-ex3'
+      ? 'Factorisation'
       : null;
 
   const solvedCount = useMemo(() => {

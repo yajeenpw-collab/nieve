@@ -23,8 +23,10 @@ test('lazy chapter registry loads CGBSE Class 10 Polynomials module asynchronous
   assert.equal(first.exercises[0].questionCount, 12);
   assert.equal(first.exercises[1].isReady, true);
   assert.equal(first.exercises[1].questionCount, 17);
-  assert.equal(first.exercises[2].isReady, false);
+  assert.equal(first.exercises[2].isReady, true);
+  assert.equal(first.exercises[2].questionCount, 12);
   assert.equal(first.exercises[3].isReady, false);
+  assert.equal(first.exercises[3].questionCount, 0);
 
   const second = await loadChapterModule('cgbse-g10-math-c1', 'cgbse');
   assert.strictEqual(first, second);

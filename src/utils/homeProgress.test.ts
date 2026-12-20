@@ -6,6 +6,7 @@ import {
   getPolynomialsEx1ResumeTarget,
   getRealExercise1Progress,
   getRealExercise2Progress,
+  getRealExercise3Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -145,6 +146,48 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_polynomials_questions_cgbse-g10-math-c1-ex2'
+      )
+    );
+  });
+
+  it('persists Exercise 3 progress under its own localStorage key without affecting Exercise 1 or Exercise 2', () => {
+    assert.equal(getRealExercise3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    submitExerciseAttempt('cgbse-g10-math-c1-ex2', 'cgbse-g10-math-c1-ex2-q1-1', {
+      questionType: 'expression',
+      answer: '15',
+    });
+
+    const ex3Initial = getRealExercise3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex3Initial);
+    assert.equal(ex3Initial.solvedCount, 0);
+    assert.equal(ex3Initial.totalQuestions, 12);
+
+    // Submit Exercise 3 Q1 (reversed factor order) and Q6 (MCQ option A)
+    submitExerciseAttempt('cgbse-g10-math-c1-ex3', 'cgbse-g10-math-c1-ex3-q1', {
+      questionType: 'expression',
+      answer: '(x + 1)(x - 4)',
+    });
+    submitExerciseAttempt('cgbse-g10-math-c1-ex3', 'cgbse-g10-math-c1-ex3-q6', {
+      questionType: 'mcq',
+      selectedOptionId: 'opt-a',
+    });
+
+    const ex1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealExercise2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex3After = getRealExercise3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After && ex3After);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex1After.totalQuestions, 12);
+    assert.equal(ex2After.solvedCount, 1);
+    assert.equal(ex2After.totalQuestions, 17);
+    assert.equal(ex3After.solvedCount, 2);
+    assert.equal(ex3After.totalQuestions, 12);
+    assert.equal(ex3After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_polynomials_questions_cgbse-g10-math-c1-ex3'
       )
     );
   });

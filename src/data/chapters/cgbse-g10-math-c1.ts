@@ -3,12 +3,14 @@ import {
   POLYNOMIALS_EXERCISES,
   VERIFIED_EXERCISE_1_QUESTIONS,
   VERIFIED_EXERCISE_2_QUESTIONS,
+  VERIFIED_EXERCISE_3_QUESTIONS,
 } from '../cgbseClass10MathPolynomialsData';
 import { ExercisesChapterModule } from './types';
 
 const VERIFIED_BY_EXERCISE_ID = {
   'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
   'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
+  'cgbse-g10-math-c1-ex3': VERIFIED_EXERCISE_3_QUESTIONS,
 };
 
 export const chapterModule: ExercisesChapterModule = {
@@ -32,6 +34,7 @@ export const chapterModule: ExercisesChapterModule = {
   verifiedQuestionsByExerciseId: {
     'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
     'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
+    'cgbse-g10-math-c1-ex3': VERIFIED_EXERCISE_3_QUESTIONS,
   },
 };
 

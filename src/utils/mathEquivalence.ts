@@ -160,14 +160,14 @@ export function parseMultivariatePolynomial(
 }
 
 /**
- * Parses a numeric integer, decimal, or rational fraction (e.g., "51/8", "-269 / 27", "15")
- * into a finite number. Returns null if the expression is not a pure numeric/rational value.
+ * Parses a numeric integer, decimal, or rational fraction (e.g., "51/8", "-269 / 27", "4/-5", "-3/-5", "-10")
+ * into a finite number. Returns null if the expression is not a pure numeric/rational value or divides by 0.
  */
 export function parseRationalNumber(expr: string, unitSuffix?: string): number | null {
   const norm = normalizeAlgebraicExpression(expr, unitSuffix);
   if (!norm) return null;
 
-  // Match optional sign, integer/decimal numerator, optional "/denominator"
+  // Match optional sign, integer/decimal numerator, "/denominator"
   const fracMatch = norm.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
   if (fracMatch) {
     const numerator = Number(fracMatch[1]);
@@ -176,6 +176,26 @@ export function parseRationalNumber(expr: string, unitSuffix?: string): number |
       return null;
     }
     return numerator / denominator;
+  }
+
+  return null;
+}
+
+/**
+ * Parses an integer, decimal, or rational fraction (e.g. "-10", "24", "-10/1", "4/-5", "-3/-5")
+ * into a finite number. Rejects non-numeric expressions and division by zero.
+ */
+export function parseNumericOrRational(expr: string, unitSuffix?: string): number | null {
+  const norm = normalizeAlgebraicExpression(expr, unitSuffix);
+  if (!norm) return null;
+
+  if (norm.includes('/')) {
+    return parseRationalNumber(expr, unitSuffix);
+  }
+
+  if (/^[+-]?\d+(?:\.\d+)?$/.test(norm)) {
+    const value = Number(norm);
+    return Number.isFinite(value) ? value : null;
   }
 
   return null;
@@ -200,15 +220,15 @@ export function areAlgebraicExpressionsEqual(
   const normExpected = normalizeAlgebraicExpression(expectedExpr, options?.unitSuffix);
   if (!normUser || !normExpected) return false;
 
-  // Handle rational fraction equivalence (e.g., "51 / 8" vs "51/8", "-2/4" vs "-1/2")
+  // Handle rational/numeric equivalence (e.g., "51 / 8" vs "51/8", "-10/1" vs "-10", "-3/-5" vs "3/5")
   // and always reject invalid zero-denominator fractions even when strings match literally.
   if (normUser.includes('/') || normExpected.includes('/')) {
-    const expFrac = parseRationalNumber(expectedExpr, options?.unitSuffix);
-    const userFrac = parseRationalNumber(userExpr, options?.unitSuffix);
-    if (expFrac === null || userFrac === null) {
+    const expNum = parseNumericOrRational(expectedExpr, options?.unitSuffix);
+    const userNum = parseNumericOrRational(userExpr, options?.unitSuffix);
+    if (expNum === null || userNum === null) {
       return false;
     }
-    return Math.abs(userFrac - expFrac) < 1e-9;
+    return Math.abs(userNum - expNum) < 1e-9;
   }
 
   if (normUser === normExpected) return true;
@@ -376,10 +396,50 @@ export function areFactoredExpressionsEqual(userExpr: string, expectedExpr: stri
   return userParsed.factors.every((factor, index) => factor === expectedParsed.factors[index]);
 }
 
+/**
+ * Matches a pair/list of polynomial factors written either as a product
+ * (e.g. `(x - 3)(x - 4)` in either order) OR separated by a comma or `and`
+ * (e.g. `x - 3, x - 4`, `(x - 3), (x - 4)`, `x - 3 and x - 4`).
+ * Rejects wrong signs, missing factors, or unfactored polynomials.
+ */
+export function areFactorListExpressionsEqual(userExpr: string, expectedExpr: string): boolean {
+  if (!userExpr || !expectedExpr) return false;
+
+  if (areFactoredExpressionsEqual(userExpr, expectedExpr)) {
+    return true;
+  }
+
+  const trimmed = userExpr.trim();
+  const parts = trimmed.includes(',')
+    ? trimmed.split(',')
+    : /\band\b/i.test(trimmed)
+    ? trimmed.split(/\band\b/i)
+    : null;
+
+  if (!parts || parts.length < 2) {
+    return false;
+  }
+
+  const wrappedParts: string[] = [];
+  for (const rawPart of parts) {
+    const part = rawPart.trim();
+    if (!part) return false;
+
+    const alreadyWrapped =
+      part.startsWith('(') &&
+      part.endsWith(')') &&
+      part.indexOf(')', 1) === part.length - 1;
+    wrappedParts.push(alreadyWrapped ? part : `(${part})`);
+  }
+
+  return areFactoredExpressionsEqual(wrappedParts.join(''), expectedExpr);
+}
+
 export type ExerciseAttemptInput =
   | { questionType: 'division'; quotient: string; remainder: string }
   | { questionType: 'prove-division'; quotient: string; remainder: string }
   | { questionType: 'expression'; answer: string }
+  | { questionType: 'dual-input'; valueA: string; valueB: string }
   | { questionType: 'verify-boolean'; choice: 'yes' | 'no' | null; remainder: string }
   | { questionType: 'mcq'; selectedOptionId: string | null };
 
@@ -388,6 +448,8 @@ export interface ExerciseEvaluationResult {
   quotientCorrect?: boolean;
   remainderCorrect?: boolean;
   answerCorrect?: boolean;
+  fieldACorrect?: boolean;
+  fieldBCorrect?: boolean;
   choiceCorrect?: boolean;
 }
 
@@ -410,15 +472,50 @@ export function evaluateExpressionAnswer(
   expectedAnswer: string,
   userAnswer: string,
   unitSuffix?: string,
-  matchMode: 'algebraic' | 'factored' = 'algebraic'
+  matchMode: 'algebraic' | 'factored' | 'factor-list' = 'algebraic'
 ): ExerciseEvaluationResult {
   const answerCorrect =
     matchMode === 'factored'
       ? areFactoredExpressionsEqual(userAnswer, expectedAnswer)
+      : matchMode === 'factor-list'
+      ? areFactorListExpressionsEqual(userAnswer, expectedAnswer)
       : areAlgebraicExpressionsEqual(userAnswer, expectedAnswer, { unitSuffix });
   return {
     isCorrect: answerCorrect,
     answerCorrect,
+  };
+}
+
+function areDualFieldValuesEqual(
+  userVal: string,
+  expectedVal: string,
+  unitSuffix?: string
+): boolean {
+  const userNum = parseNumericOrRational(userVal, unitSuffix);
+  const expNum = parseNumericOrRational(expectedVal, unitSuffix);
+  if (userNum !== null && expNum !== null) {
+    return Math.abs(userNum - expNum) < 1e-9;
+  }
+  if (userVal.includes('/') || expectedVal.includes('/')) {
+    return false;
+  }
+  return areAlgebraicExpressionsEqual(userVal, expectedVal, { unitSuffix });
+}
+
+export function evaluateDualInputAnswer(
+  expectedA: string,
+  expectedB: string,
+  userA: string,
+  userB: string,
+  unitSuffixA?: string,
+  unitSuffixB?: string
+): ExerciseEvaluationResult {
+  const fieldACorrect = areDualFieldValuesEqual(userA, expectedA, unitSuffixA);
+  const fieldBCorrect = areDualFieldValuesEqual(userB, expectedB, unitSuffixB);
+  return {
+    isCorrect: fieldACorrect && fieldBCorrect,
+    fieldACorrect,
+    fieldBCorrect,
   };
 }
 

@@ -7,6 +7,7 @@ import {
   areAlgebraicExpressionsEqual,
   evaluateBooleanVerification,
   evaluateDivisionOrProof,
+  evaluateDualInputAnswer,
   evaluateExpressionAnswer,
   evaluateMcqAnswer,
   ExerciseAttemptInput,
@@ -70,7 +71,8 @@ export interface ExpressionExerciseQuestion extends PolynomialQuestion {
   answerPlaceholder: string;
   expectedAnswer: string;
   unitSuffix?: string;
-  matchMode?: 'algebraic' | 'factored';
+  matchMode?: 'algebraic' | 'factored' | 'factor-list';
+  inputHint?: string;
   formulaHeading: string;
   solutionWorking: string;
   steps: DivisionStep[];
@@ -78,6 +80,28 @@ export interface ExpressionExerciseQuestion extends PolynomialQuestion {
   workingHeading?: string;
   userAnswer?: string;
   answerCorrect?: boolean;
+}
+
+export interface DualInputFieldSpec {
+  label: string;
+  placeholder: string;
+  expected: string;
+  unitSuffix?: string;
+  hint?: string;
+}
+
+export interface DualInputExerciseQuestion extends PolynomialQuestion {
+  questionType: 'dual-input';
+  givenItems: GivenValueItem[];
+  fieldA: DualInputFieldSpec;
+  fieldB: DualInputFieldSpec;
+  formulaHeading: string;
+  solutionWorking: string;
+  steps: DivisionStep[];
+  userValueA?: string;
+  userValueB?: string;
+  fieldACorrect?: boolean;
+  fieldBCorrect?: boolean;
 }
 
 export interface ProveDivisionExerciseQuestion extends PolynomialQuestion {
@@ -141,6 +165,7 @@ export interface McqExerciseQuestion extends PolynomialQuestion {
 export type InteractiveExerciseQuestion =
   | DivisionExerciseQuestion
   | ExpressionExerciseQuestion
+  | DualInputExerciseQuestion
   | ProveDivisionExerciseQuestion
   | VerifyBooleanExerciseQuestion
   | McqExerciseQuestion;
@@ -182,7 +207,7 @@ export const POLYNOMIALS_EXERCISES: PolynomialExerciseInfo[] = [
     id: 'cgbse-g10-math-c1-ex4',
     exerciseNumber: 4,
     title: 'Exercise 4',
-    description: 'Practice problems, remainder theorem, and questions for Exercise 4.',
+    description: 'Writing quadratic factors from zeros and finding sum and product of zeros.',
   },
 ];
 
@@ -736,6 +761,19 @@ export function evaluateExerciseQuestion(
       }
       return { isCorrect: false, choiceCorrect: false, remainderCorrect: false };
 
+    case 'dual-input':
+      if (attempt.questionType === 'dual-input') {
+        return evaluateDualInputAnswer(
+          question.fieldA.expected,
+          question.fieldB.expected,
+          attempt.valueA,
+          attempt.valueB,
+          question.fieldA.unitSuffix,
+          question.fieldB.unitSuffix
+        );
+      }
+      return { isCorrect: false, fieldACorrect: false, fieldBCorrect: false };
+
     case 'mcq':
       if (attempt.questionType === 'mcq') {
         return evaluateMcqAnswer(question.correctOptionId, attempt.selectedOptionId);
@@ -806,6 +844,16 @@ function hydrateVerifiedQuestion(
         userRemainder: typeof saved.userRemainder === 'string' ? saved.userRemainder : '',
         choiceCorrect: Boolean(saved.choiceCorrect),
         remainderCorrect: Boolean(saved.remainderCorrect),
+      };
+
+    case 'dual-input':
+      return {
+        ...verified,
+        ...baseProgress,
+        userValueA: typeof saved.userValueA === 'string' ? saved.userValueA : '',
+        userValueB: typeof saved.userValueB === 'string' ? saved.userValueB : '',
+        fieldACorrect: Boolean(saved.fieldACorrect),
+        fieldBCorrect: Boolean(saved.fieldBCorrect),
       };
 
     case 'mcq':
@@ -1789,10 +1837,353 @@ export const VERIFIED_EXERCISE_3_QUESTIONS: InteractiveExerciseQuestion[] = [
   },
 ];
 
+/**
+ * Verified CGBSE Class 10 Mathematics Chapter 1 Exercise 4 Textbook Questions (10 questions)
+ * Topic: Zeros & Coefficients of Quadratic Polynomials
+ */
+export const VERIFIED_EXERCISE_4_QUESTIONS: InteractiveExerciseQuestion[] = [
+  // Q1(i)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q1-1',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 1,
+    questionNumber: 1,
+    shortLabel: '1(i)',
+    questionType: 'expression',
+    matchMode: 'factor-list',
+    questionText:
+      'Zeros of a quadratic polynomial of the form ax² + bx + c are given below. Write the factors of the polynomial: (3, 4)',
+    givenItems: [{ label: 'Given Zeros', value: '3, 4', tone: 'blue' }],
+    answerLabel: 'Factors',
+    answerPlaceholder: 'Enter both factors',
+    inputHint: 'e.g. product or comma-separated factors',
+    expectedAnswer: '(x - 3)(x - 4)',
+    formulaHeading: 'Factor Theorem from Zeros',
+    solutionWorking: [
+      'Given zeros: α = 3 and β = 4',
+      'By Factor Theorem, if α is a zero then (x − α) is a factor.',
+      'Factors: (x − 3) and (x − 4)',
+      'Product form: (x − 3)(x − 4)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'α = 3 ⇒ factor is (x − 3)' },
+      { stepNumber: 2, calculation: 'β = 4 ⇒ factor is (x − 4)' },
+      { stepNumber: 3, calculation: 'Factors: (x − 3)(x − 4)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(ii)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q1-2',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 1,
+    questionNumber: 2,
+    shortLabel: '1(ii)',
+    questionType: 'expression',
+    matchMode: 'factor-list',
+    questionText:
+      'Zeros of a quadratic polynomial of the form ax² + bx + c are given below. Write the factors of the polynomial: (−2, −3)',
+    givenItems: [{ label: 'Given Zeros', value: '−2, −3', tone: 'blue' }],
+    answerLabel: 'Factors',
+    answerPlaceholder: 'Enter both factors',
+    inputHint: 'e.g. product or comma-separated factors',
+    expectedAnswer: '(x + 2)(x + 3)',
+    formulaHeading: 'Factor Theorem from Zeros',
+    solutionWorking: [
+      'Given zeros: α = −2 and β = −3',
+      'x − (−2) = x + 2',
+      'x − (−3) = x + 3',
+      'Factors: (x + 2) and (x + 3)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x − (−2) = x + 2' },
+      { stepNumber: 2, calculation: 'x − (−3) = x + 3' },
+      { stepNumber: 3, calculation: 'Factors: (x + 2)(x + 3)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(iii)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q1-3',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 1,
+    questionNumber: 3,
+    shortLabel: '1(iii)',
+    questionType: 'mcq',
+    questionText:
+      'Zeros of a quadratic polynomial of the form ax² + bx + c are given below. Write the factors of the polynomial: (1/2, −1/2)',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'x − 1/2 and x + 1/2' },
+      { id: 'opt-b', label: 'B', text: 'x + 1/2 and x + 1/2' },
+      { id: 'opt-c', label: 'C', text: 'x − 1/2 and x − 1/2' },
+      { id: 'opt-d', label: 'D', text: 'x − 2 and x + 2' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'x − (1/2) = x − 1/2 and x − (−1/2) = x + 1/2. So the factors are (x − 1/2) and (x + 1/2).',
+    steps: [
+      { stepNumber: 1, calculation: 'x − (1/2) = x − 1/2' },
+      { stepNumber: 2, calculation: 'x − (−1/2) = x + 1/2' },
+      { stepNumber: 3, calculation: 'Factors: (x − 1/2) and (x + 1/2)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(iv)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q1-4',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 2,
+    questionNumber: 4,
+    shortLabel: '1(iv)',
+    questionType: 'expression',
+    matchMode: 'factor-list',
+    questionText:
+      'Zeros of a quadratic polynomial of the form ax² + bx + c are given below. Write the factors of the polynomial: (15, 17)',
+    givenItems: [{ label: 'Given Zeros', value: '15, 17', tone: 'blue' }],
+    answerLabel: 'Factors',
+    answerPlaceholder: 'Enter both factors',
+    inputHint: 'e.g. product or comma-separated factors',
+    expectedAnswer: '(x - 15)(x - 17)',
+    formulaHeading: 'Factor Theorem from Zeros',
+    solutionWorking: [
+      'Given zeros: α = 15 and β = 17',
+      'By Factor Theorem, if α is a zero then (x − α) is a factor.',
+      'Factors: (x − 15) and (x − 17)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'α = 15 ⇒ factor is (x − 15)' },
+      { stepNumber: 2, calculation: 'β = 17 ⇒ factor is (x − 17)' },
+      { stepNumber: 3, calculation: 'Factors: (x − 15)(x − 17)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(v)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q1-5',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 2,
+    questionNumber: 5,
+    shortLabel: '1(v)',
+    questionType: 'expression',
+    matchMode: 'factor-list',
+    questionText:
+      'Zeros of a quadratic polynomial of the form ax² + bx + c are given below. Write the factors of the polynomial: (−18, 12)',
+    givenItems: [{ label: 'Given Zeros', value: '−18, 12', tone: 'blue' }],
+    answerLabel: 'Factors',
+    answerPlaceholder: 'Enter both factors',
+    inputHint: 'e.g. product or comma-separated factors',
+    expectedAnswer: '(x + 18)(x - 12)',
+    formulaHeading: 'Factor Theorem from Zeros',
+    solutionWorking: [
+      'Given zeros: α = −18 and β = 12',
+      'x − (−18) = x + 18',
+      'x − 12 = x − 12',
+      'Factors: (x + 18) and (x − 12)',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x − (−18) = x + 18' },
+      { stepNumber: 2, calculation: 'x − 12 = x − 12' },
+      { stepNumber: 3, calculation: 'Factors: (x + 18)(x − 12)' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(i)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q2-1',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 2,
+    questionNumber: 6,
+    shortLabel: '2(i)',
+    questionType: 'dual-input',
+    questionText:
+      'Find the sum and product of the zeros of the following quadratic polynomial: x² + 10x + 24',
+    givenItems: [{ label: 'Polynomial', value: 'x² + 10x + 24', tone: 'blue' }],
+    fieldA: {
+      label: 'Sum of zeros (−b/a)',
+      placeholder: 'Enter sum',
+      expected: '-10',
+    },
+    fieldB: {
+      label: 'Product of zeros (c/a)',
+      placeholder: 'Enter product',
+      expected: '24',
+    },
+    formulaHeading: 'Sum & Product of Zeros',
+    solutionWorking: [
+      'Compare x² + 10x + 24 with ax² + bx + c:',
+      'a = 1,  b = 10,  c = 24',
+      '',
+      'Sum of zeros     = −b/a = −10/1 = −10',
+      'Product of zeros =  c/a =  24/1 =  24',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a = 1, b = 10, c = 24' },
+      { stepNumber: 2, calculation: 'Sum = −b/a = −10/1 = −10' },
+      { stepNumber: 3, calculation: 'Product = c/a = 24/1 = 24' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(ii)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q2-2',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 3,
+    questionNumber: 7,
+    shortLabel: '2(ii)',
+    questionType: 'dual-input',
+    questionText:
+      'Find the sum and product of the zeros of the following quadratic polynomial: 2x² − 7x − 9',
+    givenItems: [{ label: 'Polynomial', value: '2x² − 7x − 9', tone: 'blue' }],
+    fieldA: {
+      label: 'Sum of zeros (−b/a)',
+      placeholder: 'Enter sum',
+      expected: '7/2',
+    },
+    fieldB: {
+      label: 'Product of zeros (c/a)',
+      placeholder: 'Enter product',
+      expected: '-9/2',
+    },
+    formulaHeading: 'Sum & Product of Zeros',
+    solutionWorking: [
+      'Compare 2x² − 7x − 9 with ax² + bx + c:',
+      'a = 2,  b = −7,  c = −9',
+      '',
+      'Sum of zeros     = −b/a = −(−7)/2 = 7/2',
+      'Product of zeros =  c/a = −9/2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a = 2, b = −7, c = −9' },
+      { stepNumber: 2, calculation: 'Sum = −b/a = −(−7)/2 = 7/2' },
+      { stepNumber: 3, calculation: 'Product = c/a = −9/2' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(iii)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q2-3',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 3,
+    questionNumber: 8,
+    shortLabel: '2(iii)',
+    questionType: 'dual-input',
+    questionText:
+      'Find the sum and product of the zeros of the following quadratic polynomial: x² + 11x + 30',
+    givenItems: [{ label: 'Polynomial', value: 'x² + 11x + 30', tone: 'blue' }],
+    fieldA: {
+      label: 'Sum of zeros (−b/a)',
+      placeholder: 'Enter sum',
+      expected: '-11',
+    },
+    fieldB: {
+      label: 'Product of zeros (c/a)',
+      placeholder: 'Enter product',
+      expected: '30',
+    },
+    formulaHeading: 'Sum & Product of Zeros',
+    solutionWorking: [
+      'Compare x² + 11x + 30 with ax² + bx + c:',
+      'a = 1,  b = 11,  c = 30',
+      '',
+      'Sum of zeros     = −b/a = −11/1 = −11',
+      'Product of zeros =  c/a =  30/1 =  30',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a = 1, b = 11, c = 30' },
+      { stepNumber: 2, calculation: 'Sum = −b/a = −11/1 = −11' },
+      { stepNumber: 3, calculation: 'Product = c/a = 30/1 = 30' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(iv)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q2-4',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 3,
+    questionNumber: 9,
+    shortLabel: '2(iv)',
+    questionType: 'dual-input',
+    questionText:
+      'Find the sum and product of the zeros of the following quadratic polynomial: −5x² + 3x + 4',
+    givenItems: [{ label: 'Polynomial', value: '−5x² + 3x + 4', tone: 'blue' }],
+    fieldA: {
+      label: 'Sum of zeros (−b/a)',
+      placeholder: 'Enter sum',
+      expected: '3/5',
+    },
+    fieldB: {
+      label: 'Product of zeros (c/a)',
+      placeholder: 'Enter product',
+      expected: '-4/5',
+    },
+    formulaHeading: 'Sum & Product of Zeros',
+    solutionWorking: [
+      'Compare −5x² + 3x + 4 with ax² + bx + c:',
+      'a = −5,  b = 3,  c = 4',
+      '',
+      'Sum of zeros     = −b/a = −3/−5 = 3/5',
+      'Product of zeros =  c/a =  4/−5 = −4/5',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a = −5, b = 3, c = 4' },
+      { stepNumber: 2, calculation: 'Sum = −b/a = −3/−5 = 3/5' },
+      { stepNumber: 3, calculation: 'Product = c/a = 4/−5 = −4/5' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(v)
+  {
+    id: 'cgbse-g10-math-c1-ex4-q2-5',
+    exerciseId: 'cgbse-g10-math-c1-ex4',
+    batchNumber: 4,
+    questionNumber: 10,
+    shortLabel: '2(v)',
+    questionType: 'dual-input',
+    questionText:
+      'Find the sum and product of the zeros of the following quadratic polynomial: x² + x − 12',
+    givenItems: [{ label: 'Polynomial', value: 'x² + x − 12', tone: 'blue' }],
+    fieldA: {
+      label: 'Sum of zeros (−b/a)',
+      placeholder: 'Enter sum',
+      expected: '-1',
+    },
+    fieldB: {
+      label: 'Product of zeros (c/a)',
+      placeholder: 'Enter product',
+      expected: '-12',
+    },
+    formulaHeading: 'Sum & Product of Zeros',
+    solutionWorking: [
+      'Compare x² + x − 12 with ax² + bx + c:',
+      'a = 1,  b = 1,  c = −12',
+      '',
+      'Sum of zeros     = −b/a = −1/1 = −1',
+      'Product of zeros =  c/a = −12/1 = −12',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a = 1, b = 1, c = −12' },
+      { stepNumber: 2, calculation: 'Sum = −b/a = −1/1 = −1' },
+      { stepNumber: 3, calculation: 'Product = c/a = −12/1 = −12' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+];
+
 const VERIFIED_EXERCISES_BY_ID: Record<string, InteractiveExerciseQuestion[]> = {
   'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
   'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
   'cgbse-g10-math-c1-ex3': VERIFIED_EXERCISE_3_QUESTIONS,
+  'cgbse-g10-math-c1-ex4': VERIFIED_EXERCISE_4_QUESTIONS,
 };
 
 /**
@@ -1906,6 +2297,16 @@ export const submitExerciseAttempt = (
           remainderCorrect: Boolean(evaluation.remainderCorrect),
         };
 
+      case 'dual-input':
+        return {
+          ...q,
+          ...sharedUpdate,
+          userValueA: attempt.questionType === 'dual-input' ? attempt.valueA : '',
+          userValueB: attempt.questionType === 'dual-input' ? attempt.valueB : '',
+          fieldACorrect: Boolean(evaluation.fieldACorrect),
+          fieldBCorrect: Boolean(evaluation.fieldBCorrect),
+        };
+
       case 'mcq':
         return {
           ...q,
@@ -1964,6 +2365,15 @@ export const resetExerciseAttempt = (
           userRemainder: '',
           choiceCorrect: false,
           remainderCorrect: false,
+        };
+      case 'dual-input':
+        return {
+          ...q,
+          ...sharedReset,
+          userValueA: '',
+          userValueB: '',
+          fieldACorrect: false,
+          fieldBCorrect: false,
         };
       case 'mcq':
         return {

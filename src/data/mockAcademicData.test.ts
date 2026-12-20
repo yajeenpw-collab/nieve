@@ -14,6 +14,7 @@ import {
   VERIFIED_EXERCISE_1_QUESTIONS,
   VERIFIED_EXERCISE_2_QUESTIONS,
   VERIFIED_EXERCISE_3_QUESTIONS,
+  VERIFIED_EXERCISE_4_QUESTIONS,
 } from './cgbseClass10MathPolynomialsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
@@ -326,5 +327,96 @@ test('All 12 verified Exercise 3 questions evaluate accurately via evaluateExerc
   assert.equal(
     evaluateExerciseQuestion(byNum(8), { questionType: 'expression', answer: '12(x^2 - 2x + 1)' }).isCorrect,
     false
+  );
+});
+
+test('All 10 verified Exercise 4 questions evaluate accurately via evaluateExerciseQuestion', () => {
+  assert.equal(VERIFIED_EXERCISE_4_QUESTIONS.length, 10);
+
+  const byLabel = (label: string) =>
+    VERIFIED_EXERCISE_4_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_EXERCISE_4_QUESTIONS) {
+    if (q.questionType === 'expression') {
+      assert.equal(q.matchMode, 'factor-list');
+      assert.equal(q.answerPlaceholder, 'Enter both factors');
+      assert.equal(q.inputHint, 'e.g. product or comma-separated factors');
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }).isCorrect,
+        true
+      );
+    } else if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: 'opt-a' }).isCorrect,
+        true
+      );
+      for (const wrongId of ['opt-b', 'opt-c', 'opt-d']) {
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: wrongId }).isCorrect,
+          false
+        );
+      }
+    } else if (q.questionType === 'dual-input') {
+      // Do not spoil a, b, c before submitting
+      assert.equal(q.givenItems.length, 1);
+      assert.equal(q.fieldA.placeholder, 'Enter sum');
+      assert.equal(q.fieldB.placeholder, 'Enter product');
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+      );
+    }
+  }
+
+  // Q1(i), (ii), (iv), (v): product, reversed, comma, and "and" forms; reject wrong signs
+  assert.equal(evaluateExerciseQuestion(byLabel('1(i)'), { questionType: 'expression', answer: '(x - 4)(x - 3)' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(i)'), { questionType: 'expression', answer: 'x - 3, x - 4' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(i)'), { questionType: 'expression', answer: 'x - 3 and x - 4' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(i)'), { questionType: 'expression', answer: '(x + 3)(x + 4)' }).isCorrect, false);
+
+  assert.equal(evaluateExerciseQuestion(byLabel('1(ii)'), { questionType: 'expression', answer: 'x + 3, x + 2' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(ii)'), { questionType: 'expression', answer: 'x + 2 and x + 3' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(ii)'), { questionType: 'expression', answer: '(x - 2)(x - 3)' }).isCorrect, false);
+
+  assert.equal(evaluateExerciseQuestion(byLabel('1(iv)'), { questionType: 'expression', answer: 'x - 17, x - 15' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(iv)'), { questionType: 'expression', answer: 'x - 15 and x - 17' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(iv)'), { questionType: 'expression', answer: '(x + 15)(x + 17)' }).isCorrect, false);
+
+  assert.equal(evaluateExerciseQuestion(byLabel('1(v)'), { questionType: 'expression', answer: 'x - 12, x + 18' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(v)'), { questionType: 'expression', answer: 'x + 18 and x - 12' }).isCorrect, true);
+  assert.equal(evaluateExerciseQuestion(byLabel('1(v)'), { questionType: 'expression', answer: '(x - 18)(x + 12)' }).isCorrect, false);
+
+  // Q2 unnormalized fractions and partial-correct feedback
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(i)'), { questionType: 'dual-input', valueA: '-10/1', valueB: '24/1' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(ii)'), { questionType: 'dual-input', valueA: '7/2', valueB: '9/-2' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(iii)'), { questionType: 'dual-input', valueA: '-11/1', valueB: '30/1' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(iv)'), { questionType: 'dual-input', valueA: '-3/-5', valueB: '4/-5' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(v)'), { questionType: 'dual-input', valueA: '-1/1', valueB: '-12/1' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(iv)'), { questionType: 'dual-input', valueA: '3/5', valueB: '4/5' }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(i)'), { questionType: 'dual-input', valueA: '10', valueB: '24' }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: true }
   );
 });

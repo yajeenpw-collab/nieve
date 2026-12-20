@@ -7,6 +7,7 @@ import {
   getRealExercise1Progress,
   getRealExercise2Progress,
   getRealExercise3Progress,
+  getRealExercise4Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -188,6 +189,53 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_polynomials_questions_cgbse-g10-math-c1-ex3'
+      )
+    );
+  });
+
+  it('persists Exercise 4 progress under its own localStorage key without affecting Exercises 1-3', () => {
+    assert.equal(getRealExercise4Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    submitExerciseAttempt('cgbse-g10-math-c1-ex2', 'cgbse-g10-math-c1-ex2-q1-1', {
+      questionType: 'expression',
+      answer: '15',
+    });
+    submitExerciseAttempt('cgbse-g10-math-c1-ex3', 'cgbse-g10-math-c1-ex3-q1', {
+      questionType: 'expression',
+      answer: '(x - 4)(x + 1)',
+    });
+
+    const ex4Initial = getRealExercise4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex4Initial);
+    assert.equal(ex4Initial.solvedCount, 0);
+    assert.equal(ex4Initial.totalQuestions, 10);
+
+    // Submit Exercise 4 Q1(i) comma-separated and Q2(iv) unnormalized fraction signs
+    submitExerciseAttempt('cgbse-g10-math-c1-ex4', 'cgbse-g10-math-c1-ex4-q1-1', {
+      questionType: 'expression',
+      answer: 'x - 3, x - 4',
+    });
+    submitExerciseAttempt('cgbse-g10-math-c1-ex4', 'cgbse-g10-math-c1-ex4-q2-4', {
+      questionType: 'dual-input',
+      valueA: '-3/-5',
+      valueB: '4/-5',
+    });
+
+    const ex1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealExercise2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex3After = getRealExercise3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex4After = getRealExercise4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After && ex3After && ex4After);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex2After.solvedCount, 1);
+    assert.equal(ex3After.solvedCount, 1);
+    assert.equal(ex4After.solvedCount, 2);
+    assert.equal(ex4After.totalQuestions, 10);
+    assert.equal(ex4After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_polynomials_questions_cgbse-g10-math-c1-ex4'
       )
     );
   });

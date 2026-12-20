@@ -4,6 +4,7 @@ import {
   VERIFIED_EXERCISE_1_QUESTIONS,
   VERIFIED_EXERCISE_2_QUESTIONS,
   VERIFIED_EXERCISE_3_QUESTIONS,
+  VERIFIED_EXERCISE_4_QUESTIONS,
 } from '../cgbseClass10MathPolynomialsData';
 import { ExercisesChapterModule } from './types';
 
@@ -11,6 +12,7 @@ const VERIFIED_BY_EXERCISE_ID = {
   'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
   'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
   'cgbse-g10-math-c1-ex3': VERIFIED_EXERCISE_3_QUESTIONS,
+  'cgbse-g10-math-c1-ex4': VERIFIED_EXERCISE_4_QUESTIONS,
 };
 
 export const chapterModule: ExercisesChapterModule = {
@@ -35,6 +37,7 @@ export const chapterModule: ExercisesChapterModule = {
     'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
     'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
     'cgbse-g10-math-c1-ex3': VERIFIED_EXERCISE_3_QUESTIONS,
+    'cgbse-g10-math-c1-ex4': VERIFIED_EXERCISE_4_QUESTIONS,
   },
 };
 

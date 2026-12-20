@@ -78,6 +78,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Remainder & Factor Theorem'
       : topic.id === 'cgbse-g10-math-c1-ex3'
       ? 'Factorisation'
+      : topic.id === 'cgbse-g10-math-c1-ex4'
+      ? 'Zeros & Coefficients'
       : null;
 
   const solvedCount = useMemo(() => {
@@ -206,6 +208,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
               className={
                 questions.length > 12
                   ? 'grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-1.5'
+                  : questions.length === 10
+                  ? 'grid grid-cols-5 sm:grid-cols-10 gap-1.5'
                   : 'grid grid-cols-6 sm:grid-cols-12 gap-1.5'
               }
               role="tablist"

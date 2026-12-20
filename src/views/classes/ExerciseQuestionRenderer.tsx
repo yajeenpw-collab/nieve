@@ -33,6 +33,7 @@ interface ExerciseQuestionRendererProps {
 const QUESTION_TYPE_LABELS: Record<InteractiveExerciseQuestion['questionType'], string> = {
   division: 'Polynomial Long Division',
   expression: 'Algebraic Expression',
+  'dual-input': 'Zeros & Coefficients',
   'prove-division': 'Division Verification Proof',
   'verify-boolean': 'Factor & Remainder Check',
   mcq: 'Multiple Choice',
@@ -137,6 +138,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
   const [quotientInput, setQuotientInput] = useState<string>('');
   const [remainderInput, setRemainderInput] = useState<string>('');
   const [expressionInput, setExpressionInput] = useState<string>('');
+  const [valueAInput, setValueAInput] = useState<string>('');
+  const [valueBInput, setValueBInput] = useState<string>('');
   const [booleanChoice, setBooleanChoice] = useState<'yes' | 'no' | null>(null);
   const [mcqChoice, setMcqChoice] = useState<string | null>(null);
 
@@ -149,6 +152,10 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         break;
       case 'expression':
         setExpressionInput(question.userAnswer || '');
+        break;
+      case 'dual-input':
+        setValueAInput(question.userValueA || '');
+        setValueBInput(question.userValueB || '');
         break;
       case 'verify-boolean':
         setBooleanChoice(question.userChoice ?? null);
@@ -169,6 +176,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         return Boolean(quotientInput.trim() && remainderInput.trim());
       case 'expression':
         return Boolean(expressionInput.trim());
+      case 'dual-input':
+        return Boolean(valueAInput.trim() && valueBInput.trim());
       case 'verify-boolean':
         return Boolean(booleanChoice && remainderInput.trim());
       case 'mcq':
@@ -201,6 +210,13 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           answer: expressionInput.trim(),
         });
         break;
+      case 'dual-input':
+        onSubmitAttempt({
+          questionType: 'dual-input',
+          valueA: valueAInput.trim(),
+          valueB: valueBInput.trim(),
+        });
+        break;
       case 'verify-boolean':
         onSubmitAttempt({
           questionType: 'verify-boolean',
@@ -221,6 +237,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
     setQuotientInput('');
     setRemainderInput('');
     setExpressionInput('');
+    setValueAInput('');
+    setValueBInput('');
     setBooleanChoice(null);
     setMcqChoice(null);
     onResetAttempt();
@@ -311,11 +329,15 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </div>
       )}
 
-      {question.questionType === 'expression' && (
+      {(question.questionType === 'expression' || question.questionType === 'dual-input') && (
         <>
           <div
             className={`grid grid-cols-1 gap-2.5 min-w-0 ${
-              question.givenItems.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+              question.givenItems.length >= 3
+                ? 'sm:grid-cols-3'
+                : question.givenItems.length === 2
+                ? 'sm:grid-cols-2'
+                : ''
             }`}
           >
             {question.givenItems.map((item) => {
@@ -335,7 +357,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
               );
             })}
           </div>
-          {question.diagram === 'line-segment-midpoint' && <LineSegmentMidpointDiagram />}
+          {question.questionType === 'expression' &&
+            question.diagram === 'line-segment-midpoint' && <LineSegmentMidpointDiagram />}
         </>
       )}
 
@@ -437,6 +460,89 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                 <span className="inline-flex items-center px-3 text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-300 rounded-r-lg whitespace-nowrap shrink-0">
                   {question.unitSuffix}
                 </span>
+              )}
+            </div>
+            {question.inputHint && (
+              <p className="text-[11px] text-slate-500">{question.inputHint}</p>
+            )}
+          </div>
+        )}
+
+        {question.questionType === 'dual-input' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="space-y-1.5 min-w-0">
+              <label
+                htmlFor="dual-input-field-a"
+                className="text-xs font-bold text-slate-800 flex items-center justify-between gap-2"
+              >
+                <span>{question.fieldA.label}</span>
+                {question.isSubmitted && (
+                  <span
+                    className={`text-[11px] font-semibold whitespace-nowrap ${
+                      question.fieldACorrect ? 'text-emerald-700' : 'text-rose-600'
+                    }`}
+                  >
+                    {question.fieldACorrect ? '✓ Correct' : '✕ Needs correction'}
+                  </span>
+                )}
+              </label>
+              <div className="flex items-stretch gap-0 min-w-0">
+                <input
+                  id="dual-input-field-a"
+                  type="text"
+                  value={valueAInput}
+                  onChange={(e) => setValueAInput(e.target.value)}
+                  placeholder={question.fieldA.placeholder}
+                  className={`w-full min-w-0 text-sm font-mono px-3 py-2.5 border transition-all focus:outline-hidden ${
+                    question.fieldA.unitSuffix ? 'rounded-l-lg border-r-0' : 'rounded-lg'
+                  } ${getInputBorderClass(Boolean(question.isSubmitted), question.fieldACorrect)}`}
+                />
+                {question.fieldA.unitSuffix && (
+                  <span className="inline-flex items-center px-3 text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-300 rounded-r-lg whitespace-nowrap shrink-0">
+                    {question.fieldA.unitSuffix}
+                  </span>
+                )}
+              </div>
+              {question.fieldA.hint && (
+                <p className="text-[11px] text-slate-500">{question.fieldA.hint}</p>
+              )}
+            </div>
+
+            <div className="space-y-1.5 min-w-0">
+              <label
+                htmlFor="dual-input-field-b"
+                className="text-xs font-bold text-slate-800 flex items-center justify-between gap-2"
+              >
+                <span>{question.fieldB.label}</span>
+                {question.isSubmitted && (
+                  <span
+                    className={`text-[11px] font-semibold whitespace-nowrap ${
+                      question.fieldBCorrect ? 'text-emerald-700' : 'text-rose-600'
+                    }`}
+                  >
+                    {question.fieldBCorrect ? '✓ Correct' : '✕ Needs correction'}
+                  </span>
+                )}
+              </label>
+              <div className="flex items-stretch gap-0 min-w-0">
+                <input
+                  id="dual-input-field-b"
+                  type="text"
+                  value={valueBInput}
+                  onChange={(e) => setValueBInput(e.target.value)}
+                  placeholder={question.fieldB.placeholder}
+                  className={`w-full min-w-0 text-sm font-mono px-3 py-2.5 border transition-all focus:outline-hidden ${
+                    question.fieldB.unitSuffix ? 'rounded-l-lg border-r-0' : 'rounded-lg'
+                  } ${getInputBorderClass(Boolean(question.isSubmitted), question.fieldBCorrect)}`}
+                />
+                {question.fieldB.unitSuffix && (
+                  <span className="inline-flex items-center px-3 text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-300 rounded-r-lg whitespace-nowrap shrink-0">
+                    {question.fieldB.unitSuffix}
+                  </span>
+                )}
+              </div>
+              {question.fieldB.hint && (
+                <p className="text-[11px] text-slate-500">{question.fieldB.hint}</p>
               )}
             </div>
           </div>
@@ -641,6 +747,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                     `Quotient q(${varLabel}) and Remainder r(${varLabel}) = 0 verified — proof complete.`}
                   {question.questionType === 'expression' &&
                     `${question.answerLabel} matches the verified algebraic expression.`}
+                  {question.questionType === 'dual-input' &&
+                    `Both ${question.fieldA.label} and ${question.fieldB.label} are verified.`}
                   {question.questionType === 'verify-boolean' &&
                     `Both the remainder and your Yes/No conclusion are verified.`}
                   {question.questionType === 'mcq' && question.explanation}
@@ -673,8 +781,24 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                       <strong>{question.answerLabel} is incorrect:</strong>{' '}
                       {question.matchMode === 'factored'
                         ? 'Check the middle-term split and factor signs below.'
+                        : question.matchMode === 'factor-list'
+                        ? 'Check the sign of each factor (x − α) from the given zeros below.'
                         : 'Check the formula substitution and algebraic simplification below.'}
                     </li>
+                  )}
+                  {question.questionType === 'dual-input' && (
+                    <>
+                      {!question.fieldACorrect && (
+                        <li>
+                          <strong>{question.fieldA.label} is incorrect:</strong> Check the sign and ratio in the working below.
+                        </li>
+                      )}
+                      {!question.fieldBCorrect && (
+                        <li>
+                          <strong>{question.fieldB.label} is incorrect:</strong> Check the sign and ratio in the working below.
+                        </li>
+                      )}
+                    </>
                   )}
                   {question.questionType === 'verify-boolean' && (
                     <>
@@ -711,7 +835,7 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
               </h3>
             </div>
             <span className="text-xs font-medium text-slate-600">
-              {question.questionType === 'expression'
+              {question.questionType === 'expression' || question.questionType === 'dual-input'
                 ? question.formulaHeading
                 : question.questionType === 'mcq'
                 ? 'Concept Explanation'
@@ -731,7 +855,7 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
             </div>
           )}
 
-          {question.questionType === 'expression' && (
+          {(question.questionType === 'expression' || question.questionType === 'dual-input') && (
             <div className="w-full max-w-full overflow-x-auto rounded-xl bg-slate-950 text-slate-100 border border-slate-800 p-4 sm:p-5 shadow-xs">
               <pre className="font-mono text-xs sm:text-sm leading-relaxed tracking-wide text-emerald-300 whitespace-pre select-all w-max min-w-full">
                 {question.solutionWorking}
@@ -782,6 +906,29 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                 {question.expectedAnswer}
                 {question.unitSuffix ? ` ${question.unitSuffix}` : ''}
               </span>
+            </div>
+          )}
+
+          {question.questionType === 'dual-input' && (
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm overflow-x-auto max-w-full">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-semibold text-slate-600 whitespace-nowrap">
+                  {question.fieldA.label}:
+                </span>
+                <span className="font-mono font-bold text-blue-700 bg-white px-2.5 py-0.5 rounded border border-slate-300 whitespace-nowrap">
+                  {question.fieldA.expected}
+                  {question.fieldA.unitSuffix ? ` ${question.fieldA.unitSuffix}` : ''}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-semibold text-slate-600 whitespace-nowrap">
+                  {question.fieldB.label}:
+                </span>
+                <span className="font-mono font-bold text-emerald-700 bg-white px-2.5 py-0.5 rounded border border-slate-300 whitespace-nowrap">
+                  {question.fieldB.expected}
+                  {question.fieldB.unitSuffix ? ` ${question.fieldB.unitSuffix}` : ''}
+                </span>
+              </div>
             </div>
           )}
 

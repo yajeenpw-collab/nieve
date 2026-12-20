@@ -39,7 +39,7 @@ test('CGBSE Class 10 grade, live subjects, and live chapters report ready status
   assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex1', 'cgbse'), true);
   assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex2', 'cgbse'), true);
   assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex3', 'cgbse'), true);
-  assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex4', 'cgbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex4', 'cgbse'), true);
 
   const hindiCh1 = getChapterReadiness('cgbse-g10-hin-c1', 'cgbse');
   assert.equal(hindiCh1.status, 'ready');
@@ -87,6 +87,7 @@ test('CBSE board is strictly isolated and never inherits CGBSE readiness', () =>
   assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex1', 'cbse'), false);
   assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex2', 'cbse'), false);
   assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex3', 'cbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c1-ex4', 'cbse'), false);
 });
 
 test('formatChapterDisplayTitle normalizes English casing while preserving Hindi/Sanskrit and IDs', () => {

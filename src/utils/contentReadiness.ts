@@ -51,6 +51,7 @@ export const LIVE_CHAPTER_REGISTRY: readonly LiveChapterRecord[] = [
       'cgbse-g10-math-c1-ex1',
       'cgbse-g10-math-c1-ex2',
       'cgbse-g10-math-c1-ex3',
+      'cgbse-g10-math-c1-ex4',
     ],
   },
   {

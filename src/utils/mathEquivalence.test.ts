@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import {
   areAlgebraicExpressionsEqual,
   areFactoredExpressionsEqual,
+  areFactorListExpressionsEqual,
   evaluateBooleanVerification,
   evaluateDivisionOrProof,
+  evaluateDualInputAnswer,
   evaluateExpressionAnswer,
   evaluateMcqAnswer,
   normalizeAlgebraicExpression,
   parseFactoredForm,
   parseMultivariatePolynomial,
+  parseNumericOrRational,
 } from './mathEquivalence';
 
 test('normalizes whitespace, unicode minus signs, superscripts, and optional units', () => {
@@ -160,5 +163,42 @@ test('matches canonical factored forms without expanding unfactored polynomials'
   assert.deepEqual(evaluateExpressionAnswer('(x - 4)(x + 1)', 'x^2 - 3x - 4', undefined, 'factored'), {
     isCorrect: false,
     answerCorrect: false,
+  });
+});
+
+test('matches factor lists and evaluates dual-input rational fields independently', () => {
+  // Factor-list matching: product, reversed, comma, and "and"
+  assert.equal(areFactorListExpressionsEqual('(x - 3)(x - 4)', '(x - 3)(x - 4)'), true);
+  assert.equal(areFactorListExpressionsEqual('(x - 4)(x - 3)', '(x - 3)(x - 4)'), true);
+  assert.equal(areFactorListExpressionsEqual('x - 3, x - 4', '(x - 3)(x - 4)'), true);
+  assert.equal(areFactorListExpressionsEqual('(x - 4), (x - 3)', '(x - 3)(x - 4)'), true);
+  assert.equal(areFactorListExpressionsEqual('x - 3 and x - 4', '(x - 3)(x - 4)'), true);
+  assert.equal(areFactorListExpressionsEqual('(x - 3) and (x - 4)', '(x - 3)(x - 4)'), true);
+  assert.equal(areFactorListExpressionsEqual('x + 3, x + 4', '(x - 3)(x - 4)'), false);
+  assert.equal(areFactorListExpressionsEqual('(x + 3)(x + 4)', '(x - 3)(x - 4)'), false);
+  assert.equal(areFactorListExpressionsEqual('x - 3', '(x - 3)(x - 4)'), false);
+  assert.equal(areFactorListExpressionsEqual('x - 3, ', '(x - 3)(x - 4)'), false);
+
+  // Numeric/rational parsing & unnormalized signs
+  assert.equal(parseNumericOrRational('-10/1'), -10);
+  assert.equal(parseNumericOrRational('24/1'), 24);
+  assert.equal(parseNumericOrRational('4/-5'), -0.8);
+  assert.equal(parseNumericOrRational('-3/-5'), 0.6);
+  assert.equal(parseNumericOrRational('-1/0'), null);
+
+  assert.deepEqual(evaluateDualInputAnswer('-10', '24', ' -10/1 ', '24/1'), {
+    isCorrect: true,
+    fieldACorrect: true,
+    fieldBCorrect: true,
+  });
+  assert.deepEqual(evaluateDualInputAnswer('3/5', '-4/5', '-3/-5', '4/-5'), {
+    isCorrect: true,
+    fieldACorrect: true,
+    fieldBCorrect: true,
+  });
+  assert.deepEqual(evaluateDualInputAnswer('7/2', '-9/2', '7/2', '9/2'), {
+    isCorrect: false,
+    fieldACorrect: true,
+    fieldBCorrect: false,
   });
 });

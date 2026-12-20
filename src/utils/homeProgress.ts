@@ -111,6 +111,17 @@ export function getRealExercise3Progress(
 }
 
 /**
+ * Reads real persisted Polynomials Exercise 4 progress from localStorage.
+ * Returns null if the active board/class is not CGBSE Class 10 or if localStorage is unavailable.
+ */
+export function getRealExercise4Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealExerciseProgress(board, myClass, 'cgbse-g10-math-c1-ex4', 'Exercise 4');
+}
+
+/**
  * Builds the exact Grade -> Subject -> Chapter -> Topic resume target for CGBSE Class 10 Polynomials Exercise 1.
  */
 export function getPolynomialsEx1ResumeTarget(): {

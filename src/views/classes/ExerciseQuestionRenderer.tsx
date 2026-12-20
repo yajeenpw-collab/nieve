@@ -247,7 +247,7 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span className="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-md tabular-nums shrink-0">
-            Question {question.questionNumber}
+            Question {question.shortLabel || question.questionNumber}
           </span>
           <span className="text-xs text-slate-600 font-medium">
             {QUESTION_TYPE_LABELS[question.questionType]}
@@ -682,7 +682,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                       )}
                       {!question.remainderCorrect && (
                         <li>
-                          <strong>Remainder r({question.variable}) is incorrect:</strong> Check the final subtraction step in the long division below.
+                          <strong>Remainder r({question.variable}) is incorrect:</strong> Check the final subtraction step{' '}
+                          {question.workingHeading ? 'in the working below' : 'in the long division below'}.
                         </li>
                       )}
                     </>
@@ -711,6 +712,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                 ? question.formulaHeading
                 : question.questionType === 'mcq'
                 ? 'Concept Explanation'
+                : question.questionType === 'verify-boolean'
+                ? question.workingHeading || 'Textbook Long-Division Format'
                 : 'Textbook Long-Division Format'}
             </span>
           </div>
@@ -782,14 +785,16 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           {question.questionType === 'verify-boolean' && (
             <div className="space-y-2.5">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm overflow-x-auto max-w-full">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-semibold text-slate-600 whitespace-nowrap">
-                    Quotient q({question.variable}):
-                  </span>
-                  <span className="font-mono font-bold text-blue-700 bg-white px-2.5 py-0.5 rounded border border-slate-300 whitespace-nowrap">
-                    {question.expectedQuotient}
-                  </span>
-                </div>
+                {question.expectedQuotient && (
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-semibold text-slate-600 whitespace-nowrap">
+                      Quotient q({question.variable}):
+                    </span>
+                    <span className="font-mono font-bold text-blue-700 bg-white px-2.5 py-0.5 rounded border border-slate-300 whitespace-nowrap">
+                      {question.expectedQuotient}
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="font-semibold text-slate-600 whitespace-nowrap">
                     Remainder r({question.variable}):

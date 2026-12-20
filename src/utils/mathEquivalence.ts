@@ -160,12 +160,35 @@ export function parseMultivariatePolynomial(
 }
 
 /**
+ * Parses a numeric integer, decimal, or rational fraction (e.g., "51/8", "-269 / 27", "15")
+ * into a finite number. Returns null if the expression is not a pure numeric/rational value.
+ */
+export function parseRationalNumber(expr: string, unitSuffix?: string): number | null {
+  const norm = normalizeAlgebraicExpression(expr, unitSuffix);
+  if (!norm) return null;
+
+  // Match optional sign, integer/decimal numerator, optional "/denominator"
+  const fracMatch = norm.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  if (fracMatch) {
+    const numerator = Number(fracMatch[1]);
+    const denominator = Number(fracMatch[2]);
+    if (!Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator === 0) {
+      return null;
+    }
+    return numerator / denominator;
+  }
+
+  return null;
+}
+
+/**
  * Compares two algebraic expressions for mathematical equivalence.
  * Supports:
  * - Arbitrary whitespace and Unicode minus signs
  * - Caret exponents (`x^3`) and Unicode superscripts (`x³`)
  * - Commutative term ordering (`3x + 2` === `2 + 3x`, `x - y` === `-y + x`)
  * - Multivariate monomial commutativity (`2xy` === `2yx`)
+ * - Rational fractions (`51/8` === `51 / 8`, `269/27` === `269 / 27`)
  * - Optional trailing unit stripping (`3x + 2 m` === `3x + 2` when unitSuffix is `m`)
  */
 export function areAlgebraicExpressionsEqual(
@@ -176,6 +199,18 @@ export function areAlgebraicExpressionsEqual(
   const normUser = normalizeAlgebraicExpression(userExpr, options?.unitSuffix);
   const normExpected = normalizeAlgebraicExpression(expectedExpr, options?.unitSuffix);
   if (!normUser || !normExpected) return false;
+
+  // Handle rational fraction equivalence (e.g., "51 / 8" vs "51/8", "-2/4" vs "-1/2")
+  // and always reject invalid zero-denominator fractions even when strings match literally.
+  if (normUser.includes('/') || normExpected.includes('/')) {
+    const expFrac = parseRationalNumber(expectedExpr, options?.unitSuffix);
+    const userFrac = parseRationalNumber(userExpr, options?.unitSuffix);
+    if (expFrac === null || userFrac === null) {
+      return false;
+    }
+    return Math.abs(userFrac - expFrac) < 1e-9;
+  }
+
   if (normUser === normExpected) return true;
 
   const mapUser = parseMultivariatePolynomial(userExpr, options?.unitSuffix);

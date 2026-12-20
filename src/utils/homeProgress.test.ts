@@ -5,6 +5,7 @@ import {
   formatBoardClassLabel,
   getPolynomialsEx1ResumeTarget,
   getRealExercise1Progress,
+  getRealExercise2Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -107,5 +108,44 @@ describe('homeProgress utilities', () => {
 
     assert.equal(formatBoardClassLabel('cgbse', CGBSE_CLASS_10_GRADE), 'CGBSE · Class 10');
     assert.equal(formatBoardClassLabel('cbse', null), 'CBSE · No class selected');
+  });
+
+  it('persists Exercise 2 progress under its own localStorage key without affecting Exercise 1', () => {
+    assert.equal(getRealExercise2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Exercise 1 with 1 solved question
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    const ex1Before = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2Initial = getRealExercise2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1Before && ex2Initial);
+    assert.equal(ex1Before.solvedCount, 1);
+    assert.equal(ex1Before.totalQuestions, 12);
+    assert.equal(ex2Initial.solvedCount, 0);
+    assert.equal(ex2Initial.totalQuestions, 17);
+
+    // Submit Exercise 2 Q1(ii) fraction and Q2(i) Factor Theorem
+    submitExerciseAttempt('cgbse-g10-math-c1-ex2', 'cgbse-g10-math-c1-ex2-q1-2', {
+      questionType: 'expression',
+      answer: '51 / 8',
+    });
+    submitExerciseAttempt('cgbse-g10-math-c1-ex2', 'cgbse-g10-math-c1-ex2-q2-1', {
+      questionType: 'verify-boolean',
+      choice: 'yes',
+      remainder: '0',
+    });
+
+    const ex1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealExercise2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex1After.totalQuestions, 12);
+    assert.equal(ex2After.solvedCount, 2);
+    assert.equal(ex2After.totalQuestions, 17);
+    assert.equal(ex2After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_polynomials_questions_cgbse-g10-math-c1-ex2'
+      )
+    );
   });
 });

@@ -2,8 +2,14 @@ import {
   POLYNOMIALS_CHAPTER_ID,
   POLYNOMIALS_EXERCISES,
   VERIFIED_EXERCISE_1_QUESTIONS,
+  VERIFIED_EXERCISE_2_QUESTIONS,
 } from '../cgbseClass10MathPolynomialsData';
 import { ExercisesChapterModule } from './types';
+
+const VERIFIED_BY_EXERCISE_ID = {
+  'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
+  'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
+};
 
 export const chapterModule: ExercisesChapterModule = {
   board: 'cgbse',
@@ -14,8 +20,9 @@ export const chapterModule: ExercisesChapterModule = {
   subtitle: 'Step-by-step polynomial division, factor theorem, and remainder theorem exercises.',
   mode: 'exercises',
   exercises: POLYNOMIALS_EXERCISES.map((ex) => {
-    const isEx1 = ex.id === 'cgbse-g10-math-c1-ex1';
-    const questionCount = isEx1 ? VERIFIED_EXERCISE_1_QUESTIONS.length : 0;
+    const questions =
+      VERIFIED_BY_EXERCISE_ID[ex.id as keyof typeof VERIFIED_BY_EXERCISE_ID] ?? [];
+    const questionCount = questions.length;
     return {
       ...ex,
       questionCount,
@@ -24,6 +31,7 @@ export const chapterModule: ExercisesChapterModule = {
   }),
   verifiedQuestionsByExerciseId: {
     'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
+    'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
   },
 };
 

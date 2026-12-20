@@ -38,18 +38,19 @@ export function hasLiveSubjectContent(subjectId: string, board: BoardType): bool
 }
 
 /**
- * Reads real persisted Polynomials Exercise 1 progress from localStorage.
+ * Reads real persisted Polynomials exercise progress from localStorage.
  * Returns null if the active board/class is not CGBSE Class 10 or if localStorage is unavailable.
  */
-export function getRealExercise1Progress(
+export function getRealExerciseProgress(
   board: BoardType,
-  myClass: Grade | null
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string
 ): ExerciseProgressSummary | null {
   if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
     return null;
   }
 
-  const exerciseId = 'cgbse-g10-math-c1-ex1';
   let questions: InteractiveExerciseQuestion[] = [];
   try {
     questions = getPolynomialsQuestions(exerciseId) as InteractiveExerciseQuestion[];
@@ -67,13 +68,35 @@ export function getRealExercise1Progress(
     exerciseId,
     subjectName: 'Mathematics',
     chapterName: 'Polynomials',
-    exerciseTitle: 'Exercise 1',
+    exerciseTitle,
     solvedCount,
     attemptedCount,
     totalQuestions,
     hasStarted: attemptedCount > 0,
     isComplete: totalQuestions > 0 && solvedCount === totalQuestions,
   };
+}
+
+/**
+ * Reads real persisted Polynomials Exercise 1 progress from localStorage.
+ * Returns null if the active board/class is not CGBSE Class 10 or if localStorage is unavailable.
+ */
+export function getRealExercise1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealExerciseProgress(board, myClass, 'cgbse-g10-math-c1-ex1', 'Exercise 1');
+}
+
+/**
+ * Reads real persisted Polynomials Exercise 2 progress from localStorage.
+ * Returns null if the active board/class is not CGBSE Class 10 or if localStorage is unavailable.
+ */
+export function getRealExercise2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealExerciseProgress(board, myClass, 'cgbse-g10-math-c1-ex2', 'Exercise 2');
 }
 
 /**

@@ -25,6 +25,7 @@ export interface PolynomialQuestion {
   exerciseId: string;
   batchNumber: number;
   questionNumber: number;
+  shortLabel?: string;
   questionText: string;
   notes?: string;
   completed: boolean;
@@ -73,6 +74,7 @@ export interface ExpressionExerciseQuestion extends PolynomialQuestion {
   solutionWorking: string;
   steps: DivisionStep[];
   diagram?: 'line-segment-midpoint';
+  workingHeading?: string;
   userAnswer?: string;
   answerCorrect?: boolean;
 }
@@ -106,9 +108,10 @@ export interface VerifyBooleanExerciseQuestion extends PolynomialQuestion {
   yesLabel: string;
   noLabel: string;
   expectedChoice: 'yes' | 'no';
-  expectedQuotient: string;
+  expectedQuotient?: string;
   expectedRemainder: string;
   remainderPlaceholder?: string;
+  workingHeading?: string;
   textbookWorking: string;
   conclusionText: string;
   steps: DivisionStep[];
@@ -166,7 +169,7 @@ export const POLYNOMIALS_EXERCISES: PolynomialExerciseInfo[] = [
     id: 'cgbse-g10-math-c1-ex2',
     exerciseNumber: 2,
     title: 'Exercise 2',
-    description: 'Practice problems, algebraic operations, and questions for Exercise 2.',
+    description: 'Remainder Theorem, Factor Theorem, finding unknown constants, and remainder problems.',
   },
   {
     id: 'cgbse-g10-math-c1-ex3',
@@ -815,13 +818,624 @@ function hydrateVerifiedQuestion(
 }
 
 /**
+ * Verified CGBSE Class 10 Mathematics Chapter 1 Exercise 2 Textbook Questions (17 questions)
+ * Covers Remainder Theorem, Factor Theorem, unknown constants, and quadratic remainder problems.
+ */
+export const VERIFIED_EXERCISE_2_QUESTIONS: InteractiveExerciseQuestion[] = [
+  // Q1(i)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q1-1',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 1,
+    questionNumber: 1,
+    shortLabel: '1(i)',
+    questionType: 'expression',
+    questionText:
+      'If p(x) = x³ + 3x² - 5x + 8 is divided by x + 1, find the remainder using the Remainder Theorem.',
+    givenItems: [
+      { label: 'Dividend p(x)', value: 'x³ + 3x² − 5x + 8', tone: 'blue' },
+      { label: 'Divisor g(x)', value: 'x + 1', tone: 'indigo' },
+    ],
+    answerLabel: 'Remainder p(−1)',
+    answerPlaceholder: 'e.g., 12',
+    expectedAnswer: '15',
+    formulaHeading: 'Remainder Theorem: p(a)',
+    solutionWorking: [
+      'Let p(x) = x³ + 3x² − 5x + 8',
+      'Set divisor to 0:  x + 1 = 0  ⇒  x = −1',
+      '',
+      'Remainder = p(−1)',
+      '          = (−1)³ + 3(−1)² − 5(−1) + 8',
+      '          = −1 + 3 + 5 + 8',
+      '          = 15',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x + 1 = 0 ⇒ x = −1' },
+      { stepNumber: 2, calculation: 'p(−1) = (−1)³ + 3(−1)² − 5(−1) + 8' },
+      { stepNumber: 3, calculation: 'p(−1) = −1 + 3 + 5 + 8 = 15' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(ii)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q1-2',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 1,
+    questionNumber: 2,
+    shortLabel: '1(ii)',
+    questionType: 'expression',
+    questionText:
+      'If p(x) = x³ + 3x² - 5x + 8 is divided by 2x - 1, find the remainder using the Remainder Theorem.',
+    givenItems: [
+      { label: 'Dividend p(x)', value: 'x³ + 3x² − 5x + 8', tone: 'blue' },
+      { label: 'Divisor g(x)', value: '2x − 1', tone: 'indigo' },
+    ],
+    answerLabel: 'Remainder p(1/2)',
+    answerPlaceholder: 'e.g., 5/2',
+    expectedAnswer: '51/8',
+    formulaHeading: 'Remainder Theorem: p(1/2)',
+    solutionWorking: [
+      'Let p(x) = x³ + 3x² − 5x + 8',
+      'Set divisor to 0:  2x − 1 = 0  ⇒  x = 1/2',
+      '',
+      'Remainder = p(1/2)',
+      '          = (1/2)³ + 3(1/2)² − 5(1/2) + 8',
+      '          = 1/8 + 3/4 − 5/2 + 8',
+      '          = (1 + 6 − 20 + 64) / 8',
+      '          = 51/8',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '2x − 1 = 0 ⇒ x = 1/2' },
+      { stepNumber: 2, calculation: 'p(1/2) = 1/8 + 3/4 − 5/2 + 8' },
+      { stepNumber: 3, calculation: 'p(1/2) = (1 + 6 − 20 + 64)/8 = 51/8' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(iii)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q1-3',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 1,
+    questionNumber: 3,
+    shortLabel: '1(iii)',
+    questionType: 'expression',
+    questionText:
+      'If p(x) = x³ + 3x² - 5x + 8 is divided by x + 2, find the remainder using the Remainder Theorem.',
+    givenItems: [
+      { label: 'Dividend p(x)', value: 'x³ + 3x² − 5x + 8', tone: 'blue' },
+      { label: 'Divisor g(x)', value: 'x + 2', tone: 'indigo' },
+    ],
+    answerLabel: 'Remainder p(−2)',
+    answerPlaceholder: 'e.g., 18',
+    expectedAnswer: '22',
+    formulaHeading: 'Remainder Theorem: p(−2)',
+    solutionWorking: [
+      'Let p(x) = x³ + 3x² − 5x + 8',
+      'Set divisor to 0:  x + 2 = 0  ⇒  x = −2',
+      '',
+      'Remainder = p(−2)',
+      '          = (−2)³ + 3(−2)² − 5(−2) + 8',
+      '          = −8 + 12 + 10 + 8',
+      '          = 22',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x + 2 = 0 ⇒ x = −2' },
+      { stepNumber: 2, calculation: 'p(−2) = (−2)³ + 3(−2)² − 5(−2) + 8' },
+      { stepNumber: 3, calculation: 'p(−2) = −8 + 12 + 10 + 8 = 22' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(iv)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q1-4',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 2,
+    questionNumber: 4,
+    shortLabel: '1(iv)',
+    questionType: 'expression',
+    questionText:
+      'If p(x) = x³ + 3x² - 5x + 8 is divided by x - 4, find the remainder using the Remainder Theorem.',
+    givenItems: [
+      { label: 'Dividend p(x)', value: 'x³ + 3x² − 5x + 8', tone: 'blue' },
+      { label: 'Divisor g(x)', value: 'x − 4', tone: 'indigo' },
+    ],
+    answerLabel: 'Remainder p(4)',
+    answerPlaceholder: 'e.g., 90',
+    expectedAnswer: '100',
+    formulaHeading: 'Remainder Theorem: p(4)',
+    solutionWorking: [
+      'Let p(x) = x³ + 3x² − 5x + 8',
+      'Set divisor to 0:  x − 4 = 0  ⇒  x = 4',
+      '',
+      'Remainder = p(4)',
+      '          = (4)³ + 3(4)² − 5(4) + 8',
+      '          = 64 + 48 − 20 + 8',
+      '          = 100',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x − 4 = 0 ⇒ x = 4' },
+      { stepNumber: 2, calculation: 'p(4) = 4³ + 3(4)² − 5(4) + 8' },
+      { stepNumber: 3, calculation: 'p(4) = 64 + 48 − 20 + 8 = 100' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q1(v)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q1-5',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 2,
+    questionNumber: 5,
+    shortLabel: '1(v)',
+    questionType: 'expression',
+    questionText:
+      'If p(x) = x³ + 3x² - 5x + 8 is divided by x + 1/3, find the remainder using the Remainder Theorem.',
+    givenItems: [
+      { label: 'Dividend p(x)', value: 'x³ + 3x² − 5x + 8', tone: 'blue' },
+      { label: 'Divisor g(x)', value: 'x + 1/3', tone: 'indigo' },
+    ],
+    answerLabel: 'Remainder p(−1/3)',
+    answerPlaceholder: 'e.g., 100/27',
+    expectedAnswer: '269/27',
+    formulaHeading: 'Remainder Theorem: p(−1/3)',
+    solutionWorking: [
+      'Let p(x) = x³ + 3x² − 5x + 8',
+      'Set divisor to 0:  x + 1/3 = 0  ⇒  x = −1/3',
+      '',
+      'Remainder = p(−1/3)',
+      '          = (−1/3)³ + 3(−1/3)² − 5(−1/3) + 8',
+      '          = −1/27 + 3(1/9) + 5/3 + 8',
+      '          = −1/27 + 1/3 + 5/3 + 8',
+      '          = (−1 + 9 + 45 + 216) / 27',
+      '          = 269/27',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'x + 1/3 = 0 ⇒ x = −1/3' },
+      { stepNumber: 2, calculation: 'p(−1/3) = −1/27 + 3(1/9) + 5/3 + 8' },
+      { stepNumber: 3, calculation: 'p(−1/3) = −1/27 + 1/3 + 5/3 + 8' },
+      { stepNumber: 4, calculation: 'p(−1/3) = (−1 + 9 + 45 + 216)/27 = 269/27' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(i)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q2-1',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 2,
+    questionNumber: 6,
+    shortLabel: '2(i)',
+    questionType: 'verify-boolean',
+    questionText:
+      'Check whether g(x) = x - 3 is a factor of p(x) = x³ - 4x² + x + 6 using the Factor Theorem.',
+    dividend: 'x³ − 4x² + x + 6',
+    divisor: 'x − 3',
+    variable: 'x',
+    booleanPrompt: 'Is g(x) a factor of p(x)?',
+    yesLabel: 'Yes — g(x) is a factor of p(x)',
+    noLabel: 'No — g(x) is not a factor of p(x)',
+    expectedChoice: 'yes',
+    expectedRemainder: '0',
+    remainderPlaceholder: 'e.g., 0',
+    workingHeading: 'Factor Theorem Verification',
+    textbookWorking: [
+      'g(x) = x − 3 = 0  ⇒  x = 3',
+      '',
+      'p(3) = (3)³ − 4(3)² + 3 + 6',
+      '     = 27 − 36 + 3 + 6',
+      '     = 0',
+    ].join('\n'),
+    conclusionText: 'Since p(3) = 0, g(x) = x − 3 is a factor of p(x).',
+    steps: [
+      { stepNumber: 1, calculation: 'x − 3 = 0 ⇒ x = 3' },
+      { stepNumber: 2, calculation: 'p(3) = 27 − 36 + 3 + 6 = 0' },
+      { stepNumber: 3, calculation: 'Since remainder is 0, Yes — g(x) is a factor of p(x).' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(ii)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q2-2',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 3,
+    questionNumber: 7,
+    shortLabel: '2(ii)',
+    questionType: 'verify-boolean',
+    questionText:
+      'Check whether g(x) = x + 1 is a factor of p(x) = 2x³ + x² - 2x + 1 using the Factor Theorem.',
+    dividend: '2x³ + x² − 2x + 1',
+    divisor: 'x + 1',
+    variable: 'x',
+    booleanPrompt: 'Is g(x) a factor of p(x)?',
+    yesLabel: 'Yes — g(x) is a factor of p(x)',
+    noLabel: 'No — g(x) is not a factor of p(x)',
+    expectedChoice: 'no',
+    expectedRemainder: '2',
+    remainderPlaceholder: 'e.g., 2',
+    workingHeading: 'Factor Theorem Verification',
+    textbookWorking: [
+      'g(x) = x + 1 = 0  ⇒  x = −1',
+      '',
+      'p(−1) = 2(−1)³ + (−1)² − 2(−1) + 1',
+      '      = −2 + 1 + 2 + 1',
+      '      = 2 ≠ 0',
+    ].join('\n'),
+    conclusionText: 'Since p(−1) = 2 ≠ 0, g(x) = x + 1 is not a factor of p(x).',
+    steps: [
+      { stepNumber: 1, calculation: 'x + 1 = 0 ⇒ x = −1' },
+      { stepNumber: 2, calculation: 'p(−1) = −2 + 1 + 2 + 1 = 2 ≠ 0' },
+      { stepNumber: 3, calculation: 'Since remainder ≠ 0, No — g(x) is not a factor of p(x).' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(iii)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q2-3',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 3,
+    questionNumber: 8,
+    shortLabel: '2(iii)',
+    questionType: 'verify-boolean',
+    questionText:
+      'Check whether g(x) = x - 2 is a factor of p(x) = x⁴ - x³ - x² - x - 2 using the Factor Theorem.',
+    dividend: 'x⁴ − x³ − x² − x − 2',
+    divisor: 'x − 2',
+    variable: 'x',
+    booleanPrompt: 'Is g(x) a factor of p(x)?',
+    yesLabel: 'Yes — g(x) is a factor of p(x)',
+    noLabel: 'No — g(x) is not a factor of p(x)',
+    expectedChoice: 'yes',
+    expectedRemainder: '0',
+    remainderPlaceholder: 'e.g., 0',
+    workingHeading: 'Factor Theorem Verification',
+    textbookWorking: [
+      'g(x) = x − 2 = 0  ⇒  x = 2',
+      '',
+      'p(2) = (2)⁴ − (2)³ − (2)² − 2 − 2',
+      '     = 16 − 8 − 4 − 2 − 2',
+      '     = 0',
+    ].join('\n'),
+    conclusionText: 'Since p(2) = 0, g(x) = x − 2 is a factor of p(x).',
+    steps: [
+      { stepNumber: 1, calculation: 'x − 2 = 0 ⇒ x = 2' },
+      { stepNumber: 2, calculation: 'p(2) = 16 − 8 − 4 − 2 − 2 = 0' },
+      { stepNumber: 3, calculation: 'Since remainder is 0, Yes — g(x) is a factor of p(x).' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(iv)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q2-4',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 3,
+    questionNumber: 9,
+    shortLabel: '2(iv)',
+    questionType: 'verify-boolean',
+    questionText:
+      'Check whether g(x) = x - 1 is a factor of p(x) = x³ + 5x² - 5x + 1 using the Factor Theorem.',
+    dividend: 'x³ + 5x² − 5x + 1',
+    divisor: 'x − 1',
+    variable: 'x',
+    booleanPrompt: 'Is g(x) a factor of p(x)?',
+    yesLabel: 'Yes — g(x) is a factor of p(x)',
+    noLabel: 'No — g(x) is not a factor of p(x)',
+    expectedChoice: 'no',
+    expectedRemainder: '2',
+    remainderPlaceholder: 'e.g., 2',
+    workingHeading: 'Factor Theorem Verification',
+    textbookWorking: [
+      'g(x) = x − 1 = 0  ⇒  x = 1',
+      '',
+      'p(1) = (1)³ + 5(1)² − 5(1) + 1',
+      '     = 1 + 5 − 5 + 1',
+      '     = 2 ≠ 0',
+    ].join('\n'),
+    conclusionText: 'Since p(1) = 2 ≠ 0, g(x) = x − 1 is not a factor of p(x).',
+    steps: [
+      { stepNumber: 1, calculation: 'x − 1 = 0 ⇒ x = 1' },
+      { stepNumber: 2, calculation: 'p(1) = 1 + 5 − 5 + 1 = 2 ≠ 0' },
+      { stepNumber: 3, calculation: 'Since remainder ≠ 0, No — g(x) is not a factor of p(x).' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q2(v)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q2-5',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 4,
+    questionNumber: 10,
+    shortLabel: '2(v)',
+    questionType: 'verify-boolean',
+    questionText:
+      'Check whether g(x) = x + 4 is a factor of p(x) = x² + 2x - 1 using the Factor Theorem.',
+    dividend: 'x² + 2x − 1',
+    divisor: 'x + 4',
+    variable: 'x',
+    booleanPrompt: 'Is g(x) a factor of p(x)?',
+    yesLabel: 'Yes — g(x) is a factor of p(x)',
+    noLabel: 'No — g(x) is not a factor of p(x)',
+    expectedChoice: 'no',
+    expectedRemainder: '7',
+    remainderPlaceholder: 'e.g., 7',
+    workingHeading: 'Factor Theorem Verification',
+    textbookWorking: [
+      'g(x) = x + 4 = 0  ⇒  x = −4',
+      '',
+      'p(−4) = (−4)² + 2(−4) − 1',
+      '      = 16 − 8 − 1',
+      '      = 7 ≠ 0',
+    ].join('\n'),
+    conclusionText: 'Since p(−4) = 7 ≠ 0, g(x) = x + 4 is not a factor of p(x).',
+    steps: [
+      { stepNumber: 1, calculation: 'x + 4 = 0 ⇒ x = −4' },
+      { stepNumber: 2, calculation: 'p(−4) = (−4)² + 2(−4) − 1 = 16 − 8 − 1 = 7 ≠ 0' },
+      { stepNumber: 3, calculation: 'Since remainder ≠ 0, No — g(x) is not a factor of p(x).' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q3(i)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q3-1',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 4,
+    questionNumber: 11,
+    shortLabel: '3(i)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of a if g(x) = x + 1 is a factor of p(x) = x² + ax + 2.',
+    givenItems: [
+      { label: 'Polynomial p(x)', value: 'x² + ax + 2', tone: 'blue' },
+      { label: 'Factor g(x)', value: 'x + 1', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of a',
+    answerPlaceholder: 'e.g., 3',
+    expectedAnswer: '3',
+    formulaHeading: 'Factor Theorem: p(−1) = 0',
+    solutionWorking: [
+      'Since g(x) = x + 1 is a factor of p(x):',
+      'p(−1) = 0',
+      '(−1)² + a(−1) + 2 = 0',
+      '1 − a + 2 = 0',
+      '3 − a = 0  ⇒  a = 3',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'p(−1) = 0' },
+      { stepNumber: 2, calculation: '1 − a + 2 = 0' },
+      { stepNumber: 3, calculation: 'a = 3' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q3(ii)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q3-2',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 4,
+    questionNumber: 12,
+    shortLabel: '3(ii)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of a if g(x) = x - 1 is a factor of p(x) = ax² - 5x + 3.',
+    givenItems: [
+      { label: 'Polynomial p(x)', value: 'ax² − 5x + 3', tone: 'blue' },
+      { label: 'Factor g(x)', value: 'x − 1', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of a',
+    answerPlaceholder: 'e.g., 2',
+    expectedAnswer: '2',
+    formulaHeading: 'Factor Theorem: p(1) = 0',
+    solutionWorking: [
+      'Since g(x) = x − 1 is a factor of p(x):',
+      'p(1) = 0',
+      'a(1)² − 5(1) + 3 = 0',
+      'a − 5 + 3 = 0',
+      'a − 2 = 0  ⇒  a = 2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'p(1) = 0' },
+      { stepNumber: 2, calculation: 'a − 5 + 3 = 0' },
+      { stepNumber: 3, calculation: 'a = 2' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q3(iii)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q3-3',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 5,
+    questionNumber: 13,
+    shortLabel: '3(iii)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of a if g(x) = x + 2 is a factor of p(x) = 2x² + 6x + a.',
+    givenItems: [
+      { label: 'Polynomial p(x)', value: '2x² + 6x + a', tone: 'blue' },
+      { label: 'Factor g(x)', value: 'x + 2', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of a',
+    answerPlaceholder: 'e.g., 4',
+    expectedAnswer: '4',
+    formulaHeading: 'Factor Theorem: p(−2) = 0',
+    solutionWorking: [
+      'Since g(x) = x + 2 is a factor of p(x):',
+      'p(−2) = 0',
+      '2(−2)² + 6(−2) + a = 0',
+      '8 − 12 + a = 0',
+      '−4 + a = 0  ⇒  a = 4',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'p(−2) = 0' },
+      { stepNumber: 2, calculation: '8 − 12 + a = 0' },
+      { stepNumber: 3, calculation: 'a = 4' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q3(iv)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q3-4',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 5,
+    questionNumber: 14,
+    shortLabel: '3(iv)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of a if g(t) = t - 3 is a factor of p(t) = t² + 2at - 2a + 3.',
+    givenItems: [
+      { label: 'Polynomial p(t)', value: 't² + 2at − 2a + 3', tone: 'blue' },
+      { label: 'Factor g(t)', value: 't − 3', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of a',
+    answerPlaceholder: 'e.g., -3',
+    expectedAnswer: '−3',
+    formulaHeading: 'Factor Theorem: p(3) = 0',
+    solutionWorking: [
+      'Since g(t) = t − 3 is a factor of p(t):',
+      'p(3) = 0',
+      '(3)² + 2a(3) − 2a + 3 = 0',
+      '9 + 6a − 2a + 3 = 0',
+      '12 + 4a = 0  ⇒  a = −3',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'p(3) = 0' },
+      { stepNumber: 2, calculation: '9 + 6a − 2a + 3 = 0' },
+      { stepNumber: 3, calculation: '12 + 4a = 0 ⇒ a = −3' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q3(v)
+  {
+    id: 'cgbse-g10-math-c1-ex2-q3-5',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 5,
+    questionNumber: 15,
+    shortLabel: '3(v)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of a if g(y) = y + 5 is a factor of p(y) = y² - 2y + a.',
+    givenItems: [
+      { label: 'Polynomial p(y)', value: 'y² − 2y + a', tone: 'blue' },
+      { label: 'Factor g(y)', value: 'y + 5', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of a',
+    answerPlaceholder: 'e.g., -35',
+    expectedAnswer: '−35',
+    formulaHeading: 'Factor Theorem: p(−5) = 0',
+    solutionWorking: [
+      'Since g(y) = y + 5 is a factor of p(y):',
+      'p(−5) = 0',
+      '(−5)² − 2(−5) + a = 0',
+      '25 + 10 + a = 0',
+      '35 + a = 0  ⇒  a = −35',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'p(−5) = 0' },
+      { stepNumber: 2, calculation: '25 + 10 + a = 0' },
+      { stepNumber: 3, calculation: 'a = −35' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q4
+  {
+    id: 'cgbse-g10-math-c1-ex2-q4',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 6,
+    questionNumber: 16,
+    shortLabel: '4',
+    questionType: 'expression',
+    questionText:
+      'When a polynomial f(x) is divided by x² - 9, the remainder is 3x + 2. What will be the remainder when the same polynomial is divided by x - 3?',
+    givenItems: [
+      { label: 'First Divisor', value: 'x² − 9', tone: 'blue' },
+      { label: 'Given Remainder', value: '3x + 2', tone: 'indigo' },
+      { label: 'New Divisor', value: 'x − 3', tone: 'emerald' },
+    ],
+    answerLabel: 'Remainder f(3)',
+    answerPlaceholder: 'e.g., 11',
+    expectedAnswer: '11',
+    formulaHeading: 'Division Algorithm + Remainder Theorem',
+    solutionWorking: [
+      'f(x) = (x² − 9)q(x) + (3x + 2)',
+      '     = (x − 3)(x + 3)q(x) + (3x + 2)',
+      '',
+      'By Remainder Theorem, dividing by (x − 3) gives f(3):',
+      'f(3) = (3 − 3)(3 + 3)q(3) + 3(3) + 2',
+      '     = 0 + 9 + 2',
+      '     = 11',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'f(x) = (x − 3)(x + 3)q(x) + (3x + 2)' },
+      { stepNumber: 2, calculation: 'Set x − 3 = 0 ⇒ x = 3' },
+      { stepNumber: 3, calculation: 'f(3) = 3(3) + 2 = 11' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+  // Q5
+  {
+    id: 'cgbse-g10-math-c1-ex2-q5',
+    exerciseId: 'cgbse-g10-math-c1-ex2',
+    batchNumber: 6,
+    questionNumber: 17,
+    shortLabel: '5',
+    questionType: 'expression',
+    questionText:
+      'When a polynomial f(x) is divided by x² - 16, the remainder is 5x + 3. What will be the remainder when the same polynomial is divided by x + 4?',
+    givenItems: [
+      { label: 'First Divisor', value: 'x² − 16', tone: 'blue' },
+      { label: 'Given Remainder', value: '5x + 3', tone: 'indigo' },
+      { label: 'New Divisor', value: 'x + 4', tone: 'emerald' },
+    ],
+    answerLabel: 'Remainder f(−4)',
+    answerPlaceholder: 'e.g., -17',
+    expectedAnswer: '−17',
+    formulaHeading: 'Division Algorithm + Remainder Theorem',
+    solutionWorking: [
+      'f(x) = (x² − 16)q(x) + (5x + 3)',
+      '     = (x − 4)(x + 4)q(x) + (5x + 3)',
+      '',
+      'By Remainder Theorem, dividing by (x + 4) gives f(−4):',
+      'f(−4) = (−4 − 4)(−4 + 4)q(−4) + 5(−4) + 3',
+      '      = 0 − 20 + 3',
+      '      = −17',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'f(x) = (x − 4)(x + 4)q(x) + (5x + 3)' },
+      { stepNumber: 2, calculation: 'Set x + 4 = 0 ⇒ x = −4' },
+      { stepNumber: 3, calculation: 'f(−4) = 5(−4) + 3 = −17' },
+    ],
+    completed: false,
+    createdAt: '2026-10-10T00:00:00.000Z',
+  },
+];
+
+const VERIFIED_EXERCISES_BY_ID: Record<string, InteractiveExerciseQuestion[]> = {
+  'cgbse-g10-math-c1-ex1': VERIFIED_EXERCISE_1_QUESTIONS,
+  'cgbse-g10-math-c1-ex2': VERIFIED_EXERCISE_2_QUESTIONS,
+};
+
+/**
  * Load questions for an exercise.
- * For Exercise 1, returns the verified Q1–Q12 questions merged with saved student progress.
+ * For verified exercises (Exercise 1: Q1–Q12, Exercise 2: 17 questions), merges with
+ * each exercise's dedicated localStorage key without cross-contaminating progress.
  * If a question was not submitted, answers and solutions remain strictly unrevealed.
  */
 export const getPolynomialsQuestions = (
   exerciseId: string
 ): (PolynomialQuestion | InteractiveExerciseQuestion)[] => {
+  const verifiedList = VERIFIED_EXERCISES_BY_ID[exerciseId];
+
   try {
     const raw = localStorage.getItem(`${STORAGE_KEY_PREFIX}${exerciseId}`);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
@@ -829,8 +1443,8 @@ export const getPolynomialsQuestions = (
       ? parsed.filter((item) => item && typeof item === 'object' && typeof item.id === 'string')
       : [];
 
-    if (exerciseId === 'cgbse-g10-math-c1-ex1') {
-      return VERIFIED_EXERCISE_1_QUESTIONS.map((verified) => {
+    if (verifiedList) {
+      return verifiedList.map((verified) => {
         const saved = savedList.find(
           (s) => s.id === verified.id || s.questionNumber === verified.questionNumber
         );
@@ -845,8 +1459,8 @@ export const getPolynomialsQuestions = (
     console.error('Failed to parse polynomials questions from storage:', err);
   }
 
-  if (exerciseId === 'cgbse-g10-math-c1-ex1') {
-    return VERIFIED_EXERCISE_1_QUESTIONS.map((q) => ({ ...q }));
+  if (verifiedList) {
+    return verifiedList.map((q) => ({ ...q }));
   }
 
   return [];

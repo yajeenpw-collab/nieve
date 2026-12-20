@@ -12,6 +12,7 @@ import {
   checkDivisionAnswer,
   evaluateExerciseQuestion,
   VERIFIED_EXERCISE_1_QUESTIONS,
+  VERIFIED_EXERCISE_2_QUESTIONS,
 } from './cgbseClass10MathPolynomialsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
@@ -178,4 +179,65 @@ test('All 12 verified Exercise 1 questions (Q1-Q12) evaluate accurately via eval
       assert.equal(res.isCorrect, true, `Expected mcq Q${q.questionNumber} to validate`);
     }
   }
+});
+
+test('All 17 verified Exercise 2 questions evaluate accurately via evaluateExerciseQuestion', () => {
+  assert.equal(VERIFIED_EXERCISE_2_QUESTIONS.length, 17);
+
+  for (const q of VERIFIED_EXERCISE_2_QUESTIONS) {
+    if (q.questionType === 'expression') {
+      const res = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: q.expectedAnswer,
+      });
+      assert.equal(
+        res.isCorrect,
+        true,
+        `Expected Exercise 2 Q${q.shortLabel || q.questionNumber} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'verify-boolean') {
+      const correctRes = evaluateExerciseQuestion(q, {
+        questionType: 'verify-boolean',
+        choice: q.expectedChoice,
+        remainder: q.expectedRemainder,
+      });
+      assert.equal(
+        correctRes.isCorrect,
+        true,
+        `Expected Exercise 2 Q${q.shortLabel || q.questionNumber} to validate`
+      );
+
+      const wrongChoiceRes = evaluateExerciseQuestion(q, {
+        questionType: 'verify-boolean',
+        choice: q.expectedChoice === 'yes' ? 'no' : 'yes',
+        remainder: q.expectedRemainder,
+      });
+      assert.equal(wrongChoiceRes.isCorrect, false);
+      assert.equal(wrongChoiceRes.choiceCorrect, false);
+      assert.equal(wrongChoiceRes.remainderCorrect, true);
+
+      const wrongRemainderRes = evaluateExerciseQuestion(q, {
+        questionType: 'verify-boolean',
+        choice: q.expectedChoice,
+        remainder: '999',
+      });
+      assert.equal(wrongRemainderRes.isCorrect, false);
+      assert.equal(wrongRemainderRes.choiceCorrect, true);
+      assert.equal(wrongRemainderRes.remainderCorrect, false);
+    }
+  }
+
+  // Spot-check spaced rational fraction inputs (Q1(ii) and Q1(v))
+  const q1ii = VERIFIED_EXERCISE_2_QUESTIONS.find((q) => q.shortLabel === '1(ii)');
+  const q1v = VERIFIED_EXERCISE_2_QUESTIONS.find((q) => q.shortLabel === '1(v)');
+  assert.ok(q1ii && q1ii.questionType === 'expression');
+  assert.ok(q1v && q1v.questionType === 'expression');
+  assert.equal(
+    evaluateExerciseQuestion(q1ii, { questionType: 'expression', answer: '51 / 8' }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(q1v, { questionType: 'expression', answer: '269 / 27' }).isCorrect,
+    true
+  );
 });

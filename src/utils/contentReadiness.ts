@@ -9,6 +9,7 @@ export interface LiveChapterRecord {
   chapterId: string;
   readyLabel: string;
   kind: ReadinessKind;
+  readyExerciseIds?: readonly string[];
 }
 
 export interface ChapterReadiness {
@@ -46,6 +47,7 @@ export const LIVE_CHAPTER_REGISTRY: readonly LiveChapterRecord[] = [
     chapterId: 'cgbse-g10-math-c1',
     readyLabel: '4 Exercises',
     kind: 'exercises',
+    readyExerciseIds: ['cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex2'],
   },
   {
     board: 'cgbse',
@@ -221,6 +223,23 @@ export function getGradeReadiness(
  */
 export function isSubjectContentReady(subjectId: string, board: BoardType): boolean {
   return getSubjectReadiness(subjectId, board).isReady;
+}
+
+/**
+ * Returns true only when an individual exercise/section ID is explicitly marked
+ * ready under the active board in LIVE_CHAPTER_REGISTRY.
+ */
+export function isExerciseContentReady(exerciseId: string, board: BoardType): boolean {
+  if (!matchesBoardPrefix(exerciseId, board)) {
+    return false;
+  }
+
+  return LIVE_CHAPTER_REGISTRY.some(
+    (entry) =>
+      entry.board === board &&
+      Array.isArray(entry.readyExerciseIds) &&
+      entry.readyExerciseIds.includes(exerciseId)
+  );
 }
 
 const STUDENT_GRADE_DESCRIPTIONS: Record<number, string> = {

@@ -6,6 +6,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Topic, Chapter } from '../../types/academic';
 import { useClassesState } from './ClassesStateContext';
+import { useUserPreferences } from '../../context/UserPreferencesContext';
+import { isExerciseContentReady } from '../../utils/contentReadiness';
 import {
   POLYNOMIALS_EXERCISES,
   InteractiveExerciseQuestion,
@@ -40,7 +42,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
   chapter,
 }) => {
   const { setSelectedTopic } = useClassesState();
-  const isExercise1 = topic.id === 'cgbse-g10-math-c1-ex1';
+  const { board } = useUserPreferences();
 
   const [questions, setQuestions] = useState<InteractiveExerciseQuestion[]>([]);
   const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(0);
@@ -51,10 +53,12 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
     setActiveQuestionIndex(0);
   }, [topic.id]);
 
+  const isInteractiveReady = isExerciseContentReady(topic.id, board) && questions.length > 0;
+
   const activeQuestion = useMemo(() => {
-    if (!isExercise1 || questions.length === 0) return null;
+    if (!isInteractiveReady || questions.length === 0) return null;
     return questions[activeQuestionIndex] || null;
-  }, [isExercise1, questions, activeQuestionIndex]);
+  }, [isInteractiveReady, questions, activeQuestionIndex]);
 
   const exerciseInfo = useMemo(() => {
     return (
@@ -67,10 +71,17 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
     );
   }, [topic]);
 
+  const headerSubtitle =
+    topic.id === 'cgbse-g10-math-c1-ex1'
+      ? 'Polynomial Division'
+      : topic.id === 'cgbse-g10-math-c1-ex2'
+      ? 'Remainder & Factor Theorem'
+      : null;
+
   const solvedCount = useMemo(() => {
-    if (!isExercise1) return 0;
+    if (!isInteractiveReady) return 0;
     return questions.filter((q) => Boolean(q.isSubmitted && q.isCorrect)).length;
-  }, [isExercise1, questions]);
+  }, [isInteractiveReady, questions]);
 
   const progressPercent =
     questions.length > 0 ? Math.round((solvedCount / questions.length) * 100) : 0;
@@ -97,6 +108,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
   };
 
   const handleSwitchExercise = (ex: (typeof POLYNOMIALS_EXERCISES)[0]) => {
+    if (!isExerciseContentReady(ex.id, board)) return;
     const exQuestions = getPolynomialsQuestions(ex.id);
     if (exQuestions.length === 0) return;
 
@@ -118,9 +130,9 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       <StudyHeaderStrip
         backLabel={`Back to ${chapter.name}`}
         onBack={() => setSelectedTopic(null)}
-        title={isExercise1 ? `${exerciseInfo.title}: Polynomial Division` : exerciseInfo.title}
+        title={headerSubtitle ? `${exerciseInfo.title}: ${headerSubtitle}` : exerciseInfo.title}
         statusSlot={
-          isExercise1 && questions.length > 0 ? (
+          isInteractiveReady && questions.length > 0 ? (
             <div className="flex items-center gap-2.5 text-xs">
               <span className="font-semibold text-slate-900 tabular-nums whitespace-nowrap">
                 {solvedCount} / {questions.length} Solved
@@ -146,7 +158,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         {POLYNOMIALS_EXERCISES.map((ex) => {
           const isActive = ex.id === topic.id;
           const exQuestionCount = getPolynomialsQuestions(ex.id).length;
-          const isReady = exQuestionCount > 0;
+          const isReady = isExerciseContentReady(ex.id, board) && exQuestionCount > 0;
 
           if (!isReady) {
             return (
@@ -185,11 +197,15 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         })}
       </div>
 
-      {isExercise1 && activeQuestion ? (
+      {isInteractiveReady && activeQuestion ? (
         <div className="space-y-3.5 min-w-0 max-w-full">
           {useCompactGrid ? (
             <div
-              className="grid grid-cols-6 sm:grid-cols-12 gap-1.5"
+              className={
+                questions.length > 12
+                  ? 'grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-1.5'
+                  : 'grid grid-cols-6 sm:grid-cols-12 gap-1.5'
+              }
               role="tablist"
               aria-label="Exercise questions"
             >
@@ -197,6 +213,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
                 const isActive = idx === activeQuestionIndex;
                 const isSolved = Boolean(q.isSubmitted && q.isCorrect);
                 const hasAttempted = Boolean(q.isSubmitted && !q.isCorrect);
+                const displayLabel = q.shortLabel || `Q${q.questionNumber}`;
 
                 return (
                   <button
@@ -204,7 +221,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-label={`Question ${q.questionNumber}${isSolved ? ', solved' : hasAttempted ? ', needs correction' : ''}`}
+                    aria-label={`Question ${q.shortLabel || q.questionNumber}${isSolved ? ', solved' : hasAttempted ? ', needs correction' : ''}`}
                     onClick={() => setActiveQuestionIndex(idx)}
                     className={`relative h-9 rounded-lg border flex items-center justify-center gap-1 px-1 text-xs font-bold tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                       isActive
@@ -216,7 +233,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
                         : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    <span>Q{q.questionNumber}</span>
+                    <span className="whitespace-nowrap">{displayLabel}</span>
                     {isSolved && (
                       <CheckCircle2
                         className={`w-3 h-3 shrink-0 ${isActive ? 'text-emerald-200' : 'text-emerald-600'}`}
@@ -329,7 +346,7 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ) : (
         <EmptyState
           title={`${exerciseInfo.title} is coming soon`}
-          description="Questions and worked solutions for this exercise are being prepared. Return to Polynomials Overview to study Exercise 1."
+          description="Questions and worked solutions for this exercise are being prepared. Return to Polynomials Overview to study available exercises."
           icon={<Calculator className="w-6 h-6 text-blue-600" />}
           actionLabel="Back to Polynomials"
           onAction={() => setSelectedTopic(null)}

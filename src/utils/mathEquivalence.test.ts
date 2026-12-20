@@ -104,3 +104,24 @@ test('evaluates all five interactive question types accurately', () => {
   assert.deepEqual(evaluateMcqAnswer('opt-b', 'opt-a'), { isCorrect: false, choiceCorrect: false });
   assert.deepEqual(evaluateMcqAnswer('opt-b', null), { isCorrect: false, choiceCorrect: false });
 });
+
+test('handles rational fraction normalization and equivalence for Remainder Theorem answers', () => {
+  assert.equal(areAlgebraicExpressionsEqual('51/8', '51/8'), true);
+  assert.equal(areAlgebraicExpressionsEqual('51 / 8', '51/8'), true);
+  assert.equal(areAlgebraicExpressionsEqual('102/16', '51/8'), true);
+  assert.equal(areAlgebraicExpressionsEqual('269/27', '269 / 27'), true);
+  assert.equal(areAlgebraicExpressionsEqual('538 / 54', '269/27'), true);
+  assert.equal(areAlgebraicExpressionsEqual('−1/3', '-1/3'), true);
+  assert.equal(areAlgebraicExpressionsEqual('51/9', '51/8'), false);
+  assert.equal(areAlgebraicExpressionsEqual('51/0', '51/8'), false);
+  assert.equal(areAlgebraicExpressionsEqual('269/0', '269/0'), false);
+
+  assert.deepEqual(evaluateExpressionAnswer('51/8', '51 / 8'), {
+    isCorrect: true,
+    answerCorrect: true,
+  });
+  assert.deepEqual(evaluateExpressionAnswer('269/27', '269 / 27'), {
+    isCorrect: true,
+    answerCorrect: true,
+  });
+});

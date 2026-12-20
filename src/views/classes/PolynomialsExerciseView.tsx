@@ -27,6 +27,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Circle,
 } from 'lucide-react';
 
 interface PolynomialsExerciseViewProps {
@@ -44,7 +45,6 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
   const [questions, setQuestions] = useState<InteractiveExerciseQuestion[]>([]);
   const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(0);
 
-  // Load questions whenever the active exercise topic changes
   useEffect(() => {
     const loaded = getPolynomialsQuestions(topic.id) as InteractiveExerciseQuestion[];
     setQuestions(loaded);
@@ -111,9 +111,10 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
     });
   };
 
+  const useCompactGrid = questions.length > 4;
+
   return (
     <div className="space-y-3.5 pb-10 min-w-0 max-w-full">
-      {/* Single Compact Study Header Strip (keeps Question 1 immediately above the fold) */}
       <StudyHeaderStrip
         backLabel={`Back to ${chapter.name}`}
         onBack={() => setSelectedTopic(null)}
@@ -138,7 +139,6 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         }
       />
 
-      {/* Compact Exercise Switcher Bar (unbuilt exercises muted & non-clickable) */}
       <div
         className="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full"
         aria-label="Chapter exercises"
@@ -185,57 +185,106 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         })}
       </div>
 
-      {/* Exercise 1 Interactive Multi-Type Workflow */}
       {isExercise1 && activeQuestion ? (
         <div className="space-y-3.5 min-w-0 max-w-full">
-          {/* Compact 12-Question Stepper (1 row on desktop, 2 compact rows on mobile) */}
-          <div
-            className="grid grid-cols-6 sm:grid-cols-12 gap-1.5"
-            role="tablist"
-            aria-label="Exercise questions"
-          >
-            {questions.map((q, idx) => {
-              const isActive = idx === activeQuestionIndex;
-              const isSolved = Boolean(q.isSubmitted && q.isCorrect);
-              const hasAttempted = Boolean(q.isSubmitted && !q.isCorrect);
+          {useCompactGrid ? (
+            <div
+              className="grid grid-cols-6 sm:grid-cols-12 gap-1.5"
+              role="tablist"
+              aria-label="Exercise questions"
+            >
+              {questions.map((q, idx) => {
+                const isActive = idx === activeQuestionIndex;
+                const isSolved = Boolean(q.isSubmitted && q.isCorrect);
+                const hasAttempted = Boolean(q.isSubmitted && !q.isCorrect);
 
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Question ${q.questionNumber}${isSolved ? ', solved' : hasAttempted ? ', needs correction' : ''}`}
-                  onClick={() => setActiveQuestionIndex(idx)}
-                  className={`relative h-9 rounded-lg border flex items-center justify-center gap-1 px-1 text-xs font-bold tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                    isActive
-                      ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
-                      : isSolved
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80'
-                      : hasAttempted
-                      ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100/80'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <span>Q{q.questionNumber}</span>
-                  {isSolved && (
-                    <CheckCircle2
-                      className={`w-3 h-3 shrink-0 ${isActive ? 'text-emerald-200' : 'text-emerald-600'}`}
-                      aria-hidden="true"
-                    />
-                  )}
-                  {hasAttempted && !isSolved && (
-                    <AlertCircle
-                      className={`w-3 h-3 shrink-0 ${isActive ? 'text-amber-200' : 'text-amber-600'}`}
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Question ${q.questionNumber}${isSolved ? ', solved' : hasAttempted ? ', needs correction' : ''}`}
+                    onClick={() => setActiveQuestionIndex(idx)}
+                    className={`relative h-9 rounded-lg border flex items-center justify-center gap-1 px-1 text-xs font-bold tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      isActive
+                        ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
+                        : isSolved
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80'
+                        : hasAttempted
+                        ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100/80'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span>Q{q.questionNumber}</span>
+                    {isSolved && (
+                      <CheckCircle2
+                        className={`w-3 h-3 shrink-0 ${isActive ? 'text-emerald-200' : 'text-emerald-600'}`}
+                        aria-hidden="true"
+                      />
+                    )}
+                    {hasAttempted && !isSolved && (
+                      <AlertCircle
+                        className={`w-3 h-3 shrink-0 ${isActive ? 'text-amber-200' : 'text-amber-600'}`}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Exercise questions">
+              {questions.map((q, idx) => {
+                const isActive = idx === activeQuestionIndex;
+                const isSolved = Boolean(q.isSubmitted && q.isCorrect);
+                const hasAttempted = Boolean(q.isSubmitted && !q.isCorrect);
 
-          {/* Active Question Card */}
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveQuestionIndex(idx)}
+                    className={`flex items-center justify-between px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      isActive
+                        ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600'
+                        : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs tabular-nums shrink-0 ${
+                          isActive
+                            ? 'bg-blue-600 text-white'
+                            : isSolved
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        Q{q.questionNumber}
+                      </span>
+                      <span className="text-xs font-semibold text-slate-800 truncate hidden sm:inline">
+                        Question {q.questionNumber}
+                      </span>
+                    </div>
+
+                    <span className="shrink-0">
+                      {isSolved ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-label="Solved" />
+                      ) : hasAttempted ? (
+                        <AlertCircle className="w-4 h-4 text-amber-600" aria-label="Needs correction" />
+                      ) : (
+                        <Circle className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <Card padding="md" className="border-slate-200 shadow-2xs space-y-4 min-w-0 max-w-full">
             <ExerciseQuestionRenderer
               question={activeQuestion}
@@ -244,7 +293,6 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
               onToggleSolution={handleToggleSolution}
             />
 
-            {/* Question Pagination Footer */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <Button
                 type="button"

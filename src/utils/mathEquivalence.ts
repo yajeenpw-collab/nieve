@@ -27,7 +27,6 @@ export function normalizeAlgebraicExpression(expr: string, unitSuffix?: string):
   // Optionally strip a trailing unit suffix (e.g., "3x + 2 m" -> "3x + 2", "14x units" -> "14x")
   if (unitSuffix) {
     const escapedUnit = unitSuffix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Match trailing unit separated by whitespace (or optional plural "unit"/"units")
     const unitPattern =
       unitSuffix.toLowerCase() === 'units'
         ? /\s+units?$/i
@@ -59,7 +58,7 @@ export function normalizeAlgebraicExpression(expr: string, unitSuffix?: string):
 }
 
 /**
- * Parses a multivariate polynomial (e.g., "x^2 - 2xy + y^2", "x^3 - 4x^2 + 19x - 65", "b", "-3")
+ * Parses a multivariate polynomial (e.g., "x^2 - 2xy + y^2", "x - y", "b", "-3")
  * into a canonical Map<monomialKey, coefficient>.
  * Returns null if the expression contains unsupported syntax or invalid tokens.
  */

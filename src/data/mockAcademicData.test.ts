@@ -129,45 +129,17 @@ test('isValidGrade rejects corrupted localStorage payloads and accepts valid Gra
   );
 });
 
-test('All 12 verified Exercise 1 questions evaluate accurately across question types', () => {
-  assert.equal(VERIFIED_EXERCISE_1_QUESTIONS.length, 12);
-
+test('Polynomial division verified Exercise 1 answers (Q1-Q3) evaluate accurately', () => {
+  assert.equal(VERIFIED_EXERCISE_1_QUESTIONS.length, 3);
   for (const q of VERIFIED_EXERCISE_1_QUESTIONS) {
-    if (q.questionType === 'division') {
-      const legacyRes = checkDivisionAnswer(q, q.expectedQuotient, q.expectedRemainder);
-      assert.equal(legacyRes.isCorrect, true, `Expected division Q${q.questionNumber} to validate via checkDivisionAnswer`);
-      const genericRes = evaluateExerciseQuestion(q, {
-        questionType: 'division',
-        quotient: q.expectedQuotient,
-        remainder: q.expectedRemainder,
-      });
-      assert.equal(genericRes.isCorrect, true, `Expected division Q${q.questionNumber} to validate via evaluateExerciseQuestion`);
-    } else if (q.questionType === 'prove-division') {
-      const res = evaluateExerciseQuestion(q, {
-        questionType: 'prove-division',
-        quotient: q.expectedQuotient,
-        remainder: q.expectedRemainder,
-      });
-      assert.equal(res.isCorrect, true, `Expected prove-division Q${q.questionNumber} to validate as correct`);
-    } else if (q.questionType === 'expression') {
-      const res = evaluateExerciseQuestion(q, {
-        questionType: 'expression',
-        answer: q.expectedAnswer,
-      });
-      assert.equal(res.isCorrect, true, `Expected expression Q${q.questionNumber} to validate as correct`);
-    } else if (q.questionType === 'verify-boolean') {
-      const res = evaluateExerciseQuestion(q, {
-        questionType: 'verify-boolean',
-        choice: q.expectedChoice,
-        remainder: q.expectedRemainder,
-      });
-      assert.equal(res.isCorrect, true, `Expected verify-boolean Q${q.questionNumber} to validate as correct`);
-    } else if (q.questionType === 'mcq') {
-      const res = evaluateExerciseQuestion(q, {
-        questionType: 'mcq',
-        selectedOptionId: q.correctOptionId,
-      });
-      assert.equal(res.isCorrect, true, `Expected mcq Q${q.questionNumber} to validate as correct`);
-    }
+    assert.equal(q.questionType, 'division');
+    const legacyRes = checkDivisionAnswer(q, q.expectedQuotient, q.expectedRemainder);
+    assert.equal(legacyRes.isCorrect, true, `Expected Q${q.questionNumber} to validate via checkDivisionAnswer`);
+    const genericRes = evaluateExerciseQuestion(q, {
+      questionType: 'division',
+      quotient: q.expectedQuotient,
+      remainder: q.expectedRemainder,
+    });
+    assert.equal(genericRes.isCorrect, true, `Expected Q${q.questionNumber} to validate via evaluateExerciseQuestion`);
   }
 });

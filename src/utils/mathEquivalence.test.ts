@@ -7,75 +7,77 @@ import {
   evaluateExpressionAnswer,
   evaluateMcqAnswer,
   normalizeAlgebraicExpression,
+  parseMultivariatePolynomial,
 } from './mathEquivalence';
 
-test('normalizes whitespace, unicode minus signs, and superscript exponents', () => {
+test('normalizes whitespace, unicode minus signs, superscripts, and optional units', () => {
   assert.equal(normalizeAlgebraicExpression('x³ − 4x² + 19x − 65'), 'x^3-4x^2+19x-65');
+  assert.equal(normalizeAlgebraicExpression('  2y³ + 4y²  '), '2y^3+4y^2');
   assert.equal(normalizeAlgebraicExpression('  3x + 2 m  ', 'm'), '3x+2');
   assert.equal(normalizeAlgebraicExpression('14x units', 'units'), '14x');
+  assert.equal(normalizeAlgebraicExpression('14x unit', 'units'), '14x');
 });
 
-test('handles Q4-Q12 algebraic equivalence across superscripts, carets, commutative terms, and multiple variables', () => {
-  // Q4 quotient & remainder
-  assert.equal(
-    areAlgebraicExpressionsEqual('x^3 - 4x^2 + 19x - 65', 'x³ − 4x² + 19x − 65'),
-    true
-  );
-  assert.equal(
-    areAlgebraicExpressionsEqual('-65 + 19x - 4x^2 + x^3', 'x³ − 4x² + 19x − 65'),
-    true
-  );
-  assert.equal(areAlgebraicExpressionsEqual('133 + 227x', '227x + 133'), true);
-  assert.equal(areAlgebraicExpressionsEqual('x^3 - 4x^2 + 18x - 65', 'x³ − 4x² + 19x − 65'), false);
+test('handles multivariate polynomial equivalence and commutative term ordering', () => {
+  // Single-variable superscript vs caret & term order
+  assert.equal(areAlgebraicExpressionsEqual('x^3 + 2x^2 - 5', 'x³ + 2x² − 5'), true);
+  assert.equal(areAlgebraicExpressionsEqual('2 + 3x', '3x + 2'), true);
+  assert.equal(areAlgebraicExpressionsEqual('-2 + x', 'x − 2'), true);
 
-  // Q5 multivariate x - y & commutative -y + x
+  // Multivariate x, y
   assert.equal(areAlgebraicExpressionsEqual('x - y', 'x − y'), true);
   assert.equal(areAlgebraicExpressionsEqual('-y + x', 'x − y'), true);
   assert.equal(areAlgebraicExpressionsEqual('y - x', 'x − y'), false);
   assert.equal(areAlgebraicExpressionsEqual('x^2 - 2yx + y^2', 'x² − 2xy + y²'), true);
+  assert.equal(areAlgebraicExpressionsEqual('y^2 + x^2 - 2xy', 'x² − 2xy + y²'), true);
 
-  // Q6 variable a, b -> quotient 1, remainder b
+  // Multivariate a, b
   assert.equal(areAlgebraicExpressionsEqual('1', '1'), true);
   assert.equal(areAlgebraicExpressionsEqual('b', 'b'), true);
   assert.equal(areAlgebraicExpressionsEqual('+1b', 'b'), true);
+  assert.equal(areAlgebraicExpressionsEqual('a - b', '-b + a'), true);
   assert.equal(areAlgebraicExpressionsEqual('-b', 'b'), false);
 
-  // Q7 & Q8 dividend expressions
+  // Reject invalid syntax gracefully
+  assert.equal(parseMultivariatePolynomial('3x + (2'), null);
+  assert.equal(parseMultivariatePolynomial(''), null);
+  assert.equal(areAlgebraicExpressionsEqual('3x + ', '3x'), false);
+});
+
+test('handles expression normalization with optional unit suffixes', () => {
   assert.equal(areAlgebraicExpressionsEqual('3x^3 + x^2 + 5', '3x³ + x² + 5'), true);
   assert.equal(areAlgebraicExpressionsEqual('5 + x^2 + 3x^3', '3x³ + x² + 5'), true);
-  assert.equal(areAlgebraicExpressionsEqual('4x^2 - 3x - 7', '4x² − 3x − 7'), true);
-  assert.equal(areAlgebraicExpressionsEqual('-7 - 3x + 4x^2', '4x² − 3x − 7'), true);
-
-  // Q9 proof quotient & remainder
-  assert.equal(areAlgebraicExpressionsEqual('4x^2 + 7x + 9', '4x² + 7x + 9'), true);
-  assert.equal(areAlgebraicExpressionsEqual('0', '0'), true);
-
-  // Q10 negative constant remainder
-  assert.equal(areAlgebraicExpressionsEqual('-3', '−3'), true);
-  assert.equal(areAlgebraicExpressionsEqual('3', '−3'), false);
-
-  // Q11 & Q12 expressions with optional unit suffix
   assert.equal(areAlgebraicExpressionsEqual('2 + 3x', '3x + 2', { unitSuffix: 'm' }), true);
   assert.equal(areAlgebraicExpressionsEqual('3x + 2 m', '3x + 2', { unitSuffix: 'm' }), true);
-  assert.equal(areAlgebraicExpressionsEqual('14x', '14x', { unitSuffix: 'units' }), true);
   assert.equal(areAlgebraicExpressionsEqual('14x units', '14x', { unitSuffix: 'units' }), true);
+  assert.equal(areAlgebraicExpressionsEqual('14x', '14x', { unitSuffix: 'units' }), true);
+  assert.equal(areAlgebraicExpressionsEqual('3x + 1', '3x + 2', { unitSuffix: 'm' }), false);
 });
 
 test('evaluates all five interactive question types accurately', () => {
   // division & prove-division
-  const divOk = evaluateDivisionOrProof('x − y', '0', '-y + x', '0');
-  assert.deepEqual(divOk, { isCorrect: true, quotientCorrect: true, remainderCorrect: true });
-
-  const divPartial = evaluateDivisionOrProof('4x² + 7x + 9', '0', '4x^2 + 7x + 9', '1');
-  assert.deepEqual(divPartial, { isCorrect: false, quotientCorrect: true, remainderCorrect: false });
+  assert.deepEqual(evaluateDivisionOrProof('x − y', '0', '-y + x', '0'), {
+    isCorrect: true,
+    quotientCorrect: true,
+    remainderCorrect: true,
+  });
+  assert.deepEqual(evaluateDivisionOrProof('4x² + 7x + 9', '0', '4x^2 + 7x + 9', '1'), {
+    isCorrect: false,
+    quotientCorrect: true,
+    remainderCorrect: false,
+  });
 
   // expression
   assert.deepEqual(evaluateExpressionAnswer('3x + 2', '2 + 3x', 'm'), {
     isCorrect: true,
     answerCorrect: true,
   });
+  assert.deepEqual(evaluateExpressionAnswer('3x + 2', '3x - 2', 'm'), {
+    isCorrect: false,
+    answerCorrect: false,
+  });
 
-  // verify-boolean (Q10: No + remainder -3)
+  // verify-boolean
   assert.deepEqual(evaluateBooleanVerification('no', '−3', 'no', '-3'), {
     isCorrect: true,
     choiceCorrect: true,
@@ -90,6 +92,11 @@ test('evaluates all five interactive question types accurately', () => {
     isCorrect: false,
     choiceCorrect: true,
     remainderCorrect: false,
+  });
+  assert.deepEqual(evaluateBooleanVerification('yes', '0', null, '0'), {
+    isCorrect: false,
+    choiceCorrect: false,
+    remainderCorrect: true,
   });
 
   // mcq

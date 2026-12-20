@@ -38,7 +38,10 @@ const QUESTION_TYPE_LABELS: Record<InteractiveExerciseQuestion['questionType'], 
   mcq: 'Multiple Choice',
 };
 
-const GIVEN_TONE_CLASSES: Record<NonNullable<GivenValueItem['tone']>, { box: string; value: string }> = {
+const GIVEN_TONE_CLASSES: Record<
+  NonNullable<GivenValueItem['tone']>,
+  { box: string; value: string }
+> = {
   blue: {
     box: 'bg-blue-50/45 border-blue-100',
     value: 'text-blue-900',
@@ -57,18 +60,14 @@ const GIVEN_TONE_CLASSES: Record<NonNullable<GivenValueItem['tone']>, { box: str
   },
 };
 
-/**
- * Clean inline SVG textbook diagram for Q12: Line segment AB of length 28x divided into two equal parts at midpoint C.
- */
 const LineSegmentMidpointDiagram: React.FC = () => (
   <div className="rounded-xl bg-white border border-slate-200/90 px-3 py-3 sm:px-5 sm:py-3.5 overflow-x-auto max-w-full">
     <svg
       viewBox="0 0 420 96"
       className="w-full max-w-md mx-auto h-auto block"
       role="img"
-      aria-label="Line segment AB of total length 28x units divided into two equal halves AC and CB at midpoint C"
+      aria-label="Line segment AB divided into two equal halves AC and CB at midpoint C"
     >
-      {/* Top total-length brace */}
       <path
         d="M 40 30 L 40 20 L 380 20 L 380 30"
         fill="none"
@@ -88,20 +87,12 @@ const LineSegmentMidpointDiagram: React.FC = () => (
       >
         28x units
       </text>
-
-      {/* Main segment A — C — B */}
       <line x1="40" y1="54" x2="380" y2="54" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" />
-
-      {/* Equal-part tick marks */}
       <line x1="125" y1="48" x2="125" y2="60" stroke="#059669" strokeWidth="2" strokeLinecap="round" />
       <line x1="295" y1="48" x2="295" y2="60" stroke="#059669" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Endpoints and Midpoint */}
       <circle cx="40" cy="54" r="5" fill="#1d4ed8" />
       <circle cx="210" cy="54" r="5" fill="#059669" />
       <circle cx="380" cy="54" r="5" fill="#1d4ed8" />
-
-      {/* Point labels */}
       <text x="40" y="77" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="700">
         A
       </text>
@@ -111,8 +102,6 @@ const LineSegmentMidpointDiagram: React.FC = () => (
       <text x="380" y="77" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="700">
         B
       </text>
-
-      {/* Half labels */}
       <text
         x="125"
         y="43"
@@ -151,7 +140,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
   const [booleanChoice, setBooleanChoice] = useState<'yes' | 'no' | null>(null);
   const [mcqChoice, setMcqChoice] = useState<string | null>(null);
 
-  // Sync controlled inputs whenever the active question changes or is reset
   useEffect(() => {
     switch (question.questionType) {
       case 'division':
@@ -256,7 +244,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
 
   return (
     <div className="space-y-4 min-w-0 max-w-full">
-      {/* Compact Question Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span className="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-md tabular-nums shrink-0">
@@ -281,14 +268,12 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </div>
       </div>
 
-      {/* Question Statement */}
       <div className="bg-slate-50 px-3.5 py-3 rounded-xl border border-slate-200/90 overflow-x-auto max-w-full">
         <p className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed">
           {question.questionText}
         </p>
       </div>
 
-      {/* Optional Standard Form Note (e.g., Q4 descending powers) */}
       {question.questionType === 'division' && question.standardFormNote && (
         <div className="px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-2.5 text-xs text-amber-950 overflow-x-auto max-w-full">
           <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
@@ -296,7 +281,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </div>
       )}
 
-      {/* Optional Proof Goal Callout (e.g., Q9) */}
       {question.questionType === 'prove-division' && (
         <div className="px-3.5 py-2.5 rounded-xl bg-blue-50/60 border border-blue-200/80 flex items-start gap-2.5 text-xs text-blue-950 overflow-x-auto max-w-full">
           <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
@@ -304,7 +288,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </div>
       )}
 
-      {/* Given Values / Polynomial Parameters */}
       {(question.questionType === 'division' ||
         question.questionType === 'prove-division' ||
         question.questionType === 'verify-boolean') && (
@@ -356,9 +339,7 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </>
       )}
 
-      {/* Adaptive Interactive Answer Form */}
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        {/* TYPE 1 & TYPE 3: Division / Prove-Division Dual Inputs */}
         {(question.questionType === 'division' || question.questionType === 'prove-division') && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="space-y-1.5 min-w-0">
@@ -424,7 +405,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           </div>
         )}
 
-        {/* TYPE 2: Single Algebraic Expression Input (+ optional unit suffix) */}
         {question.questionType === 'expression' && (
           <div className="space-y-1.5 min-w-0">
             <label
@@ -462,7 +442,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           </div>
         )}
 
-        {/* TYPE 4: Verify-Boolean (Yes / No option cards + supporting Remainder input) */}
         {question.questionType === 'verify-boolean' && (
           <div className="space-y-3.5">
             <div className="space-y-2">
@@ -555,7 +534,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           </div>
         )}
 
-        {/* TYPE 5: Multiple Choice Question (MCQ) */}
         {question.questionType === 'mcq' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {question.options.map((opt) => {
@@ -600,7 +578,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           </div>
         )}
 
-        {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -650,7 +627,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </div>
       </form>
 
-      {/* Submission Feedback Banner */}
       {question.isSubmitted && (
         <div>
           {question.isCorrect ? (
@@ -721,7 +697,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
         </div>
       )}
 
-      {/* Verified Textbook Solution & Calculation Steps (Overflow-Safe) */}
       {isSolutionVisible && (
         <div className="space-y-4 pt-4 border-t border-slate-200 min-w-0 max-w-full">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -740,7 +715,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
             </span>
           </div>
 
-          {/* Monospaced Working Block */}
           {(question.questionType === 'division' ||
             question.questionType === 'prove-division' ||
             question.questionType === 'verify-boolean') && (
@@ -765,7 +739,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
             </div>
           )}
 
-          {/* Verified Answer Summary */}
           {(question.questionType === 'division' || question.questionType === 'prove-division') && (
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm overflow-x-auto max-w-full">
               <div className="flex items-center gap-2 min-w-0">
@@ -832,7 +805,6 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
             </div>
           )}
 
-          {/* Calculation Steps Grid (Overflow-Safe) */}
           {question.steps && question.steps.length > 0 && (
             <div className="space-y-2 min-w-0 max-w-full">
               <h4 className="text-xs font-bold text-slate-700">Calculation Steps</h4>

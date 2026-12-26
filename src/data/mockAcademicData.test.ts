@@ -16,7 +16,10 @@ import {
   VERIFIED_EXERCISE_3_QUESTIONS,
   VERIFIED_EXERCISE_4_QUESTIONS,
 } from './cgbseClass10MathPolynomialsData';
-import { VERIFIED_LINEAR_EQ_EX1_QUESTIONS } from './cgbseClass10MathLinearEqData';
+import {
+  VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
+  VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+} from './cgbseClass10MathLinearEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -493,6 +496,76 @@ test('All 9 verified Chapter 2 Exercise 1 (Linear Equations) questions evaluate 
   );
   assert.deepEqual(
     evaluateExerciseQuestion(byLabel('2(d)'), { questionType: 'dual-input', valueA: '-1', valueB: '2' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+});
+
+test('All 18 verified Chapter 2 Exercise 2 Part 1 questions evaluate accurately', () => {
+  assert.equal(VERIFIED_LINEAR_EQ_EX2_QUESTIONS.length, 18);
+
+  const byLabel = (label: string) =>
+    VERIFIED_LINEAR_EQ_EX2_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_LINEAR_EQ_EX2_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 2 Ex. 2 Q${q.shortLabel} correct option to validate`
+      );
+      for (const optId of ['opt-a', 'opt-b', 'opt-c', 'opt-d']) {
+        if (optId === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: optId }).isCorrect,
+          false,
+          `Expected Ch. 2 Ex. 2 Q${q.shortLabel} wrong option ${optId} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 2 Ex. 2 Q${q.shortLabel} to validate`
+      );
+    }
+  }
+
+  // Decimal/fraction equivalence on Q4(iii): x = 1.1 (11/10), y = 0.2 (1/5, 2/10)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4(iii)'), {
+      questionType: 'dual-input',
+      valueA: '11/10',
+      valueB: '1/5',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4(iii)'), {
+      questionType: 'dual-input',
+      valueA: '1.10',
+      valueB: '2/10',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4(iii)'), {
+      questionType: 'dual-input',
+      valueA: '11/10',
+      valueB: '2/5',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4(iv)'), {
+      questionType: 'dual-input',
+      valueA: '0',
+      valueB: '0',
+    }),
     { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
   );
 });

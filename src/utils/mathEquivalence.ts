@@ -168,7 +168,9 @@ export function parseRationalNumber(expr: string, unitSuffix?: string): number |
   if (!norm) return null;
 
   // Match optional sign, integer/decimal numerator, "/denominator"
-  const fracMatch = norm.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  const fracMatch = norm.match(
+    /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\/([+-]?(?:\d+(?:\.\d+)?|\.\d+))$/
+  );
   if (fracMatch) {
     const numerator = Number(fracMatch[1]);
     const denominator = Number(fracMatch[2]);
@@ -182,7 +184,7 @@ export function parseRationalNumber(expr: string, unitSuffix?: string): number |
 }
 
 /**
- * Parses an integer, decimal, or rational fraction (e.g. "-10", "24", "-10/1", "4/-5", "-3/-5")
+ * Parses an integer, decimal, or rational fraction (e.g. "-10", "24", "-10/1", "4/-5", "-3/-5", "1.1", "43.80")
  * into a finite number. Rejects non-numeric expressions and division by zero.
  */
 export function parseNumericOrRational(expr: string, unitSuffix?: string): number | null {
@@ -193,7 +195,7 @@ export function parseNumericOrRational(expr: string, unitSuffix?: string): numbe
     return parseRationalNumber(expr, unitSuffix);
   }
 
-  if (/^[+-]?\d+(?:\.\d+)?$/.test(norm)) {
+  if (/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(norm)) {
     const value = Number(norm);
     return Number.isFinite(value) ? value : null;
   }
@@ -208,7 +210,7 @@ export function parseNumericOrRational(expr: string, unitSuffix?: string): numbe
  * - Caret exponents (`x^3`) and Unicode superscripts (`x³`)
  * - Commutative term ordering (`3x + 2` === `2 + 3x`, `x - y` === `-y + x`)
  * - Multivariate monomial commutativity (`2xy` === `2yx`)
- * - Rational fractions (`51/8` === `51 / 8`, `269/27` === `269 / 27`)
+ * - Rational fractions and equivalent finite decimals (`51/8` === `51 / 8`, `1.1` === `11/10`, `43.8` === `43.80`)
  * - Optional trailing unit stripping (`3x + 2 m` === `3x + 2` when unitSuffix is `m`)
  */
 export function areAlgebraicExpressionsEqual(
@@ -220,7 +222,7 @@ export function areAlgebraicExpressionsEqual(
   const normExpected = normalizeAlgebraicExpression(expectedExpr, options?.unitSuffix);
   if (!normUser || !normExpected) return false;
 
-  // Handle rational/numeric equivalence (e.g., "51 / 8" vs "51/8", "-10/1" vs "-10", "-3/-5" vs "3/5")
+  // Handle rational/numeric equivalence (e.g., "51 / 8" vs "51/8", "1.1" vs "11/10", "43.8" vs "43.80")
   // and always reject invalid zero-denominator fractions even when strings match literally.
   if (normUser.includes('/') || normExpected.includes('/')) {
     const expNum = parseNumericOrRational(expectedExpr, options?.unitSuffix);
@@ -229,6 +231,12 @@ export function areAlgebraicExpressionsEqual(
       return false;
     }
     return Math.abs(userNum - expNum) < 1e-9;
+  }
+
+  const directUserNum = parseNumericOrRational(userExpr, options?.unitSuffix);
+  const directExpNum = parseNumericOrRational(expectedExpr, options?.unitSuffix);
+  if (directUserNum !== null && directExpNum !== null) {
+    return Math.abs(directUserNum - directExpNum) < 1e-9;
   }
 
   if (normUser === normExpected) return true;

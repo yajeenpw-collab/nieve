@@ -9,6 +9,7 @@ import {
   getRealExercise3Progress,
   getRealExercise4Progress,
   getRealLinearEqEx1Progress,
+  getRealLinearEqEx2Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -18,6 +19,7 @@ import {
 import {
   LINEAR_EQ_STORAGE_KEY_PREFIX,
   VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
+  VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
 } from '../data/cgbseClass10MathLinearEqData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
@@ -292,6 +294,57 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_linear_eq_questions_cgbse-g10-math-c2-ex1'
+      )
+    );
+  });
+
+  it('persists Chapter 2 Linear Equations Exercise 2 progress under its own key without affecting Ch. 1 or Ch. 2 Ex. 1', () => {
+    assert.equal(getRealLinearEqEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex1',
+      VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c2-ex1-q2-1',
+      { questionType: 'dual-input', valueA: '2', valueB: '3' }
+    );
+
+    const initial = getRealLinearEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 18);
+
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex2',
+      VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+      'cgbse-g10-math-c2-ex2-q1-3',
+      { questionType: 'mcq', selectedOptionId: 'opt-c' }
+    );
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex2',
+      VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+      'cgbse-g10-math-c2-ex2-q4-3',
+      { questionType: 'dual-input', valueA: '11/10', valueB: '1/5' }
+    );
+
+    const ch1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex1After = getRealLinearEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealLinearEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch1After && ex1After && ex2After);
+    assert.equal(ch1After.solvedCount, 1);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex1After.totalQuestions, 9);
+    assert.equal(ex2After.hasStarted, true);
+    assert.equal(ex2After.solvedCount, 2);
+    assert.equal(ex2After.totalQuestions, 18);
+    assert.equal(ex2After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_linear_eq_questions_cgbse-g10-math-c2-ex2'
       )
     );
   });

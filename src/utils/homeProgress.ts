@@ -121,20 +121,17 @@ export function getRealExercise4Progress(
   return getRealExerciseProgress(board, myClass, 'cgbse-g10-math-c1-ex4', 'Exercise 4');
 }
 
-/**
- * Reads real persisted Chapter 2 (Linear Equations in Two Variables) Exercise 1 progress
- * directly from its dedicated localStorage key without eagerly importing the chapter module.
- */
-export function getRealLinearEqEx1Progress(
+function getRealLinearEqExerciseProgress(
   board: BoardType,
-  myClass: Grade | null
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
 ): ExerciseProgressSummary | null {
   if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
     return null;
   }
 
-  const exerciseId = 'cgbse-g10-math-c2-ex1';
-  const totalQuestions = 9;
   let savedList: Record<string, unknown>[] = [];
   try {
     const raw = localStorage.getItem(
@@ -144,7 +141,11 @@ export function getRealLinearEqEx1Progress(
     if (Array.isArray(parsed)) {
       savedList = parsed.filter(
         (item): item is Record<string, unknown> =>
-          Boolean(item && typeof item === 'object' && typeof (item as Record<string, unknown>).id === 'string')
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
       );
     }
   } catch {
@@ -162,13 +163,47 @@ export function getRealLinearEqEx1Progress(
     exerciseId,
     subjectName: 'Mathematics',
     chapterName: 'Linear Equations in Two Variables',
-    exerciseTitle: 'Exercise 1',
+    exerciseTitle,
     solvedCount,
     attemptedCount,
     totalQuestions,
     hasStarted: attemptedCount > 0,
     isComplete: solvedCount >= totalQuestions,
   };
+}
+
+/**
+ * Reads real persisted Chapter 2 (Linear Equations in Two Variables) Exercise 1 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealLinearEqEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealLinearEqExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c2-ex1',
+    'Exercise 1',
+    9
+  );
+}
+
+/**
+ * Reads real persisted Chapter 2 (Linear Equations in Two Variables) Exercise 2 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealLinearEqEx2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealLinearEqExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c2-ex2',
+    'Exercise 2',
+    18
+  );
 }
 
 /**

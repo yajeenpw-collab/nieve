@@ -156,6 +156,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Zeros & Coefficients'
       : topic.id === 'cgbse-g10-math-c2-ex1'
       ? 'Forming Equations & Graphical Solutions'
+      : topic.id === 'cgbse-g10-math-c2-ex2'
+      ? 'Algebraic Methods & Word Problems'
       : null;
 
   const solvedCount = useMemo(() => {

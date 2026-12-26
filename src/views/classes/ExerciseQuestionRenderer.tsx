@@ -274,6 +274,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                 ? 'Forming Linear Equations'
                 : question.graphData
                 ? 'Graphical Solution'
+                : question.exerciseId.startsWith('cgbse-g10-math-c2-')
+                ? 'System of Linear Equations'
                 : QUESTION_TYPE_LABELS[question.questionType]
               : QUESTION_TYPE_LABELS[question.questionType]}
           </span>
@@ -802,6 +804,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                           <strong>{question.fieldA.label} is incorrect:</strong>{' '}
                           {question.fieldA.mode === 'equation'
                             ? 'Check the variables, signs, and equation format (LHS = RHS) below.'
+                            : question.exerciseId.startsWith('cgbse-g10-math-c2-')
+                            ? 'Check the substitution or elimination working below.'
                             : 'Check the sign and ratio in the working below.'}
                         </li>
                       )}
@@ -810,6 +814,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                           <strong>{question.fieldB.label} is incorrect:</strong>{' '}
                           {question.fieldB.mode === 'equation'
                             ? 'Check the variables, signs, and equation format (LHS = RHS) below.'
+                            : question.exerciseId.startsWith('cgbse-g10-math-c2-')
+                            ? 'Check the substitution or elimination working below.'
                             : 'Check the sign and ratio in the working below.'}
                         </li>
                       )}

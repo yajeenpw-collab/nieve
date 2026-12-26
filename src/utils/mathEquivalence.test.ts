@@ -255,3 +255,33 @@ test('matches equivalent linear equations and evaluates equation-mode dual-input
     { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
   );
 });
+
+test('treats equivalent finite decimals and rational fractions as equal', () => {
+  assert.equal(areAlgebraicExpressionsEqual('1.1', '11/10'), true);
+  assert.equal(areAlgebraicExpressionsEqual('11/10', '1.1'), true);
+  assert.equal(areAlgebraicExpressionsEqual('0.2', '1/5'), true);
+  assert.equal(areAlgebraicExpressionsEqual('2/10', '0.2'), true);
+  assert.equal(areAlgebraicExpressionsEqual('.2', '1/5'), true);
+  assert.equal(areAlgebraicExpressionsEqual('43.80', '43.8'), true);
+  assert.equal(areAlgebraicExpressionsEqual('43.8', '43.80'), true);
+  assert.equal(areAlgebraicExpressionsEqual('1.2', '11/10'), false);
+
+  assert.deepEqual(evaluateExpressionAnswer('43.8', '43.80'), {
+    isCorrect: true,
+    answerCorrect: true,
+  });
+  assert.deepEqual(evaluateExpressionAnswer('0.2', '2/10'), {
+    isCorrect: true,
+    answerCorrect: true,
+  });
+  assert.deepEqual(evaluateDualInputAnswer('1.1', '0.2', '11/10', '1/5'), {
+    isCorrect: true,
+    fieldACorrect: true,
+    fieldBCorrect: true,
+  });
+  assert.deepEqual(evaluateDualInputAnswer('1.1', '0.2', '1.10', '2/10'), {
+    isCorrect: true,
+    fieldACorrect: true,
+    fieldBCorrect: true,
+  });
+});

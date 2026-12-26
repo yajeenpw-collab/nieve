@@ -359,6 +359,82 @@ export function getRealQuadraticEqEx5Progress(
   );
 }
 
+const ARITHMETIC_PROG_EX1_STORAGE_KEY =
+  'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex1';
+const ARITHMETIC_PROG_EX2_STORAGE_KEY =
+  'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex2';
+const LEGACY_EX2_MOVED_Q_PATTERN = /^cgbse-g10-math-c4-ex2-q([89]|1[0-9]|2[0-2])$/;
+
+/**
+ * Safely migrates any legacy Q8-Q22 entries saved under Chapter 4 Exercise 2
+ * into Exercise 1 (without overwriting newer Exercise 1 records) and leaves
+ * only Arithmetic Mean (AM-1 to AM-4) entries under Exercise 2.
+ */
+export function migrateLegacyArithmeticProgEx2Storage(): void {
+  try {
+    const rawEx2 = localStorage.getItem(ARITHMETIC_PROG_EX2_STORAGE_KEY);
+    if (!rawEx2) return;
+
+    const parsedEx2: unknown = JSON.parse(rawEx2);
+    if (!Array.isArray(parsedEx2)) return;
+
+    const movedEntries: Record<string, unknown>[] = [];
+    const remainingEx2Entries: unknown[] = [];
+    let hasMoved = false;
+
+    for (const item of parsedEx2) {
+      if (!item || typeof item !== 'object') continue;
+      const record = item as Record<string, unknown>;
+      const id = typeof record.id === 'string' ? record.id : '';
+      const match = LEGACY_EX2_MOVED_Q_PATTERN.exec(id);
+      if (match) {
+        hasMoved = true;
+        const qNum = Number(match[1]);
+        movedEntries.push({
+          ...record,
+          id: `cgbse-g10-math-c4-ex1-q${qNum}`,
+          exerciseId: 'cgbse-g10-math-c4-ex1',
+          questionNumber: qNum + 4,
+        });
+      } else {
+        remainingEx2Entries.push(record);
+      }
+    }
+
+    if (!hasMoved) return;
+
+    let ex1Entries: Record<string, unknown>[] = [];
+    const rawEx1 = localStorage.getItem(ARITHMETIC_PROG_EX1_STORAGE_KEY);
+    if (rawEx1) {
+      const parsedEx1: unknown = JSON.parse(rawEx1);
+      if (Array.isArray(parsedEx1)) {
+        ex1Entries = parsedEx1.filter(
+          (item): item is Record<string, unknown> =>
+            Boolean(
+              item &&
+                typeof item === 'object' &&
+                typeof (item as Record<string, unknown>).id === 'string'
+            )
+        );
+      }
+    }
+
+    const existingEx1Ids = new Set(ex1Entries.map((item) => item.id as string));
+    const mergedEx1 = [...ex1Entries];
+    for (const moved of movedEntries) {
+      if (!existingEx1Ids.has(moved.id as string)) {
+        mergedEx1.push(moved);
+        existingEx1Ids.add(moved.id as string);
+      }
+    }
+
+    localStorage.setItem(ARITHMETIC_PROG_EX1_STORAGE_KEY, JSON.stringify(mergedEx1));
+    localStorage.setItem(ARITHMETIC_PROG_EX2_STORAGE_KEY, JSON.stringify(remainingEx2Entries));
+  } catch {
+    // Ignore missing, unavailable, or corrupted localStorage entries safely.
+  }
+}
+
 function getRealArithmeticProgExerciseProgress(
   board: BoardType,
   myClass: Grade | null,
@@ -369,6 +445,8 @@ function getRealArithmeticProgExerciseProgress(
   if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
     return null;
   }
+
+  migrateLegacyArithmeticProgEx2Storage();
 
   let savedList: Record<string, unknown>[] = [];
   try {
@@ -423,7 +501,41 @@ export function getRealArithmeticProgEx1Progress(
     myClass,
     'cgbse-g10-math-c4-ex1',
     'Exercise 1',
-    11
+    26
+  );
+}
+
+/**
+ * Reads real persisted Chapter 4 (Arithmetic Progression) Exercise 2 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealArithmeticProgEx2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealArithmeticProgExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c4-ex2',
+    'Exercise 2',
+    8
+  );
+}
+
+/**
+ * Reads real persisted Chapter 4 (Arithmetic Progression) Exercise 3 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealArithmeticProgEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealArithmeticProgExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c4-ex3',
+    'Exercise 3',
+    25
   );
 }
 

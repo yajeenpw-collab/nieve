@@ -21,6 +21,8 @@ import {
   getRealQuadraticEqEx4Progress,
   getRealQuadraticEqEx5Progress,
   getRealArithmeticProgEx1Progress,
+  getRealArithmeticProgEx2Progress,
+  getRealArithmeticProgEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -136,6 +138,20 @@ export const ChaptersView: React.FC = () => {
     return getRealArithmeticProgEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const arithmeticProgEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealArithmeticProgEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const arithmeticProgEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealArithmeticProgEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -234,6 +250,14 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c4' &&
             Boolean(arithmeticProgEx1Progress?.hasStarted);
+          const showArithmeticProgEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c4' &&
+            Boolean(arithmeticProgEx2Progress?.hasStarted);
+          const showArithmeticProgEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c4' &&
+            Boolean(arithmeticProgEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -336,6 +360,22 @@ export const ChaptersView: React.FC = () => {
                       {arithmeticProgEx1Progress.isComplete
                         ? 'Ex 1 Complete'
                         : `Ex 1: ${arithmeticProgEx1Progress.solvedCount}/${arithmeticProgEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showArithmeticProgEx2Progress && arithmeticProgEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {arithmeticProgEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${arithmeticProgEx2Progress.solvedCount}/${arithmeticProgEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showArithmeticProgEx3Progress && arithmeticProgEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {arithmeticProgEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${arithmeticProgEx3Progress.solvedCount}/${arithmeticProgEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

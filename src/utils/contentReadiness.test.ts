@@ -64,11 +64,11 @@ test('CGBSE Class 10 grade, live subjects, and live chapters report ready status
   const arithmeticProgChapter = getChapterReadiness('cgbse-g10-math-c4', 'cgbse');
   assert.equal(arithmeticProgChapter.status, 'ready');
   assert.equal(arithmeticProgChapter.isReady, true);
-  assert.equal(arithmeticProgChapter.label, '1 Exercise');
+  assert.equal(arithmeticProgChapter.label, '3 Exercises');
   assert.equal(arithmeticProgChapter.kind, 'exercises');
   assert.equal(isExerciseContentReady('cgbse-g10-math-c4-ex1', 'cgbse'), true);
-  assert.equal(isExerciseContentReady('cgbse-g10-math-c4-ex2', 'cgbse'), false);
-  assert.equal(isExerciseContentReady('cgbse-g10-math-c4-ex3', 'cgbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c4-ex2', 'cgbse'), true);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c4-ex3', 'cgbse'), true);
 
   const hindiCh1 = getChapterReadiness('cgbse-g10-hin-c1', 'cgbse');
   assert.equal(hindiCh1.status, 'ready');

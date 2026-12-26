@@ -27,6 +27,7 @@ import {
   revealModuleExerciseSolution,
   hideModuleExerciseSolution,
 } from '../../utils/exerciseStorage';
+import { migrateLegacyArithmeticProgEx2Storage } from '../../utils/homeProgress';
 import { StudyHeaderStrip } from './StudyHeaderStrip';
 import { ExerciseQuestionRenderer } from './ExerciseQuestionRenderer';
 import { Card } from '../../components/ui/Card';
@@ -79,6 +80,9 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         if (!active) return;
         if (mod && mod.mode === 'exercises') {
           setExerciseModule(mod);
+          if (chapter.id === 'cgbse-g10-math-c4') {
+            migrateLegacyArithmeticProgEx2Storage();
+          }
           const baseQuestions = mod.verifiedQuestionsByExerciseId[topic.id] ?? [];
           const loaded = mod.storageKeyPrefix
             ? getModuleExerciseQuestions(mod.storageKeyPrefix, topic.id, baseQuestions)
@@ -172,6 +176,10 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Sum, Product & Forming Equations'
       : topic.id === 'cgbse-g10-math-c4-ex1'
       ? 'AP Basics & nth Term'
+      : topic.id === 'cgbse-g10-math-c4-ex2'
+      ? 'Arithmetic Mean'
+      : topic.id === 'cgbse-g10-math-c4-ex3'
+      ? 'Sum of n Terms & Word Problems'
       : null;
 
   const solvedCount = useMemo(() => {

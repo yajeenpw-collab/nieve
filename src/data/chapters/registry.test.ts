@@ -109,15 +109,18 @@ test('lazy chapter registry loads CGBSE Class 10 Arithmetic Progression (Ch. 4) 
   assert.equal(mod.exercises.length, 3);
   assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c4-ex1');
   assert.equal(mod.exercises[0].isReady, true);
-  assert.equal(mod.exercises[0].questionCount, 11);
+  assert.equal(mod.exercises[0].questionCount, 26);
   assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c4-ex2');
-  assert.equal(mod.exercises[1].isReady, false);
-  assert.equal(mod.exercises[1].questionCount, 0);
+  assert.equal(mod.exercises[1].isReady, true);
+  assert.equal(mod.exercises[1].questionCount, 8);
   assert.equal(mod.exercises[2].id, 'cgbse-g10-math-c4-ex3');
-  assert.equal(mod.exercises[2].isReady, false);
-  assert.equal(mod.exercises[2].questionCount, 0);
-  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 1);
-  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c4-ex1']?.length, 11);
+  assert.equal(mod.exercises[2].isReady, true);
+  assert.equal(mod.exercises[2].questionCount, 25);
+  assert.equal(mod.exercises.every((ex) => ex.isReady), true);
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 3);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c4-ex1']?.length, 26);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c4-ex2']?.length, 8);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c4-ex3']?.length, 25);
 });
 
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {

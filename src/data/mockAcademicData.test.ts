@@ -28,7 +28,11 @@ import {
   VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
 } from './cgbseClass10MathQuadraticEqData';
-import { VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS } from './cgbseClass10MathArithmeticProgData';
+import {
+  VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+  VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
+  VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
+} from './cgbseClass10MathArithmeticProgData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -1136,8 +1140,21 @@ test('All 19 verified Chapter 3 Exercise 5 (Sum, Product & Forming Equations) qu
   );
 });
 
-test('All 11 verified Chapter 4 Exercise 1 (AP Basics & nth Term) questions evaluate accurately', () => {
-  assert.equal(VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.length, 11);
+test('All 26 verified Chapter 4 Exercise 1 items (Q1-Q22) evaluate accurately in exact stepper order', () => {
+  assert.equal(VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.length, 26);
+
+  assert.deepEqual(
+    VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.map((q) => q.shortLabel),
+    [
+      '1(i)', '1(ii)', '1(iii)', '1(iv)', '1(v)',
+      '2', '3', '4', '5', '6', '7',
+      '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22',
+    ]
+  );
+
+  assert.ok(
+    VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.every((q) => q.exerciseId === 'cgbse-g10-math-c4-ex1')
+  );
 
   const byLabel = (label: string) =>
     VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
@@ -1163,6 +1180,16 @@ test('All 11 verified Chapter 4 Exercise 1 (AP Basics & nth Term) questions eval
         evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
         { isCorrect: true, answerCorrect: true },
         `Expected Ch. 4 Ex. 1 Q${q.shortLabel} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 4 Ex. 1 Q${q.shortLabel} to validate`
       );
     }
   }
@@ -1195,5 +1222,226 @@ test('All 11 verified Chapter 4 Exercise 1 (AP Basics & nth Term) questions eval
       answer: '-50m + 1000',
     }),
     { isCorrect: true, answerCorrect: true }
+  );
+
+  // Q9: constant difference between two APs with same d is 99 (strictly rejects 999)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('9'), { questionType: 'expression', answer: '99' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('9'), { questionType: 'expression', answer: '999' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Q12: dual-input accepts 'yes'/'Yes' and 27, rejects 'no' with 27
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('12'), {
+      questionType: 'dual-input',
+      valueA: 'yes',
+      valueB: '27',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('12'), {
+      questionType: 'dual-input',
+      valueA: 'Yes',
+      valueB: '27',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('12'), {
+      questionType: 'dual-input',
+      valueA: 'no',
+      valueB: '27',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: true }
+  );
+
+  // Q14: commutative algebraic form for 2m + 1
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('14'), { questionType: 'expression', answer: '2m + 1' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('14'), { questionType: 'expression', answer: '1 + 2m' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+});
+
+test('All 8 verified Chapter 4 Exercise 2 (Arithmetic Mean) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS.length, 8);
+  assert.deepEqual(
+    VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS.map((q) => q.shortLabel),
+    ['1', '2', '3', '4', '5', '6', '7', '8']
+  );
+
+  const byLabel = (label: string) =>
+    VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 4 Ex. 2 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 4 Ex. 2 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 4 Ex. 2 Q${q.shortLabel} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 4 Ex. 2 Q${q.shortLabel} to validate`
+      );
+    }
+  }
+
+  // Q3: unordered pair (9, 5) accepts both orders and rejects (9, 9)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3'), {
+      questionType: 'dual-input',
+      valueA: '9',
+      valueB: '5',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3'), {
+      questionType: 'dual-input',
+      valueA: '5',
+      valueB: '9',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3'), {
+      questionType: 'dual-input',
+      valueA: '9',
+      valueB: '9',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+
+  // Q8: exact algebraic root of A₅ : A_{n-1} = 5 : 4 with d = 42/(n + 1) is 149/31 (non-integer)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('8'), { questionType: 'expression', answer: '149 / 31' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('8'), { questionType: 'expression', answer: '5' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+});
+
+test('All 25 verified Chapter 4 Exercise 3 (Sum of n Terms & Word Problems) items evaluate accurately', () => {
+  assert.equal(VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS.length, 25);
+  assert.deepEqual(
+    VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS.map((q) => q.shortLabel),
+    [
+      '1(i)', '1(ii)', '1(iii)', '1(iv)', '1(v)', '1(vi)',
+      '2', '3', '4', '5', '6', '7', '8', '9', '10',
+      '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
+    ]
+  );
+
+  assert.ok(
+    VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS.every((q) => q.exerciseId === 'cgbse-g10-math-c4-ex3')
+  );
+
+  const byLabel = (label: string) =>
+    VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 4 Ex. 3 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 4 Ex. 3 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 4 Ex. 3 Q${q.shortLabel} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.equal(
+        q.unorderedPair,
+        undefined,
+        `Expected Ch. 4 Ex. 3 Q${q.shortLabel} to be ordered dual-input`
+      );
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 4 Ex. 3 Q${q.shortLabel} to validate`
+      );
+    }
+  }
+
+  // Spaced fraction equivalence for 1(iv)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(iv)'), { questionType: 'expression', answer: '33 / 20' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Q20 accepts '370 m' and '370'
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('20'), { questionType: 'expression', answer: '370 m' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('20'), { questionType: 'expression', answer: '370' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Ordered dual-input rejects swapped values for Q4 and Q19
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4'), {
+      questionType: 'dual-input',
+      valueA: '2',
+      valueB: '6',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('19'), {
+      questionType: 'dual-input',
+      valueA: '5',
+      valueB: '16',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
   );
 });

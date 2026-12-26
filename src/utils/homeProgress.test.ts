@@ -17,6 +17,9 @@ import {
   getRealQuadraticEqEx4Progress,
   getRealQuadraticEqEx5Progress,
   getRealArithmeticProgEx1Progress,
+  getRealArithmeticProgEx2Progress,
+  getRealArithmeticProgEx3Progress,
+  migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -40,6 +43,8 @@ import {
 import {
   ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
   VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+  VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
+  VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathArithmeticProgData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
@@ -749,7 +754,7 @@ describe('homeProgress utilities', () => {
     assert.ok(initial);
     assert.equal(initial.hasStarted, false);
     assert.equal(initial.solvedCount, 0);
-    assert.equal(initial.totalQuestions, 11);
+    assert.equal(initial.totalQuestions, 26);
 
     submitModuleExerciseAttempt(
       ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
@@ -774,11 +779,180 @@ describe('homeProgress utilities', () => {
     assert.equal(ch3Ex5After.solvedCount, 1);
     assert.equal(ch4Ex1After.hasStarted, true);
     assert.equal(ch4Ex1After.solvedCount, 2);
-    assert.equal(ch4Ex1After.totalQuestions, 11);
+    assert.equal(ch4Ex1After.totalQuestions, 26);
     assert.equal(ch4Ex1After.attemptedCount, 2);
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex1'
+      )
+    );
+  });
+
+  it('persists Chapter 4 Arithmetic Progression Exercise 2 (Q1-Q8) progress separately from Ex. 1', () => {
+    assert.equal(getRealArithmeticProgEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Submit Q7 and Q9 (corrected constant difference 99) under Ex. 1
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex1',
+      VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+      'cgbse-g10-math-c4-ex1-q7',
+      { questionType: 'expression', answer: '31' }
+    );
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex1',
+      VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+      'cgbse-g10-math-c4-ex1-q9',
+      { questionType: 'expression', answer: '99' }
+    );
+
+    const initial = getRealArithmeticProgEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 8);
+
+    // Submit Q3 reversed unordered pair (5, 9) and Q8 fraction (149/31) under Ex. 2
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex2',
+      VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
+      'cgbse-g10-math-c4-ex2-am-3',
+      { questionType: 'dual-input', valueA: '5', valueB: '9' }
+    );
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex2',
+      VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
+      'cgbse-g10-math-c4-ex2-am-8',
+      { questionType: 'expression', answer: '149/31' }
+    );
+
+    const ex1After = getRealArithmeticProgEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealArithmeticProgEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After);
+    assert.equal(ex1After.solvedCount, 2);
+    assert.equal(ex1After.totalQuestions, 26);
+    assert.equal(ex2After.hasStarted, true);
+    assert.equal(ex2After.solvedCount, 2);
+    assert.equal(ex2After.totalQuestions, 8);
+    assert.equal(ex2After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex2'
+      )
+    );
+  });
+
+  it('safely migrates legacy Q8-Q22 entries from Ex. 2 into Ex. 1 without overwriting newer progress or throwing', () => {
+    // Missing keys and malformed JSON must never throw
+    assert.doesNotThrow(() => migrateLegacyArithmeticProgEx2Storage());
+    globalThis.localStorage.setItem(
+      'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex2',
+      '{not-valid-json'
+    );
+    assert.doesNotThrow(() => migrateLegacyArithmeticProgEx2Storage());
+
+    // Seed newer Ex 1 record for Q8 (unsolved wrong attempt) plus Q7 solved
+    globalThis.localStorage.setItem(
+      'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex1',
+      JSON.stringify([
+        { id: 'cgbse-g10-math-c4-ex1-q7', exerciseId: 'cgbse-g10-math-c4-ex1', questionNumber: 11, isSubmitted: true, isCorrect: true },
+        { id: 'cgbse-g10-math-c4-ex1-q8', exerciseId: 'cgbse-g10-math-c4-ex1', questionNumber: 12, isSubmitted: true, isCorrect: false },
+      ])
+    );
+
+    // Seed legacy Ex 2 containing Q8 (should NOT overwrite newer Ex 1), Q9 (should migrate), and AM-1 (should remain)
+    globalThis.localStorage.setItem(
+      'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex2',
+      JSON.stringify([
+        { id: 'cgbse-g10-math-c4-ex2-q8', exerciseId: 'cgbse-g10-math-c4-ex2', questionNumber: 1, isSubmitted: true, isCorrect: true },
+        { id: 'cgbse-g10-math-c4-ex2-q9', exerciseId: 'cgbse-g10-math-c4-ex2', questionNumber: 2, isSubmitted: true, isCorrect: true },
+        { id: 'cgbse-g10-math-c4-ex2-am-1', exerciseId: 'cgbse-g10-math-c4-ex2', questionNumber: 16, isSubmitted: true, isCorrect: true },
+      ])
+    );
+
+    const ex1 = getRealArithmeticProgEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2 = getRealArithmeticProgEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1 && ex2);
+    assert.equal(ex1.solvedCount, 2); // q7 + migrated q9; newer unsolved q8 preserved
+    assert.equal(ex1.attemptedCount, 3);
+    assert.equal(ex1.totalQuestions, 26);
+    assert.equal(ex2.solvedCount, 1); // only am-1 remains
+    assert.equal(ex2.totalQuestions, 8);
+
+    const migratedEx1 = JSON.parse(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex1'
+      ) || '[]'
+    );
+    assert.equal(
+      migratedEx1.find((q: { id: string }) => q.id === 'cgbse-g10-math-c4-ex1-q9')?.questionNumber,
+      13
+    );
+    assert.equal(
+      migratedEx1.find((q: { id: string }) => q.id === 'cgbse-g10-math-c4-ex1-q8')?.isCorrect,
+      false
+    );
+  });
+
+  it('persists Chapter 4 Arithmetic Progression Exercise 3 progress separately from Ex. 1-2', () => {
+    assert.equal(getRealArithmeticProgEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ex. 1 and Ex. 2 with solved items
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex1',
+      VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+      'cgbse-g10-math-c4-ex1-q7',
+      { questionType: 'expression', answer: '31' }
+    );
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex2',
+      VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
+      'cgbse-g10-math-c4-ex2-am-8',
+      { questionType: 'expression', answer: '149/31' }
+    );
+
+    const initial = getRealArithmeticProgEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 25);
+
+    // Submit 1(iv) fraction (33/20) and Q17 ordered dual-input (27750, 1650) under Ex. 3
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex3',
+      VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
+      'cgbse-g10-math-c4-ex3-q1-4',
+      { questionType: 'expression', answer: '33/20' }
+    );
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex3',
+      VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
+      'cgbse-g10-math-c4-ex3-q17',
+      { questionType: 'dual-input', valueA: '27750', valueB: '1650' }
+    );
+
+    const ex1After = getRealArithmeticProgEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealArithmeticProgEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex3After = getRealArithmeticProgEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After && ex3After);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex1After.totalQuestions, 26);
+    assert.equal(ex2After.solvedCount, 1);
+    assert.equal(ex2After.totalQuestions, 8);
+    assert.equal(ex3After.hasStarted, true);
+    assert.equal(ex3After.solvedCount, 2);
+    assert.equal(ex3After.totalQuestions, 25);
+    assert.equal(ex3After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex3'
       )
     );
   });

@@ -40,6 +40,9 @@ const LEGACY_CHAPTER_IDS: Record<string, string> = {
   'cgbse-g10-math::Graph': 'cgbse-g10-math-c7',
   'cgbse-g10-math::Banking and Taxation': 'cgbse-g10-math-c8',
   'cgbse-g10-math::Trigonometric Equations and Identities': 'cgbse-g10-math-c9',
+  'cgbse-g10-math::Height and Distance: Trigonometrical Applications': 'cgbse-g10-math-c10',
+  'cgbse-g10-math::Similarity in Geometrical Shapes': 'cgbse-g10-math-c11',
+  'cgbse-g10-math::Circle and Tangents': 'cgbse-g10-math-c12',
   'cgbse-g10-hin::चंद्रगहना से लौटती बेर': 'cgbse-g10-hin-c1',
 };
 

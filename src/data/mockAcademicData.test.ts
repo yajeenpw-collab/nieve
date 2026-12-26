@@ -53,6 +53,21 @@ import {
   VERIFIED_TRIGO_EX2_QUESTIONS,
   VERIFIED_TRIGO_EX3_QUESTIONS,
 } from './cgbseClass10MathTrigoData';
+import { VERIFIED_HEIGHT_DIST_EX1_QUESTIONS } from './cgbseClass10MathHeightDistData';
+import {
+  VERIFIED_SIMILARITY_EX1_QUESTIONS,
+  VERIFIED_SIMILARITY_EX2_QUESTIONS,
+  VERIFIED_SIMILARITY_EX3_QUESTIONS,
+  VERIFIED_SIMILARITY_EX4_QUESTIONS,
+  VERIFIED_SIMILARITY_EX5_QUESTIONS,
+} from './cgbseClass10MathSimilarityData';
+import {
+  VERIFIED_CIRCLES_EX1_QUESTIONS,
+  VERIFIED_CIRCLES_EX2_QUESTIONS,
+  VERIFIED_CIRCLES_EX3_QUESTIONS,
+  VERIFIED_CIRCLES_EX4_QUESTIONS,
+  VERIFIED_CIRCLES_EX5_QUESTIONS,
+} from './cgbseClass10MathCirclesData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -109,7 +124,7 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy IDs preserved for live Chapters 2-9; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2-12; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
   assert.equal(run1[2].id, 'cgbse-g10-math-c3');
   assert.equal(run1[3].id, 'cgbse-g10-math-c4');
@@ -118,10 +133,13 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(run1[6].id, 'cgbse-g10-math-c7');
   assert.equal(run1[7].id, 'cgbse-g10-math-c8');
   assert.equal(run1[8].id, 'cgbse-g10-math-c9');
-  assert.notEqual(run1[9].id, 'cgbse-g10-math-c10');
+  assert.equal(run1[9].id, 'cgbse-g10-math-c10');
+  assert.equal(run1[10].id, 'cgbse-g10-math-c11');
+  assert.equal(run1[11].id, 'cgbse-g10-math-c12');
+  assert.notEqual(run1[12].id, 'cgbse-g10-math-c13');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Height and Distance: Trigonometrical Applications'),
-    run1[9].id
+    buildStableChapterId('cgbse-g10-math', 'Geometrical Constructions'),
+    run1[12].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -2060,6 +2078,440 @@ test('All 38 verified Chapter 9 (Trigonometric Equations and Identities) questio
   for (const equiv of ['x^2 + x - 1', 'x² + x - 1']) {
     assert.deepEqual(
       evaluateExerciseQuestion(ex3By('12'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+});
+
+test('All 11 verified Chapter 10 (Height and Distance) Exercise 1 questions evaluate accurately', () => {
+  assert.equal(VERIFIED_HEIGHT_DIST_EX1_QUESTIONS.length, 11);
+  assert.deepEqual(
+    VERIFIED_HEIGHT_DIST_EX1_QUESTIONS.map((q) => q.shortLabel),
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']
+  );
+
+  for (const q of VERIFIED_HEIGHT_DIST_EX1_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 10 ${q.id} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 10 ${q.id} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 10 ${q.id} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 10 ${q.id} to validate`
+      );
+    }
+  }
+
+  const byLabel = (label: string) =>
+    VERIFIED_HEIGHT_DIST_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  // Q1: 30√3 m
+  const q1 = byLabel('1');
+  assert.equal(q1.questionType, 'mcq');
+  assert.equal(q1.options.find((o) => o.id === q1.correctOptionId)?.text, '30√3 m');
+
+  // Q2: 60 / 60°
+  for (const equiv of ['60', '60°']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('2'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q3: 120 / 120 m
+  for (const equiv of ['120', '120 m']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('3'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q4: 45 / 45 m
+  for (const equiv of ['45', '45 m']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('4'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q5: 109.28 / 109.280 / 109.28 m
+  for (const equiv of ['109.28', '109.280', '109.28 m']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('5'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q6: complementary angle proof
+  const q6 = byLabel('6');
+  assert.equal(q6.questionType, 'mcq');
+  assert.ok(q6.options.find((o) => o.id === q6.correctOptionId)?.text.includes('h = √(ab)'));
+
+  // Q7: ordered dual-input (60, 25.98), rejects swapped
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('7'), {
+      questionType: 'dual-input',
+      valueA: '60',
+      valueB: '25.98',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('7'), {
+      questionType: 'dual-input',
+      valueA: '60 m',
+      valueB: '25.98 m',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('7'), {
+      questionType: 'dual-input',
+      valueA: '25.98',
+      valueB: '60',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Q8: 17.32 / 17.32 m
+  for (const equiv of ['17.32', '17.32 m']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('8'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q9: 20 / 20 m
+  for (const equiv of ['20', '20 m']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('9'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q10: exact pole height and distances
+  const q10 = byLabel('10');
+  assert.equal(q10.questionType, 'mcq');
+  assert.equal(
+    q10.options.find((o) => o.id === q10.correctOptionId)?.text,
+    'Height = 10√3 m; Distances = 30 m (from first pole) and 10 m (from second pole)'
+  );
+
+  // Q11: 90(√3 − 1) m
+  const q11 = byLabel('11');
+  assert.equal(q11.questionType, 'mcq');
+  assert.equal(q11.options.find((o) => o.id === q11.correctOptionId)?.text, '90(√3 − 1) m');
+});
+
+test('All 42 verified Chapter 11 (Similarity in Geometrical Shapes) questions across Exercises 1-5 evaluate accurately', () => {
+  const allSets = [
+    { name: 'Ex 1', questions: VERIFIED_SIMILARITY_EX1_QUESTIONS, count: 3 },
+    { name: 'Ex 2', questions: VERIFIED_SIMILARITY_EX2_QUESTIONS, count: 10 },
+    { name: 'Ex 3', questions: VERIFIED_SIMILARITY_EX3_QUESTIONS, count: 10 },
+    { name: 'Ex 4', questions: VERIFIED_SIMILARITY_EX4_QUESTIONS, count: 9 },
+    { name: 'Ex 5', questions: VERIFIED_SIMILARITY_EX5_QUESTIONS, count: 10 },
+  ];
+
+  for (const set of allSets) {
+    assert.equal(set.questions.length, set.count, `Expected Ch. 11 ${set.name} length ${set.count}`);
+    for (const q of set.questions) {
+      if (q.questionType === 'mcq') {
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+            .isCorrect,
+          true,
+          `Expected Ch. 11 ${q.id} correct option to validate`
+        );
+        for (const opt of q.options) {
+          if (opt.id === q.correctOptionId) continue;
+          assert.equal(
+            evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+            false,
+            `Expected Ch. 11 ${q.id} wrong option ${opt.id} to be rejected`
+          );
+        }
+      } else if (q.questionType === 'expression') {
+        assert.deepEqual(
+          evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+          { isCorrect: true, answerCorrect: true },
+          `Expected Ch. 11 ${q.id} (${q.expectedAnswer}) to validate`
+        );
+      } else if (q.questionType === 'dual-input') {
+        assert.deepEqual(
+          evaluateExerciseQuestion(q, {
+            questionType: 'dual-input',
+            valueA: q.fieldA.expected,
+            valueB: q.fieldB.expected,
+          }),
+          { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+          `Expected Ch. 11 ${q.id} to validate`
+        );
+      }
+    }
+  }
+
+  const byId = (list: typeof VERIFIED_SIMILARITY_EX1_QUESTIONS, id: string) =>
+    list.find((q) => q.id === id)!;
+
+  // Ex 1 Q3: accepts 10.5, 21/2, and with ' km'
+  for (const equiv of ['10.5', '21/2', '10.5 km', '21/2 km']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX1_QUESTIONS, 'cgbse-g10-math-c11-ex1-q3'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 2 Q6(i)-(iii): 2-option boolean MCQs (No, Yes, Yes)
+  assert.equal(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX2_QUESTIONS, 'cgbse-g10-math-c11-ex2-q6-1'), {
+      questionType: 'mcq',
+      selectedOptionId: 'opt-b',
+    }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX2_QUESTIONS, 'cgbse-g10-math-c11-ex2-q6-2'), {
+      questionType: 'mcq',
+      selectedOptionId: 'opt-a',
+    }).isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX2_QUESTIONS, 'cgbse-g10-math-c11-ex2-q6-3'), {
+      questionType: 'mcq',
+      selectedOptionId: 'opt-a',
+    }).isCorrect,
+    true
+  );
+
+  // Ex 3 Q1(i-ii): ordered dual-input (1.7, 4), rejects swapped
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX3_QUESTIONS, 'cgbse-g10-math-c11-ex3-q1-1'), {
+      questionType: 'dual-input',
+      valueA: '1.7',
+      valueB: '4',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX3_QUESTIONS, 'cgbse-g10-math-c11-ex3-q1-1'), {
+      questionType: 'dual-input',
+      valueA: '4',
+      valueB: '1.7',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Ex 4 Q1: ordered dual-input (9, 5.4) and accepts fraction equivalent 27/5
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX4_QUESTIONS, 'cgbse-g10-math-c11-ex4-q1'), {
+      questionType: 'dual-input',
+      valueA: '9',
+      valueB: '27/5',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+
+  // Ex 4 Q7: ordered dual-input (15, 9), explicitly rejects (5, 3) and swapped (9, 15)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX4_QUESTIONS, 'cgbse-g10-math-c11-ex4-q7'), {
+      questionType: 'dual-input',
+      valueA: '15',
+      valueB: '9',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX4_QUESTIONS, 'cgbse-g10-math-c11-ex4-q7'), {
+      questionType: 'dual-input',
+      valueA: '5',
+      valueB: '3',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX4_QUESTIONS, 'cgbse-g10-math-c11-ex4-q7'), {
+      questionType: 'dual-input',
+      valueA: '9',
+      valueB: '15',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Ex 5 Q9: ordered dual-input (108, 11500) with and without ' inches'
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_SIMILARITY_EX5_QUESTIONS, 'cgbse-g10-math-c11-ex5-q9'), {
+      questionType: 'dual-input',
+      valueA: '108 inches',
+      valueB: '11500 inches',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+});
+
+test('All 36 verified Chapter 12 (Circle and Tangents) questions across Exercises 1-5 evaluate accurately', () => {
+  const allSets = [
+    { name: 'Ex 1', questions: VERIFIED_CIRCLES_EX1_QUESTIONS, count: 8 },
+    { name: 'Ex 2', questions: VERIFIED_CIRCLES_EX2_QUESTIONS, count: 5 },
+    { name: 'Ex 3', questions: VERIFIED_CIRCLES_EX3_QUESTIONS, count: 8 },
+    { name: 'Ex 4', questions: VERIFIED_CIRCLES_EX4_QUESTIONS, count: 9 },
+    { name: 'Ex 5', questions: VERIFIED_CIRCLES_EX5_QUESTIONS, count: 6 },
+  ];
+
+  for (const set of allSets) {
+    assert.equal(set.questions.length, set.count, `Expected Ch. 12 ${set.name} length ${set.count}`);
+    for (const q of set.questions) {
+      if (q.questionType === 'mcq') {
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+            .isCorrect,
+          true,
+          `Expected Ch. 12 ${q.id} correct option to validate`
+        );
+        for (const opt of q.options) {
+          if (opt.id === q.correctOptionId) continue;
+          assert.equal(
+            evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+            false,
+            `Expected Ch. 12 ${q.id} wrong option ${opt.id} to be rejected`
+          );
+        }
+      } else if (q.questionType === 'expression') {
+        assert.deepEqual(
+          evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+          { isCorrect: true, answerCorrect: true },
+          `Expected Ch. 12 ${q.id} (${q.expectedAnswer}) to validate`
+        );
+      } else if (q.questionType === 'dual-input') {
+        assert.deepEqual(
+          evaluateExerciseQuestion(q, {
+            questionType: 'dual-input',
+            valueA: q.fieldA.expected,
+            valueB: q.fieldB.expected,
+          }),
+          { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+          `Expected Ch. 12 ${q.id} to validate`
+        );
+      }
+    }
+  }
+
+  const byId = (list: typeof VERIFIED_CIRCLES_EX1_QUESTIONS, id: string) =>
+    list.find((q) => q.id === id)!;
+
+  // Ex 1 Q4 = 15 (with and without ' cm')
+  for (const equiv of ['15', '15 cm']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX1_QUESTIONS, 'cgbse-g10-math-c12-ex1-q4'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 2 Q2 = 26 and Q4 = 24
+  for (const equiv of ['26', '26 cm']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX2_QUESTIONS, 'cgbse-g10-math-c12-ex2-q2'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+  for (const equiv of ['24', '24 cm']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX2_QUESTIONS, 'cgbse-g10-math-c12-ex2-q4'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 3 Q2 = 80 and Q7 = 80 (with AD ∥ BC proof included in steps)
+  for (const equiv of ['80', '80°']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX3_QUESTIONS, 'cgbse-g10-math-c12-ex3-q2'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX3_QUESTIONS, 'cgbse-g10-math-c12-ex3-q7'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+  const ex3Q7 = byId(VERIFIED_CIRCLES_EX3_QUESTIONS, 'cgbse-g10-math-c12-ex3-q7');
+  assert.equal(ex3Q7.questionType, 'expression');
+  assert.ok(ex3Q7.steps.some((s) => s.calculation.includes('AD ∥ BC')));
+
+  // Ex 4 Q2 = ordered dual-input (104, 104)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX4_QUESTIONS, 'cgbse-g10-math-c12-ex4-q2'), {
+      questionType: 'dual-input',
+      valueA: '104°',
+      valueB: '104°',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+
+  // Ex 4 Q6 = ordered dual-input (30, 20), rejects swapped (20, 30)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX4_QUESTIONS, 'cgbse-g10-math-c12-ex4-q6'), {
+      questionType: 'dual-input',
+      valueA: '30°',
+      valueB: '20°',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX4_QUESTIONS, 'cgbse-g10-math-c12-ex4-q6'), {
+      questionType: 'dual-input',
+      valueA: '20',
+      valueB: '30',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Ex 5 Q2 = 40
+  for (const equiv of ['40', '40°']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(VERIFIED_CIRCLES_EX5_QUESTIONS, 'cgbse-g10-math-c12-ex5-q2'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
       { isCorrect: true, answerCorrect: true }
     );
   }

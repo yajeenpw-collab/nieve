@@ -31,6 +31,17 @@ import {
   getRealTrigoEx1Progress,
   getRealTrigoEx2Progress,
   getRealTrigoEx3Progress,
+  getRealHeightDistEx1Progress,
+  getRealSimilarityEx1Progress,
+  getRealSimilarityEx2Progress,
+  getRealSimilarityEx3Progress,
+  getRealSimilarityEx4Progress,
+  getRealSimilarityEx5Progress,
+  getRealCirclesEx1Progress,
+  getRealCirclesEx2Progress,
+  getRealCirclesEx3Progress,
+  getRealCirclesEx4Progress,
+  getRealCirclesEx5Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -85,6 +96,26 @@ import {
   VERIFIED_TRIGO_EX2_QUESTIONS,
   VERIFIED_TRIGO_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathTrigoData';
+import {
+  HEIGHT_DIST_STORAGE_KEY_PREFIX,
+  VERIFIED_HEIGHT_DIST_EX1_QUESTIONS,
+} from '../data/cgbseClass10MathHeightDistData';
+import {
+  SIMILARITY_STORAGE_KEY_PREFIX,
+  VERIFIED_SIMILARITY_EX1_QUESTIONS,
+  VERIFIED_SIMILARITY_EX2_QUESTIONS,
+  VERIFIED_SIMILARITY_EX3_QUESTIONS,
+  VERIFIED_SIMILARITY_EX4_QUESTIONS,
+  VERIFIED_SIMILARITY_EX5_QUESTIONS,
+} from '../data/cgbseClass10MathSimilarityData';
+import {
+  CIRCLES_STORAGE_KEY_PREFIX,
+  VERIFIED_CIRCLES_EX1_QUESTIONS,
+  VERIFIED_CIRCLES_EX2_QUESTIONS,
+  VERIFIED_CIRCLES_EX3_QUESTIONS,
+  VERIFIED_CIRCLES_EX4_QUESTIONS,
+  VERIFIED_CIRCLES_EX5_QUESTIONS,
+} from '../data/cgbseClass10MathCirclesData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1299,6 +1330,249 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_trigo_questions_cgbse-g10-math-c9-ex3'
+      )
+    );
+  });
+
+  it('persists Chapter 10 Height and Distance Exercise 1 under its own key without affecting Ch. 9', () => {
+    assert.equal(getRealHeightDistEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 9 Ex. 3 to ensure isolation
+    submitModuleExerciseAttempt(
+      TRIGO_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c9-ex3',
+      VERIFIED_TRIGO_EX3_QUESTIONS,
+      'cgbse-g10-math-c9-ex3-q9',
+      { questionType: 'expression', answer: '42°' }
+    );
+
+    const initial = getRealHeightDistEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 11);
+
+    submitModuleExerciseAttempt(
+      HEIGHT_DIST_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c10-ex1',
+      VERIFIED_HEIGHT_DIST_EX1_QUESTIONS,
+      'cgbse-g10-math-c10-ex1-q3',
+      { questionType: 'expression', answer: '120 m' }
+    );
+    submitModuleExerciseAttempt(
+      HEIGHT_DIST_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c10-ex1',
+      VERIFIED_HEIGHT_DIST_EX1_QUESTIONS,
+      'cgbse-g10-math-c10-ex1-q7',
+      { questionType: 'dual-input', valueA: '60', valueB: '25.98' }
+    );
+
+    const ch9Ex3 = getRealTrigoEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch10Ex1 = getRealHeightDistEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch9Ex3 && ch10Ex1);
+    assert.equal(ch9Ex3.solvedCount, 1);
+    assert.equal(ch10Ex1.hasStarted, true);
+    assert.equal(ch10Ex1.solvedCount, 2);
+    assert.equal(ch10Ex1.attemptedCount, 2);
+    assert.equal(ch10Ex1.totalQuestions, 11);
+    assert.equal(ch10Ex1.isComplete, false);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_height_dist_questions_cgbse-g10-math-c10-ex1'
+      )
+    );
+  });
+
+  it('persists Chapter 11 Similarity in Geometrical Shapes Exercises 1-5 under isolated keys without affecting Ch. 10', () => {
+    assert.equal(getRealSimilarityEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSimilarityEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSimilarityEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSimilarityEx4Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSimilarityEx5Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 10 Ex. 1 to ensure isolation
+    submitModuleExerciseAttempt(
+      HEIGHT_DIST_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c10-ex1',
+      VERIFIED_HEIGHT_DIST_EX1_QUESTIONS,
+      'cgbse-g10-math-c10-ex1-q3',
+      { questionType: 'expression', answer: '120 m' }
+    );
+
+    submitModuleExerciseAttempt(
+      SIMILARITY_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c11-ex1',
+      VERIFIED_SIMILARITY_EX1_QUESTIONS,
+      'cgbse-g10-math-c11-ex1-q3',
+      { questionType: 'expression', answer: '10.5 km' }
+    );
+    submitModuleExerciseAttempt(
+      SIMILARITY_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c11-ex2',
+      VERIFIED_SIMILARITY_EX2_QUESTIONS,
+      'cgbse-g10-math-c11-ex2-q6-1',
+      { questionType: 'mcq', selectedOptionId: 'opt-b' }
+    );
+    submitModuleExerciseAttempt(
+      SIMILARITY_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c11-ex3',
+      VERIFIED_SIMILARITY_EX3_QUESTIONS,
+      'cgbse-g10-math-c11-ex3-q1-1',
+      { questionType: 'dual-input', valueA: '1.7', valueB: '4' }
+    );
+    submitModuleExerciseAttempt(
+      SIMILARITY_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c11-ex4',
+      VERIFIED_SIMILARITY_EX4_QUESTIONS,
+      'cgbse-g10-math-c11-ex4-q7',
+      { questionType: 'dual-input', valueA: '15', valueB: '9' }
+    );
+    submitModuleExerciseAttempt(
+      SIMILARITY_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c11-ex5',
+      VERIFIED_SIMILARITY_EX5_QUESTIONS,
+      'cgbse-g10-math-c11-ex5-q9',
+      { questionType: 'dual-input', valueA: '108 inches', valueB: '11500 inches' }
+    );
+
+    const ch10Ex1 = getRealHeightDistEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch11Ex1 = getRealSimilarityEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch11Ex2 = getRealSimilarityEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch11Ex3 = getRealSimilarityEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch11Ex4 = getRealSimilarityEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch11Ex5 = getRealSimilarityEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch10Ex1 && ch11Ex1 && ch11Ex2 && ch11Ex3 && ch11Ex4 && ch11Ex5);
+    assert.equal(ch10Ex1.solvedCount, 1);
+    assert.equal(ch11Ex1.solvedCount, 1);
+    assert.equal(ch11Ex1.totalQuestions, 3);
+    assert.equal(ch11Ex2.solvedCount, 1);
+    assert.equal(ch11Ex2.totalQuestions, 10);
+    assert.equal(ch11Ex3.solvedCount, 1);
+    assert.equal(ch11Ex3.totalQuestions, 10);
+    assert.equal(ch11Ex4.solvedCount, 1);
+    assert.equal(ch11Ex4.totalQuestions, 9);
+    assert.equal(ch11Ex5.solvedCount, 1);
+    assert.equal(ch11Ex5.totalQuestions, 10);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_similarity_questions_cgbse-g10-math-c11-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_similarity_questions_cgbse-g10-math-c11-ex2'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_similarity_questions_cgbse-g10-math-c11-ex3'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_similarity_questions_cgbse-g10-math-c11-ex4'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_similarity_questions_cgbse-g10-math-c11-ex5'
+      )
+    );
+  });
+
+  it('persists Chapter 12 Circle and Tangents Exercises 1-5 under isolated keys without affecting Ch. 11', () => {
+    assert.equal(getRealCirclesEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealCirclesEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealCirclesEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealCirclesEx4Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealCirclesEx5Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 11 Ex. 5 to ensure isolation
+    submitModuleExerciseAttempt(
+      SIMILARITY_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c11-ex5',
+      VERIFIED_SIMILARITY_EX5_QUESTIONS,
+      'cgbse-g10-math-c11-ex5-q9',
+      { questionType: 'dual-input', valueA: '108 inches', valueB: '11500 inches' }
+    );
+
+    submitModuleExerciseAttempt(
+      CIRCLES_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c12-ex1',
+      VERIFIED_CIRCLES_EX1_QUESTIONS,
+      'cgbse-g10-math-c12-ex1-q4',
+      { questionType: 'expression', answer: '15 cm' }
+    );
+    submitModuleExerciseAttempt(
+      CIRCLES_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c12-ex2',
+      VERIFIED_CIRCLES_EX2_QUESTIONS,
+      'cgbse-g10-math-c12-ex2-q2',
+      { questionType: 'expression', answer: '26 cm' }
+    );
+    submitModuleExerciseAttempt(
+      CIRCLES_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c12-ex3',
+      VERIFIED_CIRCLES_EX3_QUESTIONS,
+      'cgbse-g10-math-c12-ex3-q2',
+      { questionType: 'expression', answer: '80°' }
+    );
+    submitModuleExerciseAttempt(
+      CIRCLES_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c12-ex4',
+      VERIFIED_CIRCLES_EX4_QUESTIONS,
+      'cgbse-g10-math-c12-ex4-q6',
+      { questionType: 'dual-input', valueA: '30°', valueB: '20°' }
+    );
+    submitModuleExerciseAttempt(
+      CIRCLES_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c12-ex5',
+      VERIFIED_CIRCLES_EX5_QUESTIONS,
+      'cgbse-g10-math-c12-ex5-q2',
+      { questionType: 'expression', answer: '40°' }
+    );
+
+    const ch11Ex5 = getRealSimilarityEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch12Ex1 = getRealCirclesEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch12Ex2 = getRealCirclesEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch12Ex3 = getRealCirclesEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch12Ex4 = getRealCirclesEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch12Ex5 = getRealCirclesEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch11Ex5 && ch12Ex1 && ch12Ex2 && ch12Ex3 && ch12Ex4 && ch12Ex5);
+    assert.equal(ch11Ex5.solvedCount, 1);
+    assert.equal(ch12Ex1.solvedCount, 1);
+    assert.equal(ch12Ex1.totalQuestions, 8);
+    assert.equal(ch12Ex2.solvedCount, 1);
+    assert.equal(ch12Ex2.totalQuestions, 5);
+    assert.equal(ch12Ex3.solvedCount, 1);
+    assert.equal(ch12Ex3.totalQuestions, 8);
+    assert.equal(ch12Ex4.solvedCount, 1);
+    assert.equal(ch12Ex4.totalQuestions, 9);
+    assert.equal(ch12Ex5.solvedCount, 1);
+    assert.equal(ch12Ex5.totalQuestions, 6);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_circles_questions_cgbse-g10-math-c12-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_circles_questions_cgbse-g10-math-c12-ex2'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_circles_questions_cgbse-g10-math-c12-ex3'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_circles_questions_cgbse-g10-math-c12-ex4'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_circles_questions_cgbse-g10-math-c12-ex5'
       )
     );
   });

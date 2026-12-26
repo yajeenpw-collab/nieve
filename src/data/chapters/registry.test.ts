@@ -250,6 +250,98 @@ test('lazy chapter registry loads CGBSE Class 10 Trigonometric Equations and Ide
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c9-ex3']?.length, 22);
 });
 
+test('lazy chapter registry loads CGBSE Class 10 Height and Distance (Ch. 10) module asynchronously', async () => {
+  clearChapterModuleCache();
+
+  assert.equal(hasChapterModule('cgbse-g10-math-c10', 'cgbse'), true);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c10', 'cgbse'), 'exercises');
+
+  const mod = await loadChapterModule('cgbse-g10-math-c10', 'cgbse');
+  assert.ok(mod);
+  assert.equal(mod.mode, 'exercises');
+  assert.equal(mod.chapterId, 'cgbse-g10-math-c10');
+  assert.equal(mod.storageKeyPrefix, 'nieve_cgbse_g10_math_height_dist_questions_');
+  assert.equal(mod.exercises.length, 1);
+  assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c10-ex1');
+  assert.equal(mod.exercises[0].isReady, true);
+  assert.equal(mod.exercises[0].questionCount, 11);
+  assert.equal(mod.exercises.every((ex) => ex.isReady), true);
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 1);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c10-ex1']?.length, 11);
+});
+
+test('lazy chapter registry loads CGBSE Class 10 Similarity in Geometrical Shapes (Ch. 11) module asynchronously', async () => {
+  clearChapterModuleCache();
+
+  assert.equal(hasChapterModule('cgbse-g10-math-c11', 'cgbse'), true);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c11', 'cgbse'), 'exercises');
+
+  const mod = await loadChapterModule('cgbse-g10-math-c11', 'cgbse');
+  assert.ok(mod);
+  assert.equal(mod.mode, 'exercises');
+  assert.equal(mod.chapterId, 'cgbse-g10-math-c11');
+  assert.equal(mod.storageKeyPrefix, 'nieve_cgbse_g10_math_similarity_questions_');
+  assert.equal(mod.exercises.length, 5);
+  assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c11-ex1');
+  assert.equal(mod.exercises[0].isReady, true);
+  assert.equal(mod.exercises[0].questionCount, 3);
+  assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c11-ex2');
+  assert.equal(mod.exercises[1].isReady, true);
+  assert.equal(mod.exercises[1].questionCount, 10);
+  assert.equal(mod.exercises[2].id, 'cgbse-g10-math-c11-ex3');
+  assert.equal(mod.exercises[2].isReady, true);
+  assert.equal(mod.exercises[2].questionCount, 10);
+  assert.equal(mod.exercises[3].id, 'cgbse-g10-math-c11-ex4');
+  assert.equal(mod.exercises[3].isReady, true);
+  assert.equal(mod.exercises[3].questionCount, 9);
+  assert.equal(mod.exercises[4].id, 'cgbse-g10-math-c11-ex5');
+  assert.equal(mod.exercises[4].isReady, true);
+  assert.equal(mod.exercises[4].questionCount, 10);
+  assert.equal(mod.exercises.every((ex) => ex.isReady), true);
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 5);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c11-ex1']?.length, 3);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c11-ex2']?.length, 10);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c11-ex3']?.length, 10);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c11-ex4']?.length, 9);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c11-ex5']?.length, 10);
+});
+
+test('lazy chapter registry loads CGBSE Class 10 Circle and Tangents (Ch. 12) module asynchronously', async () => {
+  clearChapterModuleCache();
+
+  assert.equal(hasChapterModule('cgbse-g10-math-c12', 'cgbse'), true);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c12', 'cgbse'), 'exercises');
+
+  const mod = await loadChapterModule('cgbse-g10-math-c12', 'cgbse');
+  assert.ok(mod);
+  assert.equal(mod.mode, 'exercises');
+  assert.equal(mod.chapterId, 'cgbse-g10-math-c12');
+  assert.equal(mod.storageKeyPrefix, 'nieve_cgbse_g10_math_circles_questions_');
+  assert.equal(mod.exercises.length, 5);
+  assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c12-ex1');
+  assert.equal(mod.exercises[0].isReady, true);
+  assert.equal(mod.exercises[0].questionCount, 8);
+  assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c12-ex2');
+  assert.equal(mod.exercises[1].isReady, true);
+  assert.equal(mod.exercises[1].questionCount, 5);
+  assert.equal(mod.exercises[2].id, 'cgbse-g10-math-c12-ex3');
+  assert.equal(mod.exercises[2].isReady, true);
+  assert.equal(mod.exercises[2].questionCount, 8);
+  assert.equal(mod.exercises[3].id, 'cgbse-g10-math-c12-ex4');
+  assert.equal(mod.exercises[3].isReady, true);
+  assert.equal(mod.exercises[3].questionCount, 9);
+  assert.equal(mod.exercises[4].id, 'cgbse-g10-math-c12-ex5');
+  assert.equal(mod.exercises[4].isReady, true);
+  assert.equal(mod.exercises[4].questionCount, 6);
+  assert.equal(mod.exercises.every((ex) => ex.isReady), true);
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 5);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c12-ex1']?.length, 8);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c12-ex2']?.length, 5);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c12-ex3']?.length, 8);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c12-ex4']?.length, 9);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c12-ex5']?.length, 6);
+});
+
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {
   clearChapterModuleCache();
 
@@ -278,6 +370,9 @@ test('lazy chapter registry strictly isolates CBSE from CGBSE modules and return
   assert.equal(hasChapterModule('cgbse-g10-math-c7', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-math-c8', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-math-c9', 'cbse'), false);
+  assert.equal(hasChapterModule('cgbse-g10-math-c10', 'cbse'), false);
+  assert.equal(hasChapterModule('cgbse-g10-math-c11', 'cbse'), false);
+  assert.equal(hasChapterModule('cgbse-g10-math-c12', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-hin-c1', 'cbse'), false);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c1', 'cbse'), null);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c2', 'cbse'), null);
@@ -288,6 +383,9 @@ test('lazy chapter registry strictly isolates CBSE from CGBSE modules and return
   assert.equal(getChapterStudyMode('cgbse-g10-math-c7', 'cbse'), null);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c8', 'cbse'), null);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c9', 'cbse'), null);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c10', 'cbse'), null);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c11', 'cbse'), null);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c12', 'cbse'), null);
 
   assert.equal(await loadChapterModule('cgbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-c2', 'cbse'), null);
@@ -298,6 +396,9 @@ test('lazy chapter registry strictly isolates CBSE from CGBSE modules and return
   assert.equal(await loadChapterModule('cgbse-g10-math-c7', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-c8', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-c9', 'cbse'), null);
+  assert.equal(await loadChapterModule('cgbse-g10-math-c10', 'cbse'), null);
+  assert.equal(await loadChapterModule('cgbse-g10-math-c11', 'cbse'), null);
+  assert.equal(await loadChapterModule('cgbse-g10-math-c12', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-hin-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-nonexistent', 'cgbse'), null);

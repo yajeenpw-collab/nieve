@@ -998,6 +998,306 @@ export function getRealTrigoEx3Progress(
   );
 }
 
+function getRealHeightDistExerciseProgress(
+  board: BoardType,
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
+): ExerciseProgressSummary | null {
+  if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
+    return null;
+  }
+
+  let savedList: Record<string, unknown>[] = [];
+  try {
+    const raw = localStorage.getItem(
+      `nieve_cgbse_g10_math_height_dist_questions_${exerciseId}`
+    );
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      savedList = parsed.filter(
+        (item): item is Record<string, unknown> =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
+      );
+    }
+  } catch {
+    return null;
+  }
+
+  const solvedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted && q.isCorrect)
+  ).length;
+  const attemptedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted || (typeof q.attemptsCount === 'number' && q.attemptsCount > 0))
+  ).length;
+
+  return {
+    exerciseId,
+    subjectName: 'Mathematics',
+    chapterName: 'Height and Distance',
+    exerciseTitle,
+    solvedCount,
+    attemptedCount,
+    totalQuestions,
+    hasStarted: attemptedCount > 0,
+    isComplete: solvedCount >= totalQuestions,
+  };
+}
+
+/**
+ * Reads real persisted Chapter 10 (Height and Distance) Exercise 1 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealHeightDistEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealHeightDistExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c10-ex1',
+    'Exercise 1',
+    11
+  );
+}
+
+function getRealSimilarityExerciseProgress(
+  board: BoardType,
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
+): ExerciseProgressSummary | null {
+  if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
+    return null;
+  }
+
+  let savedList: Record<string, unknown>[] = [];
+  try {
+    const raw = localStorage.getItem(
+      `nieve_cgbse_g10_math_similarity_questions_${exerciseId}`
+    );
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      savedList = parsed.filter(
+        (item): item is Record<string, unknown> =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
+      );
+    }
+  } catch {
+    return null;
+  }
+
+  const solvedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted && q.isCorrect)
+  ).length;
+  const attemptedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted || (typeof q.attemptsCount === 'number' && q.attemptsCount > 0))
+  ).length;
+
+  return {
+    exerciseId,
+    subjectName: 'Mathematics',
+    chapterName: 'Similarity in Geometrical Shapes',
+    exerciseTitle,
+    solvedCount,
+    attemptedCount,
+    totalQuestions,
+    hasStarted: attemptedCount > 0,
+    isComplete: solvedCount >= totalQuestions,
+  };
+}
+
+export function getRealSimilarityEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealSimilarityExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c11-ex1',
+    'Exercise 1',
+    3
+  );
+}
+
+export function getRealSimilarityEx2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealSimilarityExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c11-ex2',
+    'Exercise 2',
+    10
+  );
+}
+
+export function getRealSimilarityEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealSimilarityExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c11-ex3',
+    'Exercise 3',
+    10
+  );
+}
+
+export function getRealSimilarityEx4Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealSimilarityExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c11-ex4',
+    'Exercise 4',
+    9
+  );
+}
+
+export function getRealSimilarityEx5Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealSimilarityExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c11-ex5',
+    'Exercise 5',
+    10
+  );
+}
+
+function getRealCirclesExerciseProgress(
+  board: BoardType,
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
+): ExerciseProgressSummary | null {
+  if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
+    return null;
+  }
+
+  let savedList: Record<string, unknown>[] = [];
+  try {
+    const raw = localStorage.getItem(
+      `nieve_cgbse_g10_math_circles_questions_${exerciseId}`
+    );
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      savedList = parsed.filter(
+        (item): item is Record<string, unknown> =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
+      );
+    }
+  } catch {
+    return null;
+  }
+
+  const solvedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted && q.isCorrect)
+  ).length;
+  const attemptedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted || (typeof q.attemptsCount === 'number' && q.attemptsCount > 0))
+  ).length;
+
+  return {
+    exerciseId,
+    subjectName: 'Mathematics',
+    chapterName: 'Circle and Tangents',
+    exerciseTitle,
+    solvedCount,
+    attemptedCount,
+    totalQuestions,
+    hasStarted: attemptedCount > 0,
+    isComplete: solvedCount >= totalQuestions,
+  };
+}
+
+export function getRealCirclesEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealCirclesExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c12-ex1',
+    'Exercise 1',
+    8
+  );
+}
+
+export function getRealCirclesEx2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealCirclesExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c12-ex2',
+    'Exercise 2',
+    5
+  );
+}
+
+export function getRealCirclesEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealCirclesExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c12-ex3',
+    'Exercise 3',
+    8
+  );
+}
+
+export function getRealCirclesEx4Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealCirclesExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c12-ex4',
+    'Exercise 4',
+    9
+  );
+}
+
+export function getRealCirclesEx5Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealCirclesExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c12-ex5',
+    'Exercise 5',
+    6
+  );
+}
+
 /**
  * Builds the exact Grade -> Subject -> Chapter -> Topic resume target for CGBSE Class 10 Polynomials Exercise 1.
  */

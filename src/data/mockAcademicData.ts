@@ -374,6 +374,122 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c10': [
+    {
+      id: 'cgbse-g10-math-c10-ex1',
+      chapterId: 'cgbse-g10-math-c10',
+      name: 'Exercise 1: Angles of Elevation & Depression',
+      description:
+        'Solving height and distance problems using angles of elevation, angles of depression, and trigonometric ratios.',
+      order: 1,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+  ],
+  'cgbse-g10-math-c11': [
+    {
+      id: 'cgbse-g10-math-c11-ex1',
+      chapterId: 'cgbse-g10-math-c11',
+      name: 'Exercise 1: Scale Factor & Map Scaling',
+      description:
+        'Calculating actual distances, areas, and scaled lengths using map scales and scale factors.',
+      order: 1,
+      durationMinutes: 20,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c11-ex2',
+      chapterId: 'cgbse-g10-math-c11',
+      name: 'Exercise 2: Basic Proportionality Theorem (BPT)',
+      description:
+        'Applying BPT (Thales’ theorem) and its converse to parallel segments, ratios, and proofs.',
+      order: 2,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c11-ex3',
+      chapterId: 'cgbse-g10-math-c11',
+      name: 'Exercise 3: Similar Polygons & Corresponding Parts',
+      description:
+        'Finding unknown sides, angles, perimeters, and valid similarity correspondences in polygons.',
+      order: 3,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c11-ex4',
+      chapterId: 'cgbse-g10-math-c11',
+      name: 'Exercise 4: Similarity of Triangles & Areas',
+      description:
+        'Applying triangle similarity, shadow/river models, altitude relations, and area-ratio theorems.',
+      order: 4,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c11-ex5',
+      chapterId: 'cgbse-g10-math-c11',
+      name: 'Exercise 5: Criteria, Pythagoras & Applications',
+      description:
+        'Similarity criteria (AA, SAS, SSS), Pythagoras theorem proofs, and scale-model applications.',
+      order: 5,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+  ],
+  'cgbse-g10-math-c12': [
+    {
+      id: 'cgbse-g10-math-c12-ex1',
+      chapterId: 'cgbse-g10-math-c12',
+      name: 'Exercise 1: Chords & Perpendicular from Centre',
+      description:
+        'Using the perpendicular from the centre to a chord to calculate chord lengths, radii, and congruence proofs.',
+      order: 1,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c12-ex2',
+      chapterId: 'cgbse-g10-math-c12',
+      name: 'Exercise 2: Equal Chords & Distance from Centre',
+      description:
+        'Applying equidistance of equal chords from the centre to parallel chords, internally touching circles, and proofs.',
+      order: 2,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c12-ex3',
+      chapterId: 'cgbse-g10-math-c12',
+      name: 'Exercise 3: Angles Subtended by Arcs & Chords',
+      description:
+        'Using central-angle and inscribed-angle theorems, angles in a semicircle, and same-segment relations.',
+      order: 3,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c12-ex4',
+      chapterId: 'cgbse-g10-math-c12',
+      name: 'Exercise 4: Cyclic Quadrilaterals',
+      description:
+        'Solving interior/exterior angle problems and proving cyclic properties using supplementary opposite angles.',
+      order: 4,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c12-ex5',
+      chapterId: 'cgbse-g10-math-c12',
+      name: 'Exercise 5: Tangents to a Circle',
+      description:
+        'Applying tangent-radius perpendicularity, equal external tangents, and classic tangent geometry proofs.',
+      order: 5,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -454,6 +570,9 @@ export const fetchChaptersBySubject = async (
         const isMathCh7 = id === 'cgbse-g10-math-c7';
         const isMathCh8 = id === 'cgbse-g10-math-c8';
         const isMathCh9 = id === 'cgbse-g10-math-c9';
+        const isMathCh10 = id === 'cgbse-g10-math-c10';
+        const isMathCh11 = id === 'cgbse-g10-math-c11';
+        const isMathCh12 = id === 'cgbse-g10-math-c12';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -480,6 +599,12 @@ export const fetchChaptersBySubject = async (
             ? 'Recurring deposits, compounded fixed deposits, income tax slabs, exemptions, and cess.'
             : isMathCh9
             ? 'Proving identities, solving trigonometric equations, and applying complementary angle relations.'
+            : isMathCh10
+            ? 'Angles of elevation and depression, two-triangle setups, and trigonometric applications.'
+            : isMathCh11
+            ? 'Scale factors, Basic Proportionality Theorem, similar polygons, triangle areas, and Pythagoras theorem.'
+            : isMathCh12
+            ? 'Chords, equidistance from the centre, arc/inscribed angles, cyclic quadrilaterals, and tangents.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

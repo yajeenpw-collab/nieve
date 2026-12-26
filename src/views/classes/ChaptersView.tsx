@@ -35,6 +35,17 @@ import {
   getRealTrigoEx1Progress,
   getRealTrigoEx2Progress,
   getRealTrigoEx3Progress,
+  getRealHeightDistEx1Progress,
+  getRealSimilarityEx1Progress,
+  getRealSimilarityEx2Progress,
+  getRealSimilarityEx3Progress,
+  getRealSimilarityEx4Progress,
+  getRealSimilarityEx5Progress,
+  getRealCirclesEx1Progress,
+  getRealCirclesEx2Progress,
+  getRealCirclesEx3Progress,
+  getRealCirclesEx4Progress,
+  getRealCirclesEx5Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -248,6 +259,83 @@ export const ChaptersView: React.FC = () => {
     return getRealTrigoEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const heightDistEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealHeightDistEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const similarityEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSimilarityEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const similarityEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSimilarityEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const similarityEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSimilarityEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const similarityEx4Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSimilarityEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const similarityEx5Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSimilarityEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const circlesEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCirclesEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const circlesEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCirclesEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const circlesEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCirclesEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const circlesEx4Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCirclesEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const circlesEx5Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCirclesEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -402,6 +490,50 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c9' &&
             Boolean(trigoEx3Progress?.hasStarted);
+          const showHeightDistEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c10' &&
+            Boolean(heightDistEx1Progress?.hasStarted);
+          const showSimilarityEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c11' &&
+            Boolean(similarityEx1Progress?.hasStarted);
+          const showSimilarityEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c11' &&
+            Boolean(similarityEx2Progress?.hasStarted);
+          const showSimilarityEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c11' &&
+            Boolean(similarityEx3Progress?.hasStarted);
+          const showSimilarityEx4Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c11' &&
+            Boolean(similarityEx4Progress?.hasStarted);
+          const showSimilarityEx5Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c11' &&
+            Boolean(similarityEx5Progress?.hasStarted);
+          const showCirclesEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c12' &&
+            Boolean(circlesEx1Progress?.hasStarted);
+          const showCirclesEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c12' &&
+            Boolean(circlesEx2Progress?.hasStarted);
+          const showCirclesEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c12' &&
+            Boolean(circlesEx3Progress?.hasStarted);
+          const showCirclesEx4Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c12' &&
+            Boolean(circlesEx4Progress?.hasStarted);
+          const showCirclesEx5Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c12' &&
+            Boolean(circlesEx5Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -616,6 +748,94 @@ export const ChaptersView: React.FC = () => {
                       {trigoEx3Progress.isComplete
                         ? 'Ex 3 Complete'
                         : `Ex 3: ${trigoEx3Progress.solvedCount}/${trigoEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showHeightDistEx1Progress && heightDistEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {heightDistEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${heightDistEx1Progress.solvedCount}/${heightDistEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSimilarityEx1Progress && similarityEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {similarityEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${similarityEx1Progress.solvedCount}/${similarityEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSimilarityEx2Progress && similarityEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {similarityEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${similarityEx2Progress.solvedCount}/${similarityEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSimilarityEx3Progress && similarityEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {similarityEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${similarityEx3Progress.solvedCount}/${similarityEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSimilarityEx4Progress && similarityEx4Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {similarityEx4Progress.isComplete
+                        ? 'Ex 4 Complete'
+                        : `Ex 4: ${similarityEx4Progress.solvedCount}/${similarityEx4Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSimilarityEx5Progress && similarityEx5Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {similarityEx5Progress.isComplete
+                        ? 'Ex 5 Complete'
+                        : `Ex 5: ${similarityEx5Progress.solvedCount}/${similarityEx5Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCirclesEx1Progress && circlesEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {circlesEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${circlesEx1Progress.solvedCount}/${circlesEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCirclesEx2Progress && circlesEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {circlesEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${circlesEx2Progress.solvedCount}/${circlesEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCirclesEx3Progress && circlesEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {circlesEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${circlesEx3Progress.solvedCount}/${circlesEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCirclesEx4Progress && circlesEx4Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {circlesEx4Progress.isComplete
+                        ? 'Ex 4 Complete'
+                        : `Ex 4: ${circlesEx4Progress.solvedCount}/${circlesEx4Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCirclesEx5Progress && circlesEx5Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {circlesEx5Progress.isComplete
+                        ? 'Ex 5 Complete'
+                        : `Ex 5: ${circlesEx5Progress.solvedCount}/${circlesEx5Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

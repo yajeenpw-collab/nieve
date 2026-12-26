@@ -26,6 +26,7 @@ import {
   VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
 } from './cgbseClass10MathQuadraticEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
@@ -1035,5 +1036,100 @@ test('All 25 verified Chapter 3 Exercise 4 (Discriminant & Quadratic Formula) qu
   assert.deepEqual(
     evaluateExerciseQuestion(byLabel('3(i)'), { questionType: 'expression', answer: '12.5' }),
     { isCorrect: true, answerCorrect: true }
+  );
+});
+
+test('All 19 verified Chapter 3 Exercise 5 (Sum, Product & Forming Equations) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS.length, 19);
+
+  const byLabel = (label: string) =>
+    VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 3 Ex. 5 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 3 Ex. 5 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.equal(q.matchMode, 'equation', `Expected Ch. 3 Ex. 5 Q${q.shortLabel} to use equation matchMode`);
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 3 Ex. 5 Q${q.shortLabel} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 3 Ex. 5 Q${q.shortLabel} to validate`
+      );
+    }
+  }
+
+  // Equation equivalence checks on Q1(i): superscript, rearranged, negated, rejects missing '= 0'
+  for (const equiv of ['x² + 4x - 12 = 0', '4x + x^2 = 12', '-x^2 - 4x + 12 = 0']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('1(i)'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true },
+      `Expected Ch. 3 Ex. 5 Q1(i) to accept ${equiv}`
+    );
+  }
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(i)'), {
+      questionType: 'expression',
+      answer: 'x^2 + 4x - 12',
+    }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Q2(ii): exact equation is x^2 + 16x + 55 = 0 since (-5)*(-11) = +55 (rejects -55)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(ii)'), {
+      questionType: 'expression',
+      answer: 'x² + 16x + 55 = 0',
+    }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(ii)'), {
+      questionType: 'expression',
+      answer: 'x^2 + 16x - 55 = 0',
+    }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Q3(i) ordered dual-input: rejects swapped sum and product
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3(i)'), {
+      questionType: 'dual-input',
+      valueA: '1/3',
+      valueB: '-7/3',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Q3(ii) accepts fraction equivalent 2/2 for sum
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3(ii)'), {
+      questionType: 'dual-input',
+      valueA: '2/2',
+      valueB: '3/2',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
   );
 });

@@ -96,7 +96,7 @@ export interface ExpressionExerciseQuestion extends PolynomialQuestion {
   expectedAnswer: string;
   alternateExpectedAnswers?: string[];
   unitSuffix?: string;
-  matchMode?: 'algebraic' | 'factored' | 'factor-list';
+  matchMode?: 'algebraic' | 'factored' | 'factor-list' | 'equation';
   inputHint?: string;
   formulaHeading: string;
   solutionWorking: string;

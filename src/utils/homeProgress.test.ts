@@ -15,6 +15,7 @@ import {
   getRealQuadraticEqEx2Progress,
   getRealQuadraticEqEx3Progress,
   getRealQuadraticEqEx4Progress,
+  getRealQuadraticEqEx5Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -33,6 +34,7 @@ import {
   VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
 } from '../data/cgbseClass10MathQuadraticEqData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
@@ -647,6 +649,81 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_quadratic_eq_questions_cgbse-g10-math-c3-ex4'
+      )
+    );
+  });
+
+  it('persists Chapter 3 Quadratic Equations Exercise 5 progress under its own key without affecting Ex. 1-4', () => {
+    assert.equal(getRealQuadraticEqEx5Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex1',
+      VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c3-ex1-q1-1',
+      { questionType: 'mcq', selectedOptionId: 'opt-a' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex2',
+      VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+      'cgbse-g10-math-c3-ex2-q2-1',
+      { questionType: 'dual-input', valueA: '2', valueB: '4' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex3',
+      VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
+      'cgbse-g10-math-c3-ex3-q8',
+      { questionType: 'expression', answer: '250' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex4',
+      VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
+      'cgbse-g10-math-c3-ex4-q1-3',
+      { questionType: 'expression', answer: '32' }
+    );
+
+    const initial = getRealQuadraticEqEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 19);
+
+    // Submit Q2(ii) exact equation and Q3(i) sum & product
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex5',
+      VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
+      'cgbse-g10-math-c3-ex5-q2-2',
+      { questionType: 'expression', answer: 'x² + 16x + 55 = 0' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex5',
+      VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
+      'cgbse-g10-math-c3-ex5-q3-1',
+      { questionType: 'dual-input', valueA: '-7/3', valueB: '1/3' }
+    );
+
+    const ex1After = getRealQuadraticEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealQuadraticEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex3After = getRealQuadraticEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex4After = getRealQuadraticEqEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex5After = getRealQuadraticEqEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After && ex3After && ex4After && ex5After);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex2After.solvedCount, 1);
+    assert.equal(ex3After.solvedCount, 1);
+    assert.equal(ex4After.solvedCount, 1);
+    assert.equal(ex5After.hasStarted, true);
+    assert.equal(ex5After.solvedCount, 2);
+    assert.equal(ex5After.totalQuestions, 19);
+    assert.equal(ex5After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_quadratic_eq_questions_cgbse-g10-math-c3-ex5'
       )
     );
   });

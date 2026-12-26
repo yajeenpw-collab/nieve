@@ -483,13 +483,15 @@ export function evaluateExpressionAnswer(
   expectedAnswer: string,
   userAnswer: string,
   unitSuffix?: string,
-  matchMode: 'algebraic' | 'factored' | 'factor-list' = 'algebraic'
+  matchMode: 'algebraic' | 'factored' | 'factor-list' | 'equation' = 'algebraic'
 ): ExerciseEvaluationResult {
   const answerCorrect =
     matchMode === 'factored'
       ? areFactoredExpressionsEqual(userAnswer, expectedAnswer)
       : matchMode === 'factor-list'
       ? areFactorListExpressionsEqual(userAnswer, expectedAnswer)
+      : matchMode === 'equation'
+      ? areLinearEquationsEqual(userAnswer, expectedAnswer)
       : areAlgebraicExpressionsEqual(userAnswer, expectedAnswer, { unitSuffix });
   return {
     isCorrect: answerCorrect,

@@ -186,6 +186,12 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Ratios, Shares & Mixtures'
       : topic.id === 'cgbse-g10-math-c5-ex3'
       ? 'Proportion, Direct & Inverse Variation'
+      : topic.id === 'cgbse-g10-math-c6-ex1'
+      ? 'Cartesian Plane, Quadrants & Coordinates'
+      : topic.id === 'cgbse-g10-math-c6-ex2'
+      ? 'Distance Formula & Equidistant Points'
+      : topic.id === 'cgbse-g10-math-c6-ex3'
+      ? 'Slope & Equation of a Straight Line'
       : null;
 
   const solvedCount = useMemo(() => {

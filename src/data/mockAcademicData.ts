@@ -276,6 +276,38 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c6': [
+    {
+      id: 'cgbse-g10-math-c6-ex1',
+      chapterId: 'cgbse-g10-math-c6',
+      name: 'Exercise 1: Cartesian Plane, Quadrants & Coordinates',
+      description:
+        'Identifying quadrants, axes, origin properties, and comparing coordinates of plotted points.',
+      order: 1,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c6-ex2',
+      chapterId: 'cgbse-g10-math-c6',
+      name: 'Exercise 2: Distance Formula & Equidistant Points',
+      description:
+        'Finding distances between points, distance from the origin, and equidistant point conditions.',
+      order: 2,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c6-ex3',
+      chapterId: 'cgbse-g10-math-c6',
+      name: 'Exercise 3: Slope & Equation of a Straight Line',
+      description:
+        'Finding slope of segments and lines, slope-intercept form, and equations of straight lines.',
+      order: 3,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -352,6 +384,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh3 = id === 'cgbse-g10-math-c3';
         const isMathCh4 = id === 'cgbse-g10-math-c4';
         const isMathCh5 = id === 'cgbse-g10-math-c5';
+        const isMathCh6 = id === 'cgbse-g10-math-c6';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -370,6 +403,8 @@ export const fetchChaptersBySubject = async (
             ? 'Identifying APs, common difference, nth term, and sum of n terms.'
             : isMathCh5
             ? 'Ratios, work efficiency, shares, mixtures, proportion, and direct/inverse variation.'
+            : isMathCh6
+            ? 'Cartesian plane, distance formula, equidistant points, slope, and line equations.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

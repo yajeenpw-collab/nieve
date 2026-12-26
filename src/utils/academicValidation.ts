@@ -36,6 +36,7 @@ const LEGACY_CHAPTER_IDS: Record<string, string> = {
   'cgbse-g10-math::Quadratic Equation in one variable': 'cgbse-g10-math-c3',
   'cgbse-g10-math::Arithmetic Progression': 'cgbse-g10-math-c4',
   'cgbse-g10-math::Ratio and Proportion': 'cgbse-g10-math-c5',
+  'cgbse-g10-math::Co-Ordinate Geometry': 'cgbse-g10-math-c6',
   'cgbse-g10-hin::चंद्रगहना से लौटती बेर': 'cgbse-g10-hin-c1',
 };
 

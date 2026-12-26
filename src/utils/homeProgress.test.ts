@@ -22,6 +22,9 @@ import {
   getRealRatioPropEx1Progress,
   getRealRatioPropEx2Progress,
   getRealRatioPropEx3Progress,
+  getRealCoordGeomEx1Progress,
+  getRealCoordGeomEx2Progress,
+  getRealCoordGeomEx3Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -55,6 +58,12 @@ import {
   VERIFIED_RATIO_PROP_EX2_QUESTIONS,
   VERIFIED_RATIO_PROP_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathRatioPropData';
+import {
+  COORD_GEOM_STORAGE_KEY_PREFIX,
+  VERIFIED_COORD_GEOM_EX1_QUESTIONS,
+  VERIFIED_COORD_GEOM_EX2_QUESTIONS,
+  VERIFIED_COORD_GEOM_EX3_QUESTIONS,
+} from '../data/cgbseClass10MathCoordGeomData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1027,6 +1036,71 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_ratio_prop_questions_cgbse-g10-math-c5-ex3'
+      )
+    );
+  });
+
+  it('persists Chapter 6 Coordinate Geometry Exercises 1-3 under isolated keys without affecting Ch. 5', () => {
+    assert.equal(getRealCoordGeomEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealCoordGeomEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealCoordGeomEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 5 Ex. 3 to ensure isolation
+    submitModuleExerciseAttempt(
+      RATIO_PROP_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c5-ex3',
+      VERIFIED_RATIO_PROP_EX3_QUESTIONS,
+      'cgbse-g10-math-c5-ex3-q15',
+      { questionType: 'expression', answer: '144/5' }
+    );
+
+    submitModuleExerciseAttempt(
+      COORD_GEOM_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c6-ex1',
+      VERIFIED_COORD_GEOM_EX1_QUESTIONS,
+      'cgbse-g10-math-c6-ex1-q4-3',
+      { questionType: 'mcq', selectedOptionId: 'opt-a' }
+    );
+    submitModuleExerciseAttempt(
+      COORD_GEOM_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c6-ex2',
+      VERIFIED_COORD_GEOM_EX2_QUESTIONS,
+      'cgbse-g10-math-c6-ex2-q5',
+      { questionType: 'expression', answer: '-1/3' }
+    );
+    submitModuleExerciseAttempt(
+      COORD_GEOM_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c6-ex3',
+      VERIFIED_COORD_GEOM_EX3_QUESTIONS,
+      'cgbse-g10-math-c6-ex3-q3',
+      { questionType: 'dual-input', valueA: '13', valueB: '-8.6' }
+    );
+
+    const ch5Ex3 = getRealRatioPropEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch6Ex1 = getRealCoordGeomEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch6Ex2 = getRealCoordGeomEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch6Ex3 = getRealCoordGeomEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch5Ex3 && ch6Ex1 && ch6Ex2 && ch6Ex3);
+    assert.equal(ch5Ex3.solvedCount, 1);
+    assert.equal(ch6Ex1.solvedCount, 1);
+    assert.equal(ch6Ex1.totalQuestions, 16);
+    assert.equal(ch6Ex2.solvedCount, 1);
+    assert.equal(ch6Ex2.totalQuestions, 6);
+    assert.equal(ch6Ex3.solvedCount, 1);
+    assert.equal(ch6Ex3.totalQuestions, 14);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_coord_geom_questions_cgbse-g10-math-c6-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_coord_geom_questions_cgbse-g10-math-c6-ex2'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_coord_geom_questions_cgbse-g10-math-c6-ex3'
       )
     );
   });

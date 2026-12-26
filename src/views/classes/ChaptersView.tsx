@@ -26,6 +26,9 @@ import {
   getRealRatioPropEx1Progress,
   getRealRatioPropEx2Progress,
   getRealRatioPropEx3Progress,
+  getRealCoordGeomEx1Progress,
+  getRealCoordGeomEx2Progress,
+  getRealCoordGeomEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -176,6 +179,27 @@ export const ChaptersView: React.FC = () => {
     return getRealRatioPropEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const coordGeomEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCoordGeomEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const coordGeomEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCoordGeomEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const coordGeomEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealCoordGeomEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -294,6 +318,18 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c5' &&
             Boolean(ratioPropEx3Progress?.hasStarted);
+          const showCoordGeomEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c6' &&
+            Boolean(coordGeomEx1Progress?.hasStarted);
+          const showCoordGeomEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c6' &&
+            Boolean(coordGeomEx2Progress?.hasStarted);
+          const showCoordGeomEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c6' &&
+            Boolean(coordGeomEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -436,6 +472,30 @@ export const ChaptersView: React.FC = () => {
                       {ratioPropEx3Progress.isComplete
                         ? 'Ex 3 Complete'
                         : `Ex 3: ${ratioPropEx3Progress.solvedCount}/${ratioPropEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCoordGeomEx1Progress && coordGeomEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {coordGeomEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${coordGeomEx1Progress.solvedCount}/${coordGeomEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCoordGeomEx2Progress && coordGeomEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {coordGeomEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${coordGeomEx2Progress.solvedCount}/${coordGeomEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showCoordGeomEx3Progress && coordGeomEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {coordGeomEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${coordGeomEx3Progress.solvedCount}/${coordGeomEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

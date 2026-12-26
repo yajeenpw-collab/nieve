@@ -14,6 +14,8 @@ import {
   getRealExercise1Progress,
   getRealLinearEqEx1Progress,
   getRealLinearEqEx2Progress,
+  getRealLinearEqEx3Progress,
+  getRealQuadraticEqEx1Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -78,6 +80,20 @@ export const ChaptersView: React.FC = () => {
       return null;
     }
     return getRealLinearEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const linearEqEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealLinearEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const quadraticEqEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealQuadraticEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
   if (!selectedSubject) return null;
@@ -150,6 +166,14 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c2' &&
             Boolean(linearEqEx2Progress?.hasStarted);
+          const showLinearEqEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c2' &&
+            Boolean(linearEqEx3Progress?.hasStarted);
+          const showQuadraticEqEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c3' &&
+            Boolean(quadraticEqEx1Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -196,6 +220,22 @@ export const ChaptersView: React.FC = () => {
                       {linearEqEx2Progress.isComplete
                         ? 'Ex 2 Complete'
                         : `Ex 2: ${linearEqEx2Progress.solvedCount}/${linearEqEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showLinearEqEx3Progress && linearEqEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {linearEqEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${linearEqEx3Progress.solvedCount}/${linearEqEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showQuadraticEqEx1Progress && quadraticEqEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {quadraticEqEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${quadraticEqEx1Progress.solvedCount}/${quadraticEqEx1Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

@@ -19,7 +19,9 @@ import {
 import {
   VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
   VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+  VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
 } from './cgbseClass10MathLinearEqData';
+import { VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS } from './cgbseClass10MathQuadraticEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -76,12 +78,13 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy ID preserved for live Chapter 2 module; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2 and 3; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
-  assert.notEqual(run1[2].id, 'cgbse-g10-math-c3');
+  assert.equal(run1[2].id, 'cgbse-g10-math-c3');
+  assert.notEqual(run1[3].id, 'cgbse-g10-math-c4');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Quadratic Equation in one variable'),
-    run1[2].id
+    buildStableChapterId('cgbse-g10-math', 'Arithmetic Progression'),
+    run1[3].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -622,4 +625,130 @@ test('All 28 verified Chapter 2 Exercise 2 questions evaluate accurately', () =>
     }),
     { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
   );
+});
+
+test('All 16 verified Chapter 2 Exercise 3 questions evaluate accurately', () => {
+  assert.equal(VERIFIED_LINEAR_EQ_EX3_QUESTIONS.length, 16);
+
+  const byLabel = (label: string) =>
+    VERIFIED_LINEAR_EQ_EX3_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_LINEAR_EQ_EX3_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 2 Ex. 3 Q${q.shortLabel} correct option to validate`
+      );
+      for (const optId of ['opt-a', 'opt-b', 'opt-c', 'opt-d']) {
+        if (optId === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: optId }).isCorrect,
+          false,
+          `Expected Ch. 2 Ex. 3 Q${q.shortLabel} wrong option ${optId} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 2 Ex. 3 Q${q.shortLabel} to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 2 Ex. 3 Q${q.shortLabel} to validate`
+      );
+    }
+  }
+
+  // Q2 equivalent ratios: 1/3 == 2/6 == -3/-9 == 5/15
+  for (const equiv of ['2/6', '-3/-9', '5/15']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('2'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Q3(ii) accepts -6 and strictly rejects +6
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3(ii)'), { questionType: 'expression', answer: '-6' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3(ii)'), { questionType: 'expression', answer: '6' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Q5(ii) accepts -10/3 and 10/-3
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('5(ii)'), { questionType: 'expression', answer: '-10/3' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('5(ii)'), { questionType: 'expression', answer: '10/-3' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Q1 and Q8 dual-input partial-credit checks
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1'), {
+      questionType: 'dual-input',
+      valueA: '3/5',
+      valueB: '3/5',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('8'), {
+      questionType: 'dual-input',
+      valueA: '1',
+      valueB: '3',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+});
+
+test('All 10 verified Chapter 3 Exercise 1 (Identifying Quadratic Equations) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS.length, 10);
+
+  const expectedByLabel: Record<string, 'opt-a' | 'opt-b'> = {
+    '1(i)': 'opt-a',
+    '1(ii)': 'opt-b',
+    '1(iii)': 'opt-a',
+    '1(iv)': 'opt-b',
+    '1(v)': 'opt-a',
+    '1(vi)': 'opt-a',
+    '1(vii)': 'opt-a',
+    '1(viii)': 'opt-b',
+    '1(ix)': 'opt-b',
+    '1(x)': 'opt-a',
+  };
+
+  for (const [label, expectedOpt] of Object.entries(expectedByLabel)) {
+    const q = VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS.find((item) => item.shortLabel === label);
+    assert.ok(q, `Expected Ch. 3 Ex. 1 question ${label} to exist`);
+    assert.equal(q.questionType, 'mcq');
+    assert.equal(q.options.length, 2);
+    assert.equal(q.correctOptionId, expectedOpt);
+
+    const wrongOpt = expectedOpt === 'opt-a' ? 'opt-b' : 'opt-a';
+    assert.equal(
+      evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: expectedOpt })
+        .isCorrect,
+      true,
+      `Expected Ch. 3 Ex. 1 ${label} to accept ${expectedOpt}`
+    );
+    assert.equal(
+      evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: wrongOpt }).isCorrect,
+      false,
+      `Expected Ch. 3 Ex. 1 ${label} to reject ${wrongOpt}`
+    );
+  }
 });

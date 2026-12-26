@@ -167,6 +167,53 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c3': [
+    {
+      id: 'cgbse-g10-math-c3-ex1',
+      chapterId: 'cgbse-g10-math-c3',
+      name: 'Exercise 1: Identifying Quadratic Equations',
+      description: 'Check whether given algebraic equations are quadratic equations in one variable.',
+      order: 1,
+      durationMinutes: 25,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c3-ex2',
+      chapterId: 'cgbse-g10-math-c3',
+      name: 'Exercise 2: Roots & Factorisation',
+      description: 'Verifying roots and solving quadratic equations by factorisation.',
+      order: 2,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c3-ex3',
+      chapterId: 'cgbse-g10-math-c3',
+      name: 'Exercise 3: Completing the Square & Word Problems',
+      description: 'Solving quadratic equations by completing the square and related word problems.',
+      order: 3,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c3-ex4',
+      chapterId: 'cgbse-g10-math-c3',
+      name: 'Exercise 4: Discriminant & Quadratic Formula',
+      description: 'Finding nature of roots using the discriminant and applying the quadratic formula.',
+      order: 4,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c3-ex5',
+      chapterId: 'cgbse-g10-math-c3',
+      name: 'Exercise 5: Sum, Product & Forming Equations',
+      description: 'Sum and product of roots and forming quadratic equations from given roots.',
+      order: 5,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -240,6 +287,7 @@ export const fetchChaptersBySubject = async (
         const isHinCh1 = id === 'cgbse-g10-hin-c1';
         const isMathCh1 = id === 'cgbse-g10-math-c1';
         const isMathCh2 = id === 'cgbse-g10-math-c2';
+        const isMathCh3 = id === 'cgbse-g10-math-c3';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -252,6 +300,8 @@ export const fetchChaptersBySubject = async (
             ? 'Polynomials concept modules and 4 chapter exercises.'
             : isMathCh2
             ? 'Forming linear equations, graphical solutions, and algebraic methods.'
+            : isMathCh3
+            ? 'Identifying quadratic equations, roots, factorisation, and the quadratic formula.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

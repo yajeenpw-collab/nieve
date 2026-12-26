@@ -158,6 +158,10 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Forming Equations & Graphical Solutions'
       : topic.id === 'cgbse-g10-math-c2-ex2'
       ? 'Algebraic Methods & Word Problems'
+      : topic.id === 'cgbse-g10-math-c2-ex3'
+      ? 'Conditions for Solvability'
+      : topic.id === 'cgbse-g10-math-c3-ex1'
+      ? 'Identifying Quadratic Equations'
       : null;
 
   const solvedCount = useMemo(() => {

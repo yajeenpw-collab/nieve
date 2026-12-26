@@ -15,15 +15,15 @@ test('CGBSE Class 10 grade, live subjects, and live chapters report ready status
   const grade = getGradeReadiness('cgbse-g10', 'cgbse');
   assert.equal(grade.status, 'ready');
   assert.equal(grade.hasLiveContent, true);
-  assert.equal(grade.readyChapterCount, 3);
+  assert.equal(grade.readyChapterCount, 4);
   assert.equal(grade.readySubjectCount, 2);
   assert.equal(grade.label, 'Content Ready');
 
   const mathSubject = getSubjectReadiness('cgbse-g10-math', 'cgbse', 16);
   assert.equal(mathSubject.status, 'ready');
   assert.equal(mathSubject.isReady, true);
-  assert.equal(mathSubject.readyChapterCount, 2);
-  assert.equal(mathSubject.label, '2 Ready');
+  assert.equal(mathSubject.readyChapterCount, 3);
+  assert.equal(mathSubject.label, '3 Ready');
   assert.equal(isSubjectContentReady('cgbse-g10-math', 'cgbse'), true);
 
   const hindiSubject = getSubjectReadiness('cgbse-g10-hin', 'cgbse', 24);
@@ -48,7 +48,18 @@ test('CGBSE Class 10 grade, live subjects, and live chapters report ready status
   assert.equal(linearEqChapter.kind, 'exercises');
   assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex1', 'cgbse'), true);
   assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex2', 'cgbse'), true);
-  assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex3', 'cgbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex3', 'cgbse'), true);
+
+  const quadraticEqChapter = getChapterReadiness('cgbse-g10-math-c3', 'cgbse');
+  assert.equal(quadraticEqChapter.status, 'ready');
+  assert.equal(quadraticEqChapter.isReady, true);
+  assert.equal(quadraticEqChapter.label, '1 Exercise');
+  assert.equal(quadraticEqChapter.kind, 'exercises');
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c3-ex1', 'cgbse'), true);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c3-ex2', 'cgbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c3-ex3', 'cgbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c3-ex4', 'cgbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c3-ex5', 'cgbse'), false);
 
   const hindiCh1 = getChapterReadiness('cgbse-g10-hin-c1', 'cgbse');
   assert.equal(hindiCh1.status, 'ready');
@@ -74,11 +85,11 @@ test('CGBSE non-live classes, syllabus-only subjects, and Chapter 2+ report syll
   assert.equal(science.label, 'Syllabus Only');
   assert.equal(isSubjectContentReady('cgbse-g10-sci', 'cgbse'), false);
 
-  const ch3Id = buildStableChapterId('cgbse-g10-math', 'Quadratic Equation in one variable');
-  const ch3 = getChapterReadiness(ch3Id, 'cgbse');
-  assert.equal(ch3.status, 'coming-soon');
-  assert.equal(ch3.isReady, false);
-  assert.equal(ch3.label, 'Coming Soon');
+  const ch4Id = buildStableChapterId('cgbse-g10-math', 'Arithmetic Progression');
+  const ch4 = getChapterReadiness(ch4Id, 'cgbse');
+  assert.equal(ch4.status, 'coming-soon');
+  assert.equal(ch4.isReady, false);
+  assert.equal(ch4.label, 'Coming Soon');
 });
 
 test('CBSE board is strictly isolated and never inherits CGBSE readiness', () => {
@@ -101,6 +112,10 @@ test('CBSE board is strictly isolated and never inherits CGBSE readiness', () =>
   assert.equal(getChapterReadiness('cgbse-g10-math-c2', 'cbse').label, 'Coming Soon');
   assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex1', 'cbse'), false);
   assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex2', 'cbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c2-ex3', 'cbse'), false);
+  assert.equal(getChapterReadiness('cgbse-g10-math-c3', 'cbse').isReady, false);
+  assert.equal(getChapterReadiness('cgbse-g10-math-c3', 'cbse').label, 'Coming Soon');
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c3-ex1', 'cbse'), false);
 });
 
 test('formatChapterDisplayTitle normalizes English casing while preserving Hindi/Sanskrit and IDs', () => {

@@ -10,6 +10,8 @@ import {
   getRealExercise4Progress,
   getRealLinearEqEx1Progress,
   getRealLinearEqEx2Progress,
+  getRealLinearEqEx3Progress,
+  getRealQuadraticEqEx1Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -20,7 +22,12 @@ import {
   LINEAR_EQ_STORAGE_KEY_PREFIX,
   VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
   VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+  VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathLinearEqData';
+import {
+  QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+  VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
+} from '../data/cgbseClass10MathQuadraticEqData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -352,6 +359,115 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_linear_eq_questions_cgbse-g10-math-c2-ex2'
+      )
+    );
+  });
+
+  it('persists Chapter 2 Linear Equations Exercise 3 progress under its own key without affecting Ch. 1 or Ch. 2 Ex. 1-2', () => {
+    assert.equal(getRealLinearEqEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex1',
+      VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c2-ex1-q2-1',
+      { questionType: 'dual-input', valueA: '2', valueB: '3' }
+    );
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex2',
+      VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+      'cgbse-g10-math-c2-ex2-q5',
+      { questionType: 'expression', answer: '43.80' }
+    );
+
+    const initial = getRealLinearEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 16);
+
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex3',
+      VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
+      'cgbse-g10-math-c2-ex3-q3-2',
+      { questionType: 'expression', answer: '-6' }
+    );
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex3',
+      VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
+      'cgbse-g10-math-c2-ex3-q5-2',
+      { questionType: 'expression', answer: '10/-3' }
+    );
+
+    const ch1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex1After = getRealLinearEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealLinearEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex3After = getRealLinearEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch1After && ex1After && ex2After && ex3After);
+    assert.equal(ch1After.solvedCount, 1);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex2After.solvedCount, 1);
+    assert.equal(ex3After.hasStarted, true);
+    assert.equal(ex3After.solvedCount, 2);
+    assert.equal(ex3After.totalQuestions, 16);
+    assert.equal(ex3After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_linear_eq_questions_cgbse-g10-math-c2-ex3'
+      )
+    );
+  });
+
+  it('persists Chapter 3 Quadratic Equations Exercise 1 progress under its own key without affecting Ch. 1 or Ch. 2', () => {
+    assert.equal(getRealQuadraticEqEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex1',
+      VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c2-ex1-q2-1',
+      { questionType: 'dual-input', valueA: '2', valueB: '3' }
+    );
+
+    const initial = getRealQuadraticEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 10);
+
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex1',
+      VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c3-ex1-q1-1',
+      { questionType: 'mcq', selectedOptionId: 'opt-a' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex1',
+      VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c3-ex1-q1-2',
+      { questionType: 'mcq', selectedOptionId: 'opt-b' }
+    );
+
+    const ch1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch2After = getRealLinearEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch3After = getRealQuadraticEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch1After && ch2After && ch3After);
+    assert.equal(ch1After.solvedCount, 1);
+    assert.equal(ch2After.solvedCount, 1);
+    assert.equal(ch3After.hasStarted, true);
+    assert.equal(ch3After.solvedCount, 2);
+    assert.equal(ch3After.totalQuestions, 10);
+    assert.equal(ch3After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_quadratic_eq_questions_cgbse-g10-math-c3-ex1'
       )
     );
   });

@@ -207,6 +207,91 @@ export function getRealLinearEqEx2Progress(
 }
 
 /**
+ * Reads real persisted Chapter 2 (Linear Equations in Two Variables) Exercise 3 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealLinearEqEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealLinearEqExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c2-ex3',
+    'Exercise 3',
+    16
+  );
+}
+
+function getRealQuadraticEqExerciseProgress(
+  board: BoardType,
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
+): ExerciseProgressSummary | null {
+  if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
+    return null;
+  }
+
+  let savedList: Record<string, unknown>[] = [];
+  try {
+    const raw = localStorage.getItem(
+      `nieve_cgbse_g10_math_quadratic_eq_questions_${exerciseId}`
+    );
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      savedList = parsed.filter(
+        (item): item is Record<string, unknown> =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
+      );
+    }
+  } catch {
+    return null;
+  }
+
+  const solvedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted && q.isCorrect)
+  ).length;
+  const attemptedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted || (typeof q.attemptsCount === 'number' && q.attemptsCount > 0))
+  ).length;
+
+  return {
+    exerciseId,
+    subjectName: 'Mathematics',
+    chapterName: 'Quadratic Equations',
+    exerciseTitle,
+    solvedCount,
+    attemptedCount,
+    totalQuestions,
+    hasStarted: attemptedCount > 0,
+    isComplete: solvedCount >= totalQuestions,
+  };
+}
+
+/**
+ * Reads real persisted Chapter 3 (Quadratic Equations) Exercise 1 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealQuadraticEqEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealQuadraticEqExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c3-ex1',
+    'Exercise 1',
+    10
+  );
+}
+
+/**
  * Builds the exact Grade -> Subject -> Chapter -> Topic resume target for CGBSE Class 10 Polynomials Exercise 1.
  */
 export function getPolynomialsEx1ResumeTarget(): {

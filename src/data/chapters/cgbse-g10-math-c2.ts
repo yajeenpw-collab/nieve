@@ -4,12 +4,14 @@ import {
   LINEAR_EQ_STORAGE_KEY_PREFIX,
   VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
   VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+  VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
 } from '../cgbseClass10MathLinearEqData';
 import { ExercisesChapterModule } from './types';
 
 const VERIFIED_BY_EXERCISE_ID = {
   'cgbse-g10-math-c2-ex1': VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
   'cgbse-g10-math-c2-ex2': VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+  'cgbse-g10-math-c2-ex3': VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
 };
 
 export const chapterModule: ExercisesChapterModule = {
@@ -34,6 +36,7 @@ export const chapterModule: ExercisesChapterModule = {
   verifiedQuestionsByExerciseId: {
     'cgbse-g10-math-c2-ex1': VERIFIED_LINEAR_EQ_EX1_QUESTIONS,
     'cgbse-g10-math-c2-ex2': VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+    'cgbse-g10-math-c2-ex3': VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
   },
 };
 

@@ -1561,3 +1561,540 @@ export const VERIFIED_LINEAR_EQ_EX2_QUESTIONS: InteractiveExerciseQuestion[] = [
     createdAt: '2026-12-26T00:00:00.000Z',
   },
 ];
+
+/**
+ * Verified CGBSE Class 10 Mathematics Chapter 2 Exercise 3 Textbook Questions (Q1–Q8, 16 questions)
+ * Topic: Conditions for Solvability
+ */
+export const VERIFIED_LINEAR_EQ_EX3_QUESTIONS: InteractiveExerciseQuestion[] = [
+  // Q1
+  {
+    id: 'cgbse-g10-math-c2-ex3-q1',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 1,
+    shortLabel: '1',
+    questionType: 'dual-input',
+    questionText:
+      'Show that the system of equations 3x + 5y = 12 and 5x + 3y = 4 has a unique solution by finding the coefficient ratios a₁/a₂ and b₁/b₂.',
+    givenItems: [
+      { label: 'Equation 1', value: '3x + 5y = 12', tone: 'blue' },
+      { label: 'Equation 2', value: '5x + 3y = 4', tone: 'indigo' },
+    ],
+    fieldA: {
+      label: 'Ratio a₁/a₂',
+      placeholder: 'Enter a₁/a₂',
+      expected: '3/5',
+      mode: 'numeric',
+    },
+    fieldB: {
+      label: 'Ratio b₁/b₂',
+      placeholder: 'Enter b₁/b₂',
+      expected: '5/3',
+      mode: 'numeric',
+    },
+    formulaHeading: 'Unique Solution Condition',
+    solutionWorking: [
+      'Comparing with a₁x + b₁y = c₁ and a₂x + b₂y = c₂:',
+      'a₁ = 3, b₁ = 5, c₁ = 12',
+      'a₂ = 5, b₂ = 3, c₂ = 4',
+      '',
+      'a₁/a₂ = 3/5  and  b₁/b₂ = 5/3',
+      'Since a₁/a₂ ≠ b₁/b₂, the system has a unique solution.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a₁ = 3, b₁ = 5, c₁ = 12 and a₂ = 5, b₂ = 3, c₂ = 4' },
+      { stepNumber: 2, calculation: 'a₁/a₂ = 3/5 and b₁/b₂ = 5/3' },
+      { stepNumber: 3, calculation: '3/5 ≠ 5/3 ⇒ a₁/a₂ ≠ b₁/b₂ (Unique solution)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2
+  {
+    id: 'cgbse-g10-math-c2-ex3-q2',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 2,
+    shortLabel: '2',
+    questionType: 'expression',
+    questionText:
+      'Show that the system of equations 2x - 3y = 5 and 6x - 9y = 15 has infinitely many solutions. Enter the common simplified ratio a₁/a₂ = b₁/b₂ = c₁/c₂.',
+    givenItems: [
+      { label: 'Equation 1', value: '2x − 3y = 5', tone: 'blue' },
+      { label: 'Equation 2', value: '6x − 9y = 15', tone: 'indigo' },
+    ],
+    answerLabel: 'Common ratio',
+    answerPlaceholder: 'Enter ratio',
+    expectedAnswer: '1/3',
+    inputHint: 'Accepts simplified or equivalent fraction (e.g., 1/3, 2/6)',
+    formulaHeading: 'Infinitely Many Solutions Condition',
+    solutionWorking: [
+      'a₁ = 2, b₁ = −3, c₁ = 5',
+      'a₂ = 6, b₂ = −9, c₂ = 15',
+      '',
+      'a₁/a₂ = 2/6 = 1/3',
+      'b₁/b₂ = −3/−9 = 1/3',
+      'c₁/c₂ = 5/15 = 1/3',
+      '',
+      'Since a₁/a₂ = b₁/b₂ = c₁/c₂ = 1/3, the system has infinitely many solutions.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a₁/a₂ = 2/6 = 1/3' },
+      { stepNumber: 2, calculation: 'b₁/b₂ = −3/−9 = 1/3' },
+      { stepNumber: 3, calculation: 'c₁/c₂ = 5/15 = 1/3' },
+      { stepNumber: 4, calculation: 'Common ratio = 1/3 ⇒ Infinitely many solutions' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(i)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q3-1',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 3,
+    shortLabel: '3(i)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the system 8x + 5y = 9 and kx + 10y = 15 has no solution.',
+    givenItems: [
+      { label: 'Equation 1', value: '8x + 5y = 9', tone: 'blue' },
+      { label: 'Equation 2', value: 'kx + 10y = 15', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '16',
+    formulaHeading: 'No Solution Condition',
+    solutionWorking: [
+      'For no solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂',
+      'Here: 8/k = 5/10 ≠ 9/15',
+      '',
+      'From 8/k = 5/10 = 1/2:',
+      '⇒ k = 16',
+      '',
+      'Check: 5/10 = 1/2 ≠ 9/15 = 3/5 (satisfied).',
+      'Therefore, k = 16.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Condition: a₁/a₂ = b₁/b₂ ≠ c₁/c₂' },
+      { stepNumber: 2, calculation: '8/k = 5/10 = 1/2 ⇒ k = 16' },
+      { stepNumber: 3, calculation: 'Check: 5/10 = 1/2 ≠ 9/15 = 3/5' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(ii)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q3-2',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 4,
+    shortLabel: '3(ii)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the system kx + 3y = 3 and 12x + ky = 6 has no solution.',
+    givenItems: [
+      { label: 'Equation 1', value: 'kx + 3y = 3', tone: 'blue' },
+      { label: 'Equation 2', value: '12x + ky = 6', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '-6',
+    formulaHeading: 'No Solution Condition',
+    solutionWorking: [
+      'For no solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂',
+      'From k/12 = 3/k ⇒ k² = 36 ⇒ k = 6 or k = −6',
+      '',
+      'Check b₁/b₂ ≠ c₁/c₂ (3/k ≠ 3/6 = 1/2):',
+      '• If k = 6: 6/12 = 3/6 = 3/6 = 1/2 (infinitely many solutions, rejected)',
+      '• If k = −6: −6/12 = 3/−6 = −1/2 ≠ 3/6 = 1/2 (no solution, valid)',
+      '',
+      'Therefore, k = −6.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'k/12 = 3/k ⇒ k² = 36 ⇒ k = 6 or −6' },
+      { stepNumber: 2, calculation: 'Reject k = 6 (all three ratios equal 1/2)' },
+      { stepNumber: 3, calculation: 'Accept k = −6 (−1/2 = −1/2 ≠ 1/2)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(iii)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q3-3',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 5,
+    shortLabel: '3(iii)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the system kx - 5y = 2 and 6x + 2y = 7 has no solution.',
+    givenItems: [
+      { label: 'Equation 1', value: 'kx − 5y = 2', tone: 'blue' },
+      { label: 'Equation 2', value: '6x + 2y = 7', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '-15',
+    formulaHeading: 'No Solution Condition',
+    solutionWorking: [
+      'For no solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂',
+      'Here: k/6 = −5/2 ≠ 2/7',
+      '',
+      'From k/6 = −5/2:',
+      '2k = −30 ⇒ k = −15',
+      '',
+      'Since −5/2 ≠ 2/7, k = −15 gives no solution.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Condition: k/6 = −5/2 ≠ 2/7' },
+      { stepNumber: 2, calculation: '2k = −30 ⇒ k = −15' },
+      { stepNumber: 3, calculation: 'Check: −5/2 ≠ 2/7 (satisfied)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(i)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q4-1',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 6,
+    shortLabel: '4(i)',
+    questionType: 'mcq',
+    questionText:
+      'Find the condition on k so that the system kx + 2y = 5 and 3x + y = 1 has a unique solution.',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'All real values of k except k = 6 (k ≠ 6)' },
+      { id: 'opt-b', label: 'B', text: 'Only k = 6' },
+      { id: 'opt-c', label: 'C', text: 'All real values of k except k = -6 (k ≠ -6)' },
+      { id: 'opt-d', label: 'D', text: 'All real values of k' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'For a unique solution, a₁/a₂ ≠ b₁/b₂ ⇒ k/3 ≠ 2/1 ⇒ k ≠ 6. Thus the system has a unique solution for all real values of k except 6.',
+    steps: [
+      { stepNumber: 1, calculation: 'Condition for unique solution: a₁/a₂ ≠ b₁/b₂' },
+      { stepNumber: 2, calculation: 'k/3 ≠ 2/1 ⇒ k ≠ 6' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(ii)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q4-2',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 7,
+    shortLabel: '4(ii)',
+    questionType: 'mcq',
+    questionText:
+      'Find the condition on k so that the system x - 2y = 3 and 3x + ky = 1 has a unique solution.',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'All real values of k except k = -6 (k ≠ -6)' },
+      { id: 'opt-b', label: 'B', text: 'All real values of k except k = 6 (k ≠ 6)' },
+      { id: 'opt-c', label: 'C', text: 'Only k = -6' },
+      { id: 'opt-d', label: 'D', text: 'All real values of k except k = -3/2' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'For a unique solution, a₁/a₂ ≠ b₁/b₂ ⇒ 1/3 ≠ -2/k ⇒ k ≠ -6. Thus the system has a unique solution for all real values of k except -6.',
+    steps: [
+      { stepNumber: 1, calculation: 'Condition for unique solution: a₁/a₂ ≠ b₁/b₂' },
+      { stepNumber: 2, calculation: '1/3 ≠ −2/k ⇒ k ≠ −6' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(iii)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q4-3',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 8,
+    shortLabel: '4(iii)',
+    questionType: 'mcq',
+    questionText:
+      'Find the condition on k so that the system kx + 3y = k - 3 and 12x + ky = k has a unique solution.',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'All real values of k except k = 6 and k = -6 (k ≠ ±6)' },
+      { id: 'opt-b', label: 'B', text: 'All real values of k except k = 6 only' },
+      { id: 'opt-c', label: 'C', text: 'Only k = 6 or k = -6' },
+      { id: 'opt-d', label: 'D', text: 'All real values of k except k = 36' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'For a unique solution, a₁/a₂ ≠ b₁/b₂ ⇒ k/12 ≠ 3/k ⇒ k² ≠ 36 ⇒ k ≠ ±6.',
+    steps: [
+      { stepNumber: 1, calculation: 'Condition for unique solution: a₁/a₂ ≠ b₁/b₂' },
+      { stepNumber: 2, calculation: 'k/12 ≠ 3/k ⇒ k² ≠ 36 ⇒ k ≠ ±6' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(iv)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q4-4',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 9,
+    shortLabel: '4(iv)',
+    questionType: 'mcq',
+    questionText:
+      'Find the condition on k so that the system 4x - 5y = k and 2x - 3y = 12 has a unique solution.',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'All real values of k' },
+      { id: 'opt-b', label: 'B', text: 'All real values of k except k = 24' },
+      { id: 'opt-c', label: 'C', text: 'Only k = 24' },
+      { id: 'opt-d', label: 'D', text: 'No real value of k' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Here a₁/a₂ = 4/2 = 2 and b₁/b₂ = -5/-3 = 5/3. Since 2 ≠ 5/3 is always true independent of k, the system has a unique solution for all real values of k.',
+    steps: [
+      { stepNumber: 1, calculation: 'a₁/a₂ = 4/2 = 2 and b₁/b₂ = −5/−3 = 5/3' },
+      { stepNumber: 2, calculation: '2 ≠ 5/3 holds for all real values of k' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q5(i)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q5-1',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 10,
+    shortLabel: '5(i)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the system 2x + 3y = 7 and (k - 1)x + (k + 2)y = 3k has infinitely many solutions.',
+    givenItems: [
+      { label: 'Equation 1', value: '2x + 3y = 7', tone: 'blue' },
+      { label: 'Equation 2', value: '(k − 1)x + (k + 2)y = 3k', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '7',
+    formulaHeading: 'Infinitely Many Solutions Condition',
+    solutionWorking: [
+      'Condition: a₁/a₂ = b₁/b₂ = c₁/c₂',
+      '2/(k − 1) = 3/(k + 2) = 7/(3k)',
+      '',
+      'From 2/(k − 1) = 3/(k + 2):',
+      '2(k + 2) = 3(k − 1) ⇒ 2k + 4 = 3k − 3 ⇒ k = 7',
+      '',
+      'Checking other pairs:',
+      '• 3(3k) = 7(k + 2) ⇒ 9k = 7k + 14 ⇒ 2k = 14 ⇒ k = 7',
+      '• 6k = 7(k − 1) ⇒ k = 7',
+      'All three ratios equal 1/3 at k = 7.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '2/(k − 1) = 3/(k + 2) = 7/(3k)' },
+      { stepNumber: 2, calculation: '2k + 4 = 3k − 3 ⇒ k = 7' },
+      { stepNumber: 3, calculation: 'Check: 3(3k) = 7(k + 2) ⇒ k = 7' },
+      { stepNumber: 4, calculation: 'Check: 6k = 7(k − 1) ⇒ k = 7 (all ratios = 1/3)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q5(ii)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q5-2',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 11,
+    shortLabel: '5(ii)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the system kx + 2y - 4 = 0 and 5x - 3y + 6 = 0 has infinitely many solutions.',
+    givenItems: [
+      { label: 'Equation 1', value: 'kx + 2y − 4 = 0', tone: 'blue' },
+      { label: 'Equation 2', value: '5x − 3y + 6 = 0', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '-10/3',
+    inputHint: 'Enter fraction (e.g., -10/3)',
+    formulaHeading: 'Infinitely Many Solutions Condition',
+    solutionWorking: [
+      'Rewrite as: kx + 2y = 4 and 5x − 3y = −6',
+      'Condition: k/5 = 2/−3 = 4/−6',
+      '',
+      'Since 2/−3 = 4/−6 = −2/3:',
+      'k/5 = −2/3 ⇒ k = −10/3',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Rewrite: kx + 2y = 4 and 5x − 3y = −6' },
+      { stepNumber: 2, calculation: 'Condition: k/5 = 2/−3 = 4/−6 = −2/3' },
+      { stepNumber: 3, calculation: 'k/5 = −2/3 ⇒ k = −10/3' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q5(iii)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q5-3',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 12,
+    shortLabel: '5(iii)',
+    questionType: 'mcq',
+    questionText:
+      'Find the value of k for which the system 3x + ky = 7 and 2x - 5y = 1 has infinitely many solutions.',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'No such value of k exists' },
+      { id: 'opt-b', label: 'B', text: 'k = -15/2' },
+      { id: 'opt-c', label: 'C', text: 'k = -35' },
+      { id: 'opt-d', label: 'D', text: 'k = 15/2' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Condition a₁/a₂ = b₁/b₂ = c₁/c₂ requires 3/2 = k/-5 = 7/1. Since 3/2 ≠ 7/1 (giving contradictory values k = -15/2 and k = -35), no value of k satisfies the condition.',
+    steps: [
+      { stepNumber: 1, calculation: 'Require 3/2 = k/−5 = 7/1' },
+      { stepNumber: 2, calculation: '3/2 = k/−5 ⇒ k = −15/2; k/−5 = 7/1 ⇒ k = −35' },
+      { stepNumber: 3, calculation: '3/2 ≠ 7/1 ⇒ No such value of k exists' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q5(iv)
+  {
+    id: 'cgbse-g10-math-c2-ex3-q5-4',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 13,
+    shortLabel: '5(iv)',
+    questionType: 'mcq',
+    questionText:
+      'Find the value of k for which the system kx - 5y = 2 and 2x - 3y = 12 has infinitely many solutions.',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'No such value of k exists' },
+      { id: 'opt-b', label: 'B', text: 'k = 10/3' },
+      { id: 'opt-c', label: 'C', text: 'k = 1/3' },
+      { id: 'opt-d', label: 'D', text: 'k = 6' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Condition a₁/a₂ = b₁/b₂ = c₁/c₂ requires k/2 = -5/-3 = 2/12, i.e., k/2 = 5/3 (k = 10/3) and k/2 = 1/6 (k = 1/3). Since 5/3 ≠ 1/6, no value of k exists.',
+    steps: [
+      { stepNumber: 1, calculation: 'Require k/2 = −5/−3 = 2/12' },
+      { stepNumber: 2, calculation: 'k/2 = 5/3 ⇒ k = 10/3; k/2 = 1/6 ⇒ k = 1/3' },
+      { stepNumber: 3, calculation: '5/3 ≠ 1/6 ⇒ No such value of k exists' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q6
+  {
+    id: 'cgbse-g10-math-c2-ex3-q6',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 14,
+    shortLabel: '6',
+    questionType: 'expression',
+    questionText:
+      'If x = 2 and y = 4, find the value of p in the equation 7x - 4y = p.',
+    givenItems: [
+      { label: 'Equation', value: '7x − 4y = p', tone: 'blue' },
+      { label: 'Given values', value: 'x = 2, y = 4', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of p',
+    answerPlaceholder: 'Enter value of p',
+    expectedAnswer: '-2',
+    formulaHeading: 'Direct Substitution',
+    solutionWorking: [
+      'Substitute x = 2 and y = 4 into 7x − 4y = p:',
+      '7(2) − 4(4) = p',
+      '⇒ 14 − 16 = p',
+      '⇒ p = −2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '7(2) − 4(4) = p' },
+      { stepNumber: 2, calculation: '14 − 16 = p' },
+      { stepNumber: 3, calculation: 'p = −2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q7
+  {
+    id: 'cgbse-g10-math-c2-ex3-q7',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 15,
+    shortLabel: '7',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k if the straight line 2x - ky = 9 passes through the point (1, -1).',
+    givenItems: [
+      { label: 'Line equation', value: '2x − ky = 9', tone: 'blue' },
+      { label: 'Point', value: '(1, −1)', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '7',
+    formulaHeading: 'Point-on-Line Substitution',
+    solutionWorking: [
+      'Since the line passes through (1, −1), substitute x = 1, y = −1:',
+      '2(1) − k(−1) = 9',
+      '⇒ 2 + k = 9',
+      '⇒ k = 7',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Put x = 1, y = −1 in 2x − ky = 9' },
+      { stepNumber: 2, calculation: '2(1) − k(−1) = 9 ⇒ 2 + k = 9' },
+      { stepNumber: 3, calculation: 'k = 7' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q8
+  {
+    id: 'cgbse-g10-math-c2-ex3-q8',
+    exerciseId: 'cgbse-g10-math-c2-ex3',
+    batchNumber: 1,
+    questionNumber: 16,
+    shortLabel: '8',
+    questionType: 'dual-input',
+    questionText:
+      'Check whether the system 4x + 7y = 18 and 2x + y = 4 has a unique solution, no solution, or infinitely many solutions. Since it has a unique solution, find the values of x and y.',
+    givenItems: [
+      { label: 'Equation 1', value: '4x + 7y = 18', tone: 'blue' },
+      { label: 'Equation 2', value: '2x + y = 4', tone: 'indigo' },
+    ],
+    fieldA: {
+      label: 'Value of x',
+      placeholder: 'Enter x',
+      expected: '1',
+      mode: 'numeric',
+    },
+    fieldB: {
+      label: 'Value of y',
+      placeholder: 'Enter y',
+      expected: '2',
+      mode: 'numeric',
+    },
+    formulaHeading: 'Cross-Multiplication / Substitution',
+    solutionWorking: [
+      'Compare ratios: a₁/a₂ = 4/2 = 2 and b₁/b₂ = 7/1 = 7',
+      'Since a₁/a₂ ≠ b₁/b₂, the system has a unique solution.',
+      '',
+      'Rewrite as 4x + 7y − 18 = 0 and 2x + y − 4 = 0:',
+      'By cross-multiplication:',
+      'x / (7(−4) − 1(−18)) = y / ((−18)(2) − (−4)(4)) = 1 / (4(1) − 2(7))',
+      '⇒ x / (−28 + 18) = y / (−36 + 16) = 1 / (4 − 14)',
+      '⇒ x / (−10) = y / (−20) = 1 / (−10)',
+      '⇒ x = 1 and y = 2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'a₁/a₂ = 4/2 = 2 ≠ b₁/b₂ = 7/1 = 7 (Unique solution)' },
+      { stepNumber: 2, calculation: 'x/(−28 + 18) = y/(−36 + 16) = 1/(4 − 14)' },
+      { stepNumber: 3, calculation: 'x/(−10) = y/(−20) = 1/(−10)' },
+      { stepNumber: 4, calculation: 'x = 1 and y = 2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+];

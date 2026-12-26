@@ -51,10 +51,37 @@ test('lazy chapter registry loads CGBSE Class 10 Linear Equations (Ch. 2) module
   assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c2-ex2');
   assert.equal(mod.exercises[1].isReady, true);
   assert.equal(mod.exercises[1].questionCount, 28);
-  assert.equal(mod.exercises[2].isReady, false);
-  assert.equal(mod.exercises[2].questionCount, 0);
+  assert.equal(mod.exercises[2].id, 'cgbse-g10-math-c2-ex3');
+  assert.equal(mod.exercises[2].isReady, true);
+  assert.equal(mod.exercises[2].questionCount, 16);
+  assert.equal(mod.exercises.every((ex) => ex.isReady), true);
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex1']?.length, 9);
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex2']?.length, 28);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex3']?.length, 16);
+});
+
+test('lazy chapter registry loads CGBSE Class 10 Quadratic Equations (Ch. 3) module asynchronously', async () => {
+  clearChapterModuleCache();
+
+  assert.equal(hasChapterModule('cgbse-g10-math-c3', 'cgbse'), true);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c3', 'cgbse'), 'exercises');
+
+  const mod = await loadChapterModule('cgbse-g10-math-c3', 'cgbse');
+  assert.ok(mod);
+  assert.equal(mod.mode, 'exercises');
+  assert.equal(mod.chapterId, 'cgbse-g10-math-c3');
+  assert.equal(mod.storageKeyPrefix, 'nieve_cgbse_g10_math_quadratic_eq_questions_');
+  assert.equal(mod.exercises.length, 5);
+  assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c3-ex1');
+  assert.equal(mod.exercises[0].isReady, true);
+  assert.equal(mod.exercises[0].questionCount, 10);
+  for (let i = 1; i < 5; i++) {
+    assert.equal(mod.exercises[i].id, `cgbse-g10-math-c3-ex${i + 1}`);
+    assert.equal(mod.exercises[i].isReady, false);
+    assert.equal(mod.exercises[i].questionCount, 0);
+  }
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 1);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c3-ex1']?.length, 10);
 });
 
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {
@@ -78,12 +105,15 @@ test('lazy chapter registry strictly isolates CBSE from CGBSE modules and return
   assert.deepEqual(getRegisteredChapterIds('cbse'), []);
   assert.equal(hasChapterModule('cgbse-g10-math-c1', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-math-c2', 'cbse'), false);
+  assert.equal(hasChapterModule('cgbse-g10-math-c3', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-hin-c1', 'cbse'), false);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c1', 'cbse'), null);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c2', 'cbse'), null);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c3', 'cbse'), null);
 
   assert.equal(await loadChapterModule('cgbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-c2', 'cbse'), null);
+  assert.equal(await loadChapterModule('cgbse-g10-math-c3', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-hin-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-nonexistent', 'cgbse'), null);

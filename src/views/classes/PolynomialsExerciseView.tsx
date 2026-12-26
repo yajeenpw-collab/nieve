@@ -164,6 +164,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Identifying Quadratic Equations'
       : topic.id === 'cgbse-g10-math-c3-ex2'
       ? 'Roots & Factorisation'
+      : topic.id === 'cgbse-g10-math-c3-ex3'
+      ? 'Completing the Square & Word Problems'
       : null;
 
   const solvedCount = useMemo(() => {

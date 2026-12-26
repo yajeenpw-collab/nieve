@@ -862,3 +862,535 @@ export const VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS: InteractiveExerciseQuestion[] 
   },
 ];
 
+/**
+ * Verified CGBSE Class 10 Mathematics Chapter 3 Exercise 3 Textbook Questions (17 questions)
+ * Topic: Completing the Square & Word Problems
+ * Note: Includes Q1(i)–(vi), Q2, and Q3–Q12 (exact textbook exercise items).
+ */
+export const VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS: InteractiveExerciseQuestion[] = [
+  // Q1(i)
+  {
+    id: 'cgbse-g10-math-c3-ex3-q1-1',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 1,
+    questionNumber: 1,
+    shortLabel: '1(i)',
+    questionType: 'mcq',
+    questionText:
+      'Solve the quadratic equation by completing the square: 2x² + x - 4 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '(-1 + √33)/4, (-1 - √33)/4' },
+      { id: 'opt-b', label: 'B', text: '(1 + √33)/4, (1 - √33)/4' },
+      { id: 'opt-c', label: 'C', text: '(-1 + √31)/4, (-1 - √31)/4' },
+      { id: 'opt-d', label: 'D', text: '(-1 + √33)/2, (-1 - √33)/2' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Divide by 2: x² + x/2 = 2. Add (1/4)² = 1/16 to both sides: (x + 1/4)² = 33/16 ⇒ x + 1/4 = ±√33/4 ⇒ x = (-1 + √33)/4, (-1 - √33)/4.',
+    steps: [
+      { stepNumber: 1, calculation: 'Divide by 2: x² + (1/2)x = 2' },
+      { stepNumber: 2, calculation: 'Add (1/4)² = 1/16: (x + 1/4)² = 2 + 1/16 = 33/16' },
+      { stepNumber: 3, calculation: 'Take square root: x = (-1 ± √33)/4' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(ii)
+  {
+    id: 'cgbse-g10-math-c3-ex3-q1-2',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 1,
+    questionNumber: 2,
+    shortLabel: '1(ii)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve the quadratic equation by completing the square: 3x² + 11x + 10 = 0',
+    givenItems: [{ label: 'Equation', value: '3x² + 11x + 10 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '-5/3' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-2' },
+    formulaHeading: 'Completing the Square',
+    solutionWorking: [
+      '3x² + 11x + 10 = 0',
+      'Divide by 3: x² + (11/3)x = -10/3',
+      'Add (11/6)² = 121/36 to both sides:',
+      '(x + 11/6)² = -10/3 + 121/36 = (-120 + 121)/36 = 1/36',
+      '⇒ x + 11/6 = ±1/6',
+      '⇒ x = -10/6 = -5/3  or  x = -12/6 = -2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Divide by 3: x² + (11/3)x = -10/3' },
+      { stepNumber: 2, calculation: 'Add (11/6)²: (x + 11/6)² = 1/36' },
+      { stepNumber: 3, calculation: 'Solve: x = (-11 ± 1)/6 ⇒ -5/3, -2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(iii)
+  {
+    id: 'cgbse-g10-math-c3-ex3-q1-3',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 1,
+    questionNumber: 3,
+    shortLabel: '1(iii)',
+    questionType: 'mcq',
+    questionText:
+      'Solve the quadratic equation by completing the square: 5x² - 6x - 2 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '(3 + √19)/5, (3 - √19)/5' },
+      { id: 'opt-b', label: 'B', text: '(-3 + √19)/5, (-3 - √19)/5' },
+      { id: 'opt-c', label: 'C', text: '(3 + √19)/10, (3 - √19)/10' },
+      { id: 'opt-d', label: 'D', text: '(3 + √14)/5, (3 - √14)/5' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Divide by 5: x² - (6/5)x = 2/5. Add (3/5)² = 9/25: (x - 3/5)² = 19/25 ⇒ x = (3 ± √19)/5.',
+    steps: [
+      { stepNumber: 1, calculation: 'Divide by 5: x² - (6/5)x = 2/5' },
+      { stepNumber: 2, calculation: 'Add (3/5)² = 9/25: (x - 3/5)² = 10/25 + 9/25 = 19/25' },
+      { stepNumber: 3, calculation: 'Take square root: x = (3 ± √19)/5' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(iv)
+  {
+    id: 'cgbse-g10-math-c3-ex3-q1-4',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 1,
+    questionNumber: 4,
+    shortLabel: '1(iv)',
+    questionType: 'mcq',
+    questionText:
+      'Solve the quadratic equation by completing the square: x² - 4√2x + 6 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '3√2, √2' },
+      { id: 'opt-b', label: 'B', text: '-3√2, -√2' },
+      { id: 'opt-c', label: 'C', text: '2√2, √2' },
+      { id: 'opt-d', label: 'D', text: '4√2, √2' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Rewrite as x² - 4√2x = -6. Add (2√2)² = 8 to both sides: (x - 2√2)² = 2 ⇒ x = 2√2 ± √2 ⇒ 3√2, √2.',
+    steps: [
+      { stepNumber: 1, calculation: 'Move constant: x² - 4√2x = -6' },
+      { stepNumber: 2, calculation: 'Add (2√2)² = 8: (x - 2√2)² = 2' },
+      { stepNumber: 3, calculation: 'Take square root: x = 2√2 ± √2 ⇒ 3√2, √2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(v)
+  {
+    id: 'cgbse-g10-math-c3-ex3-q1-5',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 1,
+    questionNumber: 5,
+    shortLabel: '1(v)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve the quadratic equation by completing the square: 3x² + 2x - 1 = 0',
+    givenItems: [{ label: 'Equation', value: '3x² + 2x - 1 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '1/3' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-1' },
+    formulaHeading: 'Completing the Square',
+    solutionWorking: [
+      '3x² + 2x - 1 = 0',
+      'Divide by 3: x² + (2/3)x = 1/3',
+      'Add (1/3)² = 1/9 to both sides:',
+      '(x + 1/3)² = 1/3 + 1/9 = 4/9',
+      '⇒ x + 1/3 = ±2/3',
+      '⇒ x = 1/3  or  x = -1',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Divide by 3: x² + (2/3)x = 1/3' },
+      { stepNumber: 2, calculation: 'Add (1/3)² = 1/9: (x + 1/3)² = 4/9' },
+      { stepNumber: 3, calculation: 'Solve: x = (-1 ± 2)/3 ⇒ 1/3, -1' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(vi)
+  {
+    id: 'cgbse-g10-math-c3-ex3-q1-6',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 1,
+    questionNumber: 6,
+    shortLabel: '1(vi)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve the quadratic equation by completing the square: x² - 4x + 3 = 0',
+    givenItems: [{ label: 'Equation', value: 'x² - 4x + 3 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '3' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '1' },
+    formulaHeading: 'Completing the Square',
+    solutionWorking: [
+      'x² - 4x + 3 = 0',
+      '⇒ x² - 4x = -3',
+      'Add (2)² = 4 to both sides:',
+      '(x - 2)² = -3 + 4 = 1',
+      '⇒ x - 2 = ±1',
+      '⇒ x = 3  or  x = 1',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Move constant: x² - 4x = -3' },
+      { stepNumber: 2, calculation: 'Add 4 to both sides: (x - 2)² = 1' },
+      { stepNumber: 3, calculation: 'Solve: x = 2 ± 1 ⇒ 3, 1' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2
+  {
+    id: 'cgbse-g10-math-c3-ex3-q2',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 2,
+    questionNumber: 7,
+    shortLabel: '2',
+    questionType: 'mcq',
+    questionText:
+      'Evaluate √(7 + √(7 + √(7 + ...))) (positive root).',
+    options: [
+      { id: 'opt-a', label: 'A', text: '(1 + √29)/2' },
+      { id: 'opt-b', label: 'B', text: '(1 - √29)/2' },
+      { id: 'opt-c', label: 'C', text: '(-1 + √29)/2' },
+      { id: 'opt-d', label: 'D', text: '(1 + √28)/2' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'Let x = √(7 + √(7 + ...)) with x > 0. Squaring gives x² = 7 + x ⇒ x² - x = 7 ⇒ (x - 1/2)² = 29/4 ⇒ x = (1 + √29)/2 (rejecting the negative root).',
+    steps: [
+      { stepNumber: 1, calculation: 'Let x = √(7 + x) with x > 0' },
+      { stepNumber: 2, calculation: 'Square both sides: x² - x - 7 = 0' },
+      { stepNumber: 3, calculation: 'Complete the square: (x - 1/2)² = 29/4 ⇒ x = (1 + √29)/2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3
+  {
+    id: 'cgbse-g10-math-c3-ex3-q3',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 2,
+    questionNumber: 8,
+    shortLabel: '3',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'The sum of the squares of two consecutive natural numbers is 85. Find the two numbers.',
+    givenItems: [{ label: 'Condition', value: 'x² + (x + 1)² = 85', tone: 'blue' }],
+    fieldA: { label: 'Number 1', placeholder: 'Enter first number', expected: '7' },
+    fieldB: { label: 'Number 2', placeholder: 'Enter second number', expected: '6' },
+    formulaHeading: 'Word Problem — Consecutive Numbers',
+    solutionWorking: [
+      'Let the two consecutive natural numbers be x and x + 1.',
+      'x² + (x + 1)² = 85',
+      '⇒ 2x² + 2x + 1 = 85',
+      '⇒ 2x² + 2x - 84 = 0',
+      '⇒ x² + x - 42 = 0',
+      '⇒ (x + 7)(x - 6) = 0',
+      'Since x is a natural number, x = 6 and x + 1 = 7.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Form equation: x² + (x + 1)² = 85 ⇒ x² + x - 42 = 0' },
+      { stepNumber: 2, calculation: 'Factorise: (x + 7)(x - 6) = 0 ⇒ x = 6 (natural number)' },
+      { stepNumber: 3, calculation: 'The two numbers are 6 and 7' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4
+  {
+    id: 'cgbse-g10-math-c3-ex3-q4',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 2,
+    questionNumber: 9,
+    shortLabel: '4',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'The product of two consecutive natural numbers is 20. Find the two numbers.',
+    givenItems: [{ label: 'Condition', value: 'x(x + 1) = 20', tone: 'blue' }],
+    fieldA: { label: 'Number 1', placeholder: 'Enter first number', expected: '5' },
+    fieldB: { label: 'Number 2', placeholder: 'Enter second number', expected: '4' },
+    formulaHeading: 'Word Problem — Consecutive Numbers',
+    solutionWorking: [
+      'Let the two consecutive natural numbers be x and x + 1.',
+      'x(x + 1) = 20',
+      '⇒ x² + x - 20 = 0',
+      '⇒ (x + 5)(x - 4) = 0',
+      'Since x is a natural number, x = 4 and x + 1 = 5.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Form equation: x(x + 1) = 20 ⇒ x² + x - 20 = 0' },
+      { stepNumber: 2, calculation: 'Factorise: (x + 5)(x - 4) = 0 ⇒ x = 4 (natural number)' },
+      { stepNumber: 3, calculation: 'The two numbers are 4 and 5' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q5
+  {
+    id: 'cgbse-g10-math-c3-ex3-q5',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 2,
+    questionNumber: 10,
+    shortLabel: '5',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'The sum of two numbers is 48 and their product is 432. Find the two numbers.',
+    givenItems: [
+      { label: 'Sum', value: '48', tone: 'blue' },
+      { label: 'Product', value: '432', tone: 'indigo' },
+    ],
+    fieldA: { label: 'Number 1', placeholder: 'Enter first number', expected: '36' },
+    fieldB: { label: 'Number 2', placeholder: 'Enter second number', expected: '12' },
+    formulaHeading: 'Word Problem — Sum & Product',
+    solutionWorking: [
+      'Let the two numbers be x and (48 - x).',
+      'x(48 - x) = 432',
+      '⇒ x² - 48x + 432 = 0',
+      '⇒ (x - 36)(x - 12) = 0',
+      '⇒ The two numbers are 36 and 12.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Form equation: x(48 - x) = 432 ⇒ x² - 48x + 432 = 0' },
+      { stepNumber: 2, calculation: 'Factorise: (x - 36)(x - 12) = 0' },
+      { stepNumber: 3, calculation: 'The two numbers are 36 and 12' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q6
+  {
+    id: 'cgbse-g10-math-c3-ex3-q6',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 2,
+    questionNumber: 11,
+    shortLabel: '6',
+    questionType: 'dual-input',
+    questionText:
+      'The area of a right-angled triangle ABC (right-angled at B) is 165 m². If its altitude AB is 7 m more than its base BC (AB = BC + 7), find the base and altitude.',
+    givenItems: [
+      { label: 'Area', value: '165 m²', tone: 'blue' },
+      { label: 'Altitude AB', value: 'BC + 7 m', tone: 'indigo' },
+    ],
+    fieldA: { label: 'Base (BC)', placeholder: 'Enter base length', expected: '15', unitSuffix: 'm' },
+    fieldB: { label: 'Altitude (AB)', placeholder: 'Enter altitude length', expected: '22', unitSuffix: 'm' },
+    formulaHeading: 'Word Problem — Right Triangle Area',
+    solutionWorking: [
+      'Let base BC = x m, then altitude AB = (x + 7) m.',
+      'Area = (1/2) × BC × AB = 165',
+      '⇒ (1/2)x(x + 7) = 165',
+      '⇒ x² + 7x - 330 = 0',
+      '⇒ (x + 22)(x - 15) = 0',
+      'Reject negative length ⇒ Base BC = 15 m, Altitude AB = 15 + 7 = 22 m.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '(1/2)x(x + 7) = 165 ⇒ x² + 7x - 330 = 0' },
+      { stepNumber: 2, calculation: 'Factorise: (x + 22)(x - 15) = 0 ⇒ x = 15 m' },
+      { stepNumber: 3, calculation: 'Base = 15 m, Altitude = 22 m' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q7
+  {
+    id: 'cgbse-g10-math-c3-ex3-q7',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 3,
+    questionNumber: 12,
+    shortLabel: '7',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'A rectangular garden has a perimeter of 76 m and an area of 357 m². Find its length and breadth.',
+    givenItems: [
+      { label: 'Perimeter', value: '76 m', tone: 'blue' },
+      { label: 'Area', value: '357 m²', tone: 'indigo' },
+    ],
+    fieldA: { label: 'Length', placeholder: 'Enter first dimension', expected: '21', unitSuffix: 'm' },
+    fieldB: { label: 'Breadth', placeholder: 'Enter second dimension', expected: '17', unitSuffix: 'm' },
+    formulaHeading: 'Word Problem — Rectangle Dimensions',
+    solutionWorking: [
+      '2(l + b) = 76 ⇒ l + b = 38 ⇒ b = 38 - l.',
+      'Area: l(38 - l) = 357',
+      '⇒ l² - 38l + 357 = 0',
+      '⇒ (l - 21)(l - 17) = 0',
+      '⇒ The dimensions are 21 m and 17 m.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Half-perimeter: l + b = 38 ⇒ b = 38 - l' },
+      { stepNumber: 2, calculation: 'Area: l(38 - l) = 357 ⇒ l² - 38l + 357 = 0' },
+      { stepNumber: 3, calculation: 'Factorise: (l - 21)(l - 17) = 0 ⇒ 21 m and 17 m' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q8
+  {
+    id: 'cgbse-g10-math-c3-ex3-q8',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 3,
+    questionNumber: 13,
+    shortLabel: '8',
+    questionType: 'expression',
+    questionText:
+      'A rectangular park has area 100 m² and its length is 15 m more than its breadth. Find the cost of fencing its perimeter at ₹5 per m.',
+    givenItems: [
+      { label: 'Area', value: '100 m²', tone: 'blue' },
+      { label: 'Length', value: 'Breadth + 15 m', tone: 'indigo' },
+      { label: 'Rate', value: '₹5/m', tone: 'emerald' },
+    ],
+    answerLabel: 'Total Fencing Cost',
+    answerPlaceholder: 'Enter total cost',
+    expectedAnswer: '250',
+    unitSuffix: '₹',
+    formulaHeading: 'Word Problem — Park Fencing Cost',
+    solutionWorking: [
+      'Let breadth = b m, then length = (b + 15) m.',
+      'Area: b(b + 15) = 100 ⇒ b² + 15b - 100 = 0',
+      '⇒ (b + 20)(b - 5) = 0 ⇒ b = 5 m, l = 20 m.',
+      'Perimeter = 2(l + b) = 2(20 + 5) = 50 m.',
+      'Cost of fencing = 50 × 5 = ₹250.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'b(b + 15) = 100 ⇒ b² + 15b - 100 = 0 ⇒ b = 5 m, l = 20 m' },
+      { stepNumber: 2, calculation: 'Perimeter = 2(20 + 5) = 50 m' },
+      { stepNumber: 3, calculation: 'Cost = 50 × 5 = ₹250' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q9
+  {
+    id: 'cgbse-g10-math-c3-ex3-q9',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 3,
+    questionNumber: 14,
+    shortLabel: '9',
+    questionType: 'dual-input',
+    questionText:
+      "The sum of the present ages of a father and his son is 45 years. Five years ago, the product of their ages was 4 times the father's age at that time. Find their present ages.",
+    givenItems: [
+      { label: 'Sum of ages', value: '45 years', tone: 'blue' },
+      { label: '5 years ago', value: 'Product = 4 × Father', tone: 'indigo' },
+    ],
+    fieldA: { label: "Father's Age", placeholder: "Enter father's age", expected: '36', unitSuffix: 'years' },
+    fieldB: { label: "Son's Age", placeholder: "Enter son's age", expected: '9', unitSuffix: 'years' },
+    formulaHeading: 'Word Problem — Age Equation',
+    solutionWorking: [
+      "Let father's present age = x years, son's present age = (45 - x) years.",
+      'Five years ago: father = (x - 5), son = (40 - x).',
+      'Condition: (x - 5)(40 - x) = 4(x - 5)',
+      'Since x - 5 ≠ 0: 40 - x = 4 ⇒ x = 36.',
+      "Father's age = 36 years, Son's age = 45 - 36 = 9 years.",
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '(x - 5)(40 - x) = 4(x - 5)' },
+      { stepNumber: 2, calculation: 'Divide by (x - 5): 40 - x = 4 ⇒ x = 36' },
+      { stepNumber: 3, calculation: 'Father = 36 years, Son = 9 years' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q10
+  {
+    id: 'cgbse-g10-math-c3-ex3-q10',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 3,
+    questionNumber: 15,
+    shortLabel: '10',
+    questionType: 'expression',
+    questionText:
+      "The product of Neelmani's age 5 years ago and 8 years ago is 40, i.e., (x - 5)(x - 8) = 40. Find Neelmani's present age.",
+    givenItems: [{ label: 'Equation', value: '(x - 5)(x - 8) = 40', tone: 'blue' }],
+    answerLabel: 'Present Age',
+    answerPlaceholder: 'Enter present age',
+    expectedAnswer: '13',
+    unitSuffix: 'years',
+    formulaHeading: 'Word Problem — Present Age',
+    solutionWorking: [
+      '(x - 5)(x - 8) = 40',
+      '⇒ x² - 13x + 40 = 40',
+      '⇒ x² - 13x = 0',
+      '⇒ x(x - 13) = 0',
+      'Since present age x > 8, x = 13 years.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Expand: x² - 13x + 40 = 40' },
+      { stepNumber: 2, calculation: 'Simplify: x² - 13x = 0 ⇒ x(x - 13) = 0' },
+      { stepNumber: 3, calculation: 'Since x > 8, Neelmani is 13 years old' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q11
+  {
+    id: 'cgbse-g10-math-c3-ex3-q11',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 3,
+    questionNumber: 16,
+    shortLabel: '11',
+    questionType: 'expression',
+    questionText:
+      'A group of students planned a picnic with a total food budget of ₹480. On the day of the picnic, 8 students were absent, so each remaining student had to pay ₹10 more. How many students actually went for the picnic?',
+    givenItems: [
+      { label: 'Total budget', value: '₹480', tone: 'blue' },
+      { label: 'Absent students', value: '8', tone: 'amber' },
+      { label: 'Extra per student', value: '₹10', tone: 'indigo' },
+    ],
+    answerLabel: 'Students Who Went',
+    answerPlaceholder: 'Enter number of students',
+    expectedAnswer: '16',
+    formulaHeading: 'Word Problem — Picnic Budget',
+    solutionWorking: [
+      'Let the planned number of students be x.',
+      '480/(x - 8) - 480/x = 10',
+      '⇒ 480(x - (x - 8)) / (x(x - 8)) = 10',
+      '⇒ 3840 = 10(x² - 8x)',
+      '⇒ x² - 8x - 384 = 0',
+      '⇒ (x - 24)(x + 16) = 0 ⇒ x = 24.',
+      'Students who actually went = 24 - 8 = 16.',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: '480/(x - 8) - 480/x = 10 ⇒ x² - 8x - 384 = 0' },
+      { stepNumber: 2, calculation: 'Factorise: (x - 24)(x + 16) = 0 ⇒ x = 24 planned' },
+      { stepNumber: 3, calculation: 'Actually went = 24 - 8 = 16 students' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q12
+  {
+    id: 'cgbse-g10-math-c3-ex3-q12',
+    exerciseId: 'cgbse-g10-math-c3-ex3',
+    batchNumber: 3,
+    questionNumber: 17,
+    shortLabel: '12',
+    questionType: 'mcq',
+    questionText:
+      "The sum of Kamal's marks in Mathematics and English is 40. Had he scored 3 marks more in Mathematics and 4 marks less in English, the product of his marks would be 360: (x + 3)(36 - x) = 360. Find his marks in (Mathematics, English).",
+    options: [
+      { id: 'opt-a', label: 'A', text: '(12, 28) or (21, 19)' },
+      { id: 'opt-b', label: 'B', text: '(10, 30) or (20, 20)' },
+      { id: 'opt-c', label: 'C', text: '(15, 25) or (18, 22)' },
+      { id: 'opt-d', label: 'D', text: '(14, 26) or (24, 16)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      '(x + 3)(36 - x) = 360 ⇒ 36x - x² + 108 - 3x = 360 ⇒ x² - 33x + 252 = 0 ⇒ (x - 12)(x - 21) = 0. If Maths = 12, English = 28; if Maths = 21, English = 19.',
+    steps: [
+      { stepNumber: 1, calculation: 'Expand: (x + 3)(36 - x) = 360 ⇒ x² - 33x + 252 = 0' },
+      { stepNumber: 2, calculation: 'Factorise: (x - 12)(x - 21) = 0 ⇒ x = 12 or x = 21' },
+      { stepNumber: 3, calculation: 'Marks (Maths, English) = (12, 28) or (21, 19)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+];
+
+

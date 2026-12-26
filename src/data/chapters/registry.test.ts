@@ -78,14 +78,18 @@ test('lazy chapter registry loads CGBSE Class 10 Quadratic Equations (Ch. 3) mod
   assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c3-ex2');
   assert.equal(mod.exercises[1].isReady, true);
   assert.equal(mod.exercises[1].questionCount, 21);
-  for (let i = 2; i < 5; i++) {
+  assert.equal(mod.exercises[2].id, 'cgbse-g10-math-c3-ex3');
+  assert.equal(mod.exercises[2].isReady, true);
+  assert.equal(mod.exercises[2].questionCount, 17);
+  for (let i = 3; i < 5; i++) {
     assert.equal(mod.exercises[i].id, `cgbse-g10-math-c3-ex${i + 1}`);
     assert.equal(mod.exercises[i].isReady, false);
     assert.equal(mod.exercises[i].questionCount, 0);
   }
-  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 2);
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 3);
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c3-ex1']?.length, 10);
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c3-ex2']?.length, 21);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c3-ex3']?.length, 17);
 });
 
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {

@@ -24,6 +24,7 @@ import {
 import {
   VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
 } from './cgbseClass10MathQuadraticEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
@@ -855,5 +856,90 @@ test('All 21 verified Chapter 3 Exercise 2 (Roots & Factorisation) questions eva
       valueB: '2',
     }),
     { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+});
+
+test('All 17 verified Chapter 3 Exercise 3 (Completing the Square & Word Problems) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS.length, 17);
+
+  const byLabel = (label: string) =>
+    VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 3 Ex. 3 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 3 Ex. 3 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 3 Ex. 3 Q${q.shortLabel} to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 3 Ex. 3 Q${q.shortLabel} direct order to validate`
+      );
+      if (q.unorderedPair) {
+        assert.deepEqual(
+          evaluateExerciseQuestion(q, {
+            questionType: 'dual-input',
+            valueA: q.fieldB.expected,
+            valueB: q.fieldA.expected,
+          }),
+          { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+          `Expected Ch. 3 Ex. 3 Q${q.shortLabel} reversed order to validate`
+        );
+      }
+    }
+  }
+
+  // Ordered dual-input checks: Q6 (Base=15, Altitude=22) and Q9 (Father=36, Son=9) reject swapped values
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('6'), {
+      questionType: 'dual-input',
+      valueA: '22',
+      valueB: '15',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('9'), {
+      questionType: 'dual-input',
+      valueA: '9',
+      valueB: '36',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Unit-suffix acceptance checks on Q8, Q10, Q11
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('8'), { questionType: 'expression', answer: '₹250' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('10'), { questionType: 'expression', answer: '13 years' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('11'), { questionType: 'expression', answer: '16' }),
+    { isCorrect: true, answerCorrect: true }
   );
 });

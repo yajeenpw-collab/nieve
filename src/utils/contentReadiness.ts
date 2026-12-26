@@ -72,11 +72,12 @@ export const LIVE_CHAPTER_REGISTRY: readonly LiveChapterRecord[] = [
     gradeId: 'cgbse-g10',
     subjectId: 'cgbse-g10-math',
     chapterId: 'cgbse-g10-math-c3',
-    readyLabel: '2 Exercises',
+    readyLabel: '3 Exercises',
     kind: 'exercises',
     readyExerciseIds: [
       'cgbse-g10-math-c3-ex1',
       'cgbse-g10-math-c3-ex2',
+      'cgbse-g10-math-c3-ex3',
     ],
   },
   {

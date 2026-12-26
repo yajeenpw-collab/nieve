@@ -13,6 +13,7 @@ import {
   getRealLinearEqEx3Progress,
   getRealQuadraticEqEx1Progress,
   getRealQuadraticEqEx2Progress,
+  getRealQuadraticEqEx3Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -29,6 +30,7 @@ import {
   QUADRATIC_EQ_STORAGE_KEY_PREFIX,
   VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathQuadraticEqData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
@@ -520,6 +522,63 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_quadratic_eq_questions_cgbse-g10-math-c3-ex2'
+      )
+    );
+  });
+
+  it('persists Chapter 3 Quadratic Equations Exercise 3 progress under its own key without affecting Ex. 1-2', () => {
+    assert.equal(getRealQuadraticEqEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex1',
+      VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
+      'cgbse-g10-math-c3-ex1-q1-1',
+      { questionType: 'mcq', selectedOptionId: 'opt-a' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex2',
+      VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+      'cgbse-g10-math-c3-ex2-q2-1',
+      { questionType: 'dual-input', valueA: '2', valueB: '4' }
+    );
+
+    const initial = getRealQuadraticEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 17);
+
+    // Submit reversed unordered pair for Q1(ii) and expression for Q8
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex3',
+      VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
+      'cgbse-g10-math-c3-ex3-q1-2',
+      { questionType: 'dual-input', valueA: '-2', valueB: '-5/3' }
+    );
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex3',
+      VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
+      'cgbse-g10-math-c3-ex3-q8',
+      { questionType: 'expression', answer: '₹250' }
+    );
+
+    const ex1After = getRealQuadraticEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex2After = getRealQuadraticEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ex3After = getRealQuadraticEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ex1After && ex2After && ex3After);
+    assert.equal(ex1After.solvedCount, 1);
+    assert.equal(ex2After.solvedCount, 1);
+    assert.equal(ex3After.hasStarted, true);
+    assert.equal(ex3After.solvedCount, 2);
+    assert.equal(ex3After.totalQuestions, 17);
+    assert.equal(ex3After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_quadratic_eq_questions_cgbse-g10-math-c3-ex3'
       )
     );
   });

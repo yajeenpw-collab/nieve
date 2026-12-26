@@ -4,12 +4,14 @@ import {
   QUADRATIC_EQ_STORAGE_KEY_PREFIX,
   VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
 } from '../cgbseClass10MathQuadraticEqData';
 import { ExercisesChapterModule } from './types';
 
 const VERIFIED_BY_EXERCISE_ID = {
   'cgbse-g10-math-c3-ex1': VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
   'cgbse-g10-math-c3-ex2': VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+  'cgbse-g10-math-c3-ex3': VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
 };
 
 export const chapterModule: ExercisesChapterModule = {
@@ -34,6 +36,7 @@ export const chapterModule: ExercisesChapterModule = {
   verifiedQuestionsByExerciseId: {
     'cgbse-g10-math-c3-ex1': VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
     'cgbse-g10-math-c3-ex2': VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+    'cgbse-g10-math-c3-ex3': VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
   },
 };
 

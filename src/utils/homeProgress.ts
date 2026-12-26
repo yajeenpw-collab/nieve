@@ -309,6 +309,23 @@ export function getRealQuadraticEqEx2Progress(
 }
 
 /**
+ * Reads real persisted Chapter 3 (Quadratic Equations) Exercise 3 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealQuadraticEqEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealQuadraticEqExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c3-ex3',
+    'Exercise 3',
+    17
+  );
+}
+
+/**
  * Builds the exact Grade -> Subject -> Chapter -> Topic resume target for CGBSE Class 10 Polynomials Exercise 1.
  */
 export function getPolynomialsEx1ResumeTarget(): {

@@ -17,6 +17,7 @@ import {
   getRealLinearEqEx3Progress,
   getRealQuadraticEqEx1Progress,
   getRealQuadraticEqEx2Progress,
+  getRealQuadraticEqEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -104,6 +105,13 @@ export const ChaptersView: React.FC = () => {
     return getRealQuadraticEqEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const quadraticEqEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealQuadraticEqEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -186,6 +194,10 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c3' &&
             Boolean(quadraticEqEx2Progress?.hasStarted);
+          const showQuadraticEqEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c3' &&
+            Boolean(quadraticEqEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -256,6 +268,14 @@ export const ChaptersView: React.FC = () => {
                       {quadraticEqEx2Progress.isComplete
                         ? 'Ex 2 Complete'
                         : `Ex 2: ${quadraticEqEx2Progress.solvedCount}/${quadraticEqEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showQuadraticEqEx3Progress && quadraticEqEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {quadraticEqEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${quadraticEqEx3Progress.solvedCount}/${quadraticEqEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

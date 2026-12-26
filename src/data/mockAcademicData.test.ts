@@ -21,7 +21,10 @@ import {
   VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
   VERIFIED_LINEAR_EQ_EX3_QUESTIONS,
 } from './cgbseClass10MathLinearEqData';
-import { VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS } from './cgbseClass10MathQuadraticEqData';
+import {
+  VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
+} from './cgbseClass10MathQuadraticEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -751,4 +754,106 @@ test('All 10 verified Chapter 3 Exercise 1 (Identifying Quadratic Equations) que
       `Expected Ch. 3 Ex. 1 ${label} to reject ${wrongOpt}`
     );
   }
+});
+
+test('All 21 verified Chapter 3 Exercise 2 (Roots & Factorisation) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS.length, 21);
+
+  const byLabel = (label: string) =>
+    VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 3 Ex. 2 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 3 Ex. 2 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'dual-input') {
+      assert.equal(q.unorderedPair, true, `Expected Ch. 3 Ex. 2 Q${q.shortLabel} to be unorderedPair`);
+      // Direct order
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 3 Ex. 2 Q${q.shortLabel} direct order to validate`
+      );
+      // Reversed order
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldB.expected,
+          valueB: q.fieldA.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 3 Ex. 2 Q${q.shortLabel} reversed order to validate`
+      );
+    }
+  }
+
+  // Explicit unorderedPair checks requested: Q2(i) accepts 2 & 4 and 4 & 2, rejects 4 & 4
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(i)'), {
+      questionType: 'dual-input',
+      valueA: '2',
+      valueB: '4',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(i)'), {
+      questionType: 'dual-input',
+      valueA: '4',
+      valueB: '2',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(i)'), {
+      questionType: 'dual-input',
+      valueA: '4',
+      valueB: '4',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+
+  // Q4(x) accepts reversed fractions (-1/5 & 5) and equivalent unnormalized fraction (1/-5 & 5)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4(x)'), {
+      questionType: 'dual-input',
+      valueA: '-1/5',
+      valueB: '5',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('4(x)'), {
+      questionType: 'dual-input',
+      valueA: '1/-5',
+      valueB: '5',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+
+  // Q2(iii) repeated root accepts (7, 7) and gives partial credit for (7, 2)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(iii)'), {
+      questionType: 'dual-input',
+      valueA: '7',
+      valueB: '2',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
 });

@@ -120,6 +120,7 @@ export interface DualInputExerciseQuestion extends PolynomialQuestion {
   givenItems: GivenValueItem[];
   fieldA: DualInputFieldSpec;
   fieldB: DualInputFieldSpec;
+  unorderedPair?: boolean;
   formulaHeading: string;
   solutionWorking: string;
   steps: DivisionStep[];
@@ -796,7 +797,8 @@ export function evaluateExerciseQuestion(
           question.fieldA.unitSuffix,
           question.fieldB.unitSuffix,
           question.fieldA.mode,
-          question.fieldB.mode
+          question.fieldB.mode,
+          question.unorderedPair
         );
       }
       return { isCorrect: false, fieldACorrect: false, fieldBCorrect: false };

@@ -276,6 +276,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                 ? 'Graphical Solution'
                 : question.exerciseId.startsWith('cgbse-g10-math-c2-')
                 ? 'System of Linear Equations'
+                : question.unorderedPair
+                ? 'Roots of Quadratic Equation'
                 : QUESTION_TYPE_LABELS[question.questionType]
               : QUESTION_TYPE_LABELS[question.questionType]}
           </span>
@@ -806,6 +808,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                             ? 'Check the variables, signs, and equation format (LHS = RHS) below.'
                             : question.exerciseId.startsWith('cgbse-g10-math-c2-')
                             ? 'Check the substitution or elimination working below.'
+                            : question.unorderedPair
+                            ? 'Check the signs and factors in the working below.'
                             : 'Check the sign and ratio in the working below.'}
                         </li>
                       )}
@@ -816,6 +820,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                             ? 'Check the variables, signs, and equation format (LHS = RHS) below.'
                             : question.exerciseId.startsWith('cgbse-g10-math-c2-')
                             ? 'Check the substitution or elimination working below.'
+                            : question.unorderedPair
+                            ? 'Check the signs and factors in the working below.'
                             : 'Check the sign and ratio in the working below.'}
                         </li>
                       )}

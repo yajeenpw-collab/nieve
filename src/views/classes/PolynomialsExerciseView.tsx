@@ -162,6 +162,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Conditions for Solvability'
       : topic.id === 'cgbse-g10-math-c3-ex1'
       ? 'Identifying Quadratic Equations'
+      : topic.id === 'cgbse-g10-math-c3-ex2'
+      ? 'Roots & Factorisation'
       : null;
 
   const solvedCount = useMemo(() => {

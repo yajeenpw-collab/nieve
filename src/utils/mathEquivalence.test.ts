@@ -292,3 +292,53 @@ test('treats equivalent finite decimals and rational fractions as equal', () => 
     fieldBCorrect: true,
   });
 });
+
+test('supports order-insensitive dual-input pairs when unorderedPair is true', () => {
+  // Ordered mode (default) rejects swapped values
+  assert.deepEqual(evaluateDualInputAnswer('4', '2', '2', '4'), {
+    isCorrect: false,
+    fieldACorrect: false,
+    fieldBCorrect: false,
+  });
+
+  // Unordered mode accepts either order and equivalent fractions
+  assert.deepEqual(
+    evaluateDualInputAnswer('4', '2', '4', '2', undefined, undefined, 'numeric', 'numeric', true),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateDualInputAnswer('4', '2', '2', '4', undefined, undefined, 'numeric', 'numeric', true),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateDualInputAnswer(
+      '5',
+      '-1/5',
+      '1/-5',
+      '5/1',
+      undefined,
+      undefined,
+      'numeric',
+      'numeric',
+      true
+    ),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+
+  // Duplicate entry matching only one distinct expected root is rejected with partial credit
+  assert.deepEqual(
+    evaluateDualInputAnswer('4', '2', '4', '4', undefined, undefined, 'numeric', 'numeric', true),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+
+  // Repeated expected root accepts (7, 7) and gives partial credit for (7, 3)
+  assert.deepEqual(
+    evaluateDualInputAnswer('7', '7', '7', '7', undefined, undefined, 'numeric', 'numeric', true),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateDualInputAnswer('7', '7', '3', '7', undefined, undefined, 'numeric', 'numeric', true),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: true }
+  );
+});
+

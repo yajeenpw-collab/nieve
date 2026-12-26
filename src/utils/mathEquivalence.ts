@@ -584,8 +584,35 @@ export function evaluateDualInputAnswer(
   unitSuffixA?: string,
   unitSuffixB?: string,
   modeA: 'numeric' | 'equation' = 'numeric',
-  modeB: 'numeric' | 'equation' = 'numeric'
+  modeB: 'numeric' | 'equation' = 'numeric',
+  unorderedPair: boolean = false
 ): ExerciseEvaluationResult {
+  if (unorderedPair) {
+    const directA = areDualFieldValuesEqual(userA, expectedA, unitSuffixA, modeA);
+    const directB = areDualFieldValuesEqual(userB, expectedB, unitSuffixB, modeB);
+    if (directA && directB) {
+      return { isCorrect: true, fieldACorrect: true, fieldBCorrect: true };
+    }
+
+    const swappedA = areDualFieldValuesEqual(userA, expectedB, unitSuffixB, modeB);
+    const swappedB = areDualFieldValuesEqual(userB, expectedA, unitSuffixA, modeA);
+    if (swappedA && swappedB) {
+      return { isCorrect: true, fieldACorrect: true, fieldBCorrect: true };
+    }
+
+    const aMatchesAny = directA || swappedA;
+    const bMatchesAny = directB || swappedB;
+    if (aMatchesAny && bMatchesAny) {
+      // Both entered fields matched the same expected root (e.g. expected 4, 2; entered 4, 4)
+      return { isCorrect: false, fieldACorrect: true, fieldBCorrect: false };
+    }
+    return {
+      isCorrect: false,
+      fieldACorrect: aMatchesAny,
+      fieldBCorrect: bMatchesAny,
+    };
+  }
+
   const fieldACorrect = areDualFieldValuesEqual(userA, expectedA, unitSuffixA, modeA);
   const fieldBCorrect = areDualFieldValuesEqual(userB, expectedB, unitSuffixB, modeB);
   return {

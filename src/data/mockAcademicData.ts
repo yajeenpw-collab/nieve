@@ -308,6 +308,18 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c7': [
+    {
+      id: 'cgbse-g10-math-c7-ex1',
+      chapterId: 'cgbse-g10-math-c7',
+      name: 'Exercise 1: Linear & Non-Linear Graphs',
+      description:
+        'Comparing linear and non-linear graphs, plotting tables of values, slope, parabolas, and reading real-life graphs.',
+      order: 1,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -385,6 +397,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh4 = id === 'cgbse-g10-math-c4';
         const isMathCh5 = id === 'cgbse-g10-math-c5';
         const isMathCh6 = id === 'cgbse-g10-math-c6';
+        const isMathCh7 = id === 'cgbse-g10-math-c7';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -405,6 +418,8 @@ export const fetchChaptersBySubject = async (
             ? 'Ratios, work efficiency, shares, mixtures, proportion, and direct/inverse variation.'
             : isMathCh6
             ? 'Cartesian plane, distance formula, equidistant points, slope, and line equations.'
+            : isMathCh7
+            ? 'Linear and non-linear graphs, constant slope, parabolas, and reading real-life graphs.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

@@ -181,7 +181,7 @@ export const TopicsView: React.FC = () => {
           isExercisesMode ? (
             <div className="text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap">
               <strong className="font-semibold text-emerald-700">{readyCount}</strong> of{' '}
-              {topics.length} Exercises Ready
+              {topics.length} {topics.length === 1 ? 'Exercise' : 'Exercises'} Ready
             </div>
           ) : (
             <div className="text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap">

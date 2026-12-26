@@ -43,6 +43,7 @@ import {
   VERIFIED_COORD_GEOM_EX2_QUESTIONS,
   VERIFIED_COORD_GEOM_EX3_QUESTIONS,
 } from './cgbseClass10MathCoordGeomData';
+import { VERIFIED_GRAPHS_EX1_QUESTIONS } from './cgbseClass10MathGraphsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -99,16 +100,17 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy IDs preserved for live Chapters 2-6; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2-7; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
   assert.equal(run1[2].id, 'cgbse-g10-math-c3');
   assert.equal(run1[3].id, 'cgbse-g10-math-c4');
   assert.equal(run1[4].id, 'cgbse-g10-math-c5');
   assert.equal(run1[5].id, 'cgbse-g10-math-c6');
-  assert.notEqual(run1[6].id, 'cgbse-g10-math-c7');
+  assert.equal(run1[6].id, 'cgbse-g10-math-c7');
+  assert.notEqual(run1[7].id, 'cgbse-g10-math-c8');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Graph'),
-    run1[6].id
+    buildStableChapterId('cgbse-g10-math', 'Banking and Taxation'),
+    run1[7].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -1709,4 +1711,117 @@ test('All 36 verified Chapter 6 (Coordinate Geometry) questions evaluate accurat
       { isCorrect: true, answerCorrect: true }
     );
   }
+});
+
+test('All 12 verified Chapter 7 (Graphs) Exercise 1 questions evaluate accurately', () => {
+  assert.equal(VERIFIED_GRAPHS_EX1_QUESTIONS.length, 12);
+  assert.deepEqual(
+    VERIFIED_GRAPHS_EX1_QUESTIONS.map((q) => q.shortLabel),
+    ['1', '2', '3', '4', '5', '6(i)', '6(ii)', '7', '8', '9', '10(i)', '10(ii)']
+  );
+
+  for (const q of VERIFIED_GRAPHS_EX1_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 7 ${q.id} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 7 ${q.id} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 7 ${q.id} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 7 ${q.id} to validate`
+      );
+    }
+  }
+
+  const byLabel = (label: string) =>
+    VERIFIED_GRAPHS_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  // Q3: constant slope = 15 (accepts with or without unit suffix ₹/year)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3'), { questionType: 'expression', answer: '15' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3'), { questionType: 'expression', answer: '15 ₹/year' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3'), { questionType: 'expression', answer: '5' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Q4: confirms 4² = 16 (not 6)
+  const q4 = byLabel('4');
+  assert.equal(q4.questionType, 'mcq');
+  const q4CorrectText = q4.options.find((o) => o.id === q4.correctOptionId)?.text ?? '';
+  assert.ok(q4CorrectText.includes('(4, 16)'));
+  assert.ok(q4CorrectText.includes('(-4, 16)'));
+  assert.ok(q4CorrectText.includes('(0, 0)'));
+  assert.ok(!q4CorrectText.includes('(4, 6)'));
+
+  // Q6(ii): ordered dual-input accepting (32.5 or 65/2, 2), rejecting swapped
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('6(ii)'), {
+      questionType: 'dual-input',
+      valueA: '32.5',
+      valueB: '2',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('6(ii)'), {
+      questionType: 'dual-input',
+      valueA: '65/2',
+      valueB: '2',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('6(ii)'), {
+      questionType: 'dual-input',
+      valueA: '2',
+      valueB: '32.5',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+
+  // Q10(ii): ordered dual-input accepting (90, 60), rejecting swapped
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('10(ii)'), {
+      questionType: 'dual-input',
+      valueA: '90',
+      valueB: '60',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('10(ii)'), {
+      questionType: 'dual-input',
+      valueA: '60',
+      valueB: '90',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
 });

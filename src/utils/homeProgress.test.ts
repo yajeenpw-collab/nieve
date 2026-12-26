@@ -25,6 +25,7 @@ import {
   getRealCoordGeomEx1Progress,
   getRealCoordGeomEx2Progress,
   getRealCoordGeomEx3Progress,
+  getRealGraphsEx1Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -64,6 +65,10 @@ import {
   VERIFIED_COORD_GEOM_EX2_QUESTIONS,
   VERIFIED_COORD_GEOM_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathCoordGeomData';
+import {
+  GRAPHS_STORAGE_KEY_PREFIX,
+  VERIFIED_GRAPHS_EX1_QUESTIONS,
+} from '../data/cgbseClass10MathGraphsData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1101,6 +1106,62 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_coord_geom_questions_cgbse-g10-math-c6-ex3'
+      )
+    );
+  });
+
+  it('persists Chapter 7 Graphs Exercise 1 under its own key without affecting Ch. 6', () => {
+    assert.equal(getRealGraphsEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 6 Ex. 3 to ensure isolation
+    submitModuleExerciseAttempt(
+      COORD_GEOM_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c6-ex3',
+      VERIFIED_COORD_GEOM_EX3_QUESTIONS,
+      'cgbse-g10-math-c6-ex3-q3',
+      { questionType: 'dual-input', valueA: '13', valueB: '-8.6' }
+    );
+
+    const initial = getRealGraphsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 12);
+
+    submitModuleExerciseAttempt(
+      GRAPHS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c7-ex1',
+      VERIFIED_GRAPHS_EX1_QUESTIONS,
+      'cgbse-g10-math-c7-ex1-q3',
+      { questionType: 'expression', answer: '15' }
+    );
+    submitModuleExerciseAttempt(
+      GRAPHS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c7-ex1',
+      VERIFIED_GRAPHS_EX1_QUESTIONS,
+      'cgbse-g10-math-c7-ex1-q6-2',
+      { questionType: 'dual-input', valueA: '32.5', valueB: '2' }
+    );
+    submitModuleExerciseAttempt(
+      GRAPHS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c7-ex1',
+      VERIFIED_GRAPHS_EX1_QUESTIONS,
+      'cgbse-g10-math-c7-ex1-q10-2',
+      { questionType: 'dual-input', valueA: '90', valueB: '60' }
+    );
+
+    const ch6Ex3 = getRealCoordGeomEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch7Ex1 = getRealGraphsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch6Ex3 && ch7Ex1);
+    assert.equal(ch6Ex3.solvedCount, 1);
+    assert.equal(ch7Ex1.hasStarted, true);
+    assert.equal(ch7Ex1.solvedCount, 3);
+    assert.equal(ch7Ex1.attemptedCount, 3);
+    assert.equal(ch7Ex1.totalQuestions, 12);
+    assert.equal(ch7Ex1.isComplete, false);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_graphs_questions_cgbse-g10-math-c7-ex1'
       )
     );
   });

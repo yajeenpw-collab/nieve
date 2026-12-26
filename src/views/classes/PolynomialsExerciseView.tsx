@@ -192,6 +192,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Distance Formula & Equidistant Points'
       : topic.id === 'cgbse-g10-math-c6-ex3'
       ? 'Slope & Equation of a Straight Line'
+      : topic.id === 'cgbse-g10-math-c7-ex1'
+      ? 'Linear & Non-Linear Graphs'
       : null;
 
   const solvedCount = useMemo(() => {

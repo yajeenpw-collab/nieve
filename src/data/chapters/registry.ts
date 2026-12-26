@@ -43,6 +43,11 @@ const CHAPTER_MODULE_LOADERS: Record<string, ChapterLoaderEntry> = {
     mode: 'exercises',
     load: () => import('./cgbse-g10-math-c6'),
   },
+  'cgbse-g10-math-c7': {
+    board: 'cgbse',
+    mode: 'exercises',
+    load: () => import('./cgbse-g10-math-c7'),
+  },
   'cgbse-g10-hin-c1': {
     board: 'cgbse',
     mode: 'textbook-qa',

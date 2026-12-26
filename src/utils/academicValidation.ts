@@ -34,6 +34,7 @@ const LEGACY_CHAPTER_IDS: Record<string, string> = {
   'cgbse-g10-math::Polynomials': 'cgbse-g10-math-c1',
   'cgbse-g10-math::Linear Equation in two variables': 'cgbse-g10-math-c2',
   'cgbse-g10-math::Quadratic Equation in one variable': 'cgbse-g10-math-c3',
+  'cgbse-g10-math::Arithmetic Progression': 'cgbse-g10-math-c4',
   'cgbse-g10-hin::चंद्रगहना से लौटती बेर': 'cgbse-g10-hin-c1',
 };
 

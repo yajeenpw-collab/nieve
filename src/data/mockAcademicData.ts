@@ -214,6 +214,35 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c4': [
+    {
+      id: 'cgbse-g10-math-c4-ex1',
+      chapterId: 'cgbse-g10-math-c4',
+      name: 'Exercise 1: AP Basics & nth Term',
+      description: 'Identifying arithmetic progressions, first term, common difference, and nth term.',
+      order: 1,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c4-ex2',
+      chapterId: 'cgbse-g10-math-c4',
+      name: 'Exercise 2: Applications of nth Term',
+      description: 'Arithmetic mean, inserting terms, and word problems using the nth term formula.',
+      order: 2,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c4-ex3',
+      chapterId: 'cgbse-g10-math-c4',
+      name: 'Exercise 3: Sum of n Terms & Word Problems',
+      description: 'Finding the sum of the first n terms of an AP and related word problems.',
+      order: 3,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -288,6 +317,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh1 = id === 'cgbse-g10-math-c1';
         const isMathCh2 = id === 'cgbse-g10-math-c2';
         const isMathCh3 = id === 'cgbse-g10-math-c3';
+        const isMathCh4 = id === 'cgbse-g10-math-c4';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -302,6 +332,8 @@ export const fetchChaptersBySubject = async (
             ? 'Forming linear equations, graphical solutions, and algebraic methods.'
             : isMathCh3
             ? 'Identifying quadratic equations, roots, factorisation, and the quadratic formula.'
+            : isMathCh4
+            ? 'Identifying APs, common difference, nth term, and sum of n terms.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

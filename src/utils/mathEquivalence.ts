@@ -230,10 +230,17 @@ export function areAlgebraicExpressionsEqual(
   if (normUser.includes('/') || normExpected.includes('/')) {
     const expNum = parseNumericOrRational(expectedExpr, options?.unitSuffix);
     const userNum = parseNumericOrRational(userExpr, options?.unitSuffix);
-    if (expNum === null || userNum === null) {
+    if (expNum !== null && userNum !== null) {
+      return Math.abs(userNum - expNum) < 1e-9;
+    }
+    // Reject invalid zero-denominator numeric fractions even when strings match literally
+    if (/[+-]?\d+(?:\.\d+)?\/[+-]?0(?:\.0+)?(?![0-9.])/.test(normUser)) {
       return false;
     }
-    return Math.abs(userNum - expNum) < 1e-9;
+    if (/[a-z]/.test(normExpected)) {
+      return normUser === normExpected;
+    }
+    return false;
   }
 
   const directUserNum = parseNumericOrRational(userExpr, options?.unitSuffix);

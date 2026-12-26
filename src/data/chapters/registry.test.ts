@@ -95,6 +95,31 @@ test('lazy chapter registry loads CGBSE Class 10 Quadratic Equations (Ch. 3) mod
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c3-ex5']?.length, 19);
 });
 
+test('lazy chapter registry loads CGBSE Class 10 Arithmetic Progression (Ch. 4) module asynchronously', async () => {
+  clearChapterModuleCache();
+
+  assert.equal(hasChapterModule('cgbse-g10-math-c4', 'cgbse'), true);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c4', 'cgbse'), 'exercises');
+
+  const mod = await loadChapterModule('cgbse-g10-math-c4', 'cgbse');
+  assert.ok(mod);
+  assert.equal(mod.mode, 'exercises');
+  assert.equal(mod.chapterId, 'cgbse-g10-math-c4');
+  assert.equal(mod.storageKeyPrefix, 'nieve_cgbse_g10_math_arithmetic_prog_questions_');
+  assert.equal(mod.exercises.length, 3);
+  assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c4-ex1');
+  assert.equal(mod.exercises[0].isReady, true);
+  assert.equal(mod.exercises[0].questionCount, 11);
+  assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c4-ex2');
+  assert.equal(mod.exercises[1].isReady, false);
+  assert.equal(mod.exercises[1].questionCount, 0);
+  assert.equal(mod.exercises[2].id, 'cgbse-g10-math-c4-ex3');
+  assert.equal(mod.exercises[2].isReady, false);
+  assert.equal(mod.exercises[2].questionCount, 0);
+  assert.equal(mod.exercises.filter((ex) => ex.isReady).length, 1);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c4-ex1']?.length, 11);
+});
+
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {
   clearChapterModuleCache();
 
@@ -117,14 +142,17 @@ test('lazy chapter registry strictly isolates CBSE from CGBSE modules and return
   assert.equal(hasChapterModule('cgbse-g10-math-c1', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-math-c2', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-math-c3', 'cbse'), false);
+  assert.equal(hasChapterModule('cgbse-g10-math-c4', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-hin-c1', 'cbse'), false);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c1', 'cbse'), null);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c2', 'cbse'), null);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c3', 'cbse'), null);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c4', 'cbse'), null);
 
   assert.equal(await loadChapterModule('cgbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-c2', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-c3', 'cbse'), null);
+  assert.equal(await loadChapterModule('cgbse-g10-math-c4', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-hin-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-nonexistent', 'cgbse'), null);

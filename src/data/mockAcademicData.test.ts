@@ -28,6 +28,7 @@ import {
   VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
 } from './cgbseClass10MathQuadraticEqData';
+import { VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS } from './cgbseClass10MathArithmeticProgData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -84,13 +85,14 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy IDs preserved for live Chapters 2 and 3; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2, 3, and 4; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
   assert.equal(run1[2].id, 'cgbse-g10-math-c3');
-  assert.notEqual(run1[3].id, 'cgbse-g10-math-c4');
+  assert.equal(run1[3].id, 'cgbse-g10-math-c4');
+  assert.notEqual(run1[4].id, 'cgbse-g10-math-c5');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Arithmetic Progression'),
-    run1[3].id
+    buildStableChapterId('cgbse-g10-math', 'Ratio and Proportion'),
+    run1[4].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -1131,5 +1133,67 @@ test('All 19 verified Chapter 3 Exercise 5 (Sum, Product & Forming Equations) qu
       valueB: '3/2',
     }),
     { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+});
+
+test('All 11 verified Chapter 4 Exercise 1 (AP Basics & nth Term) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.length, 11);
+
+  const byLabel = (label: string) =>
+    VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 4 Ex. 1 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 4 Ex. 1 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 4 Ex. 1 Q${q.shortLabel} (${q.expectedAnswer}) to validate`
+      );
+    }
+  }
+
+  // Q2: mathematically exact answer is (b) and (d); sequence (e) has non-constant differences (2½, 2, 2½)
+  assert.equal(
+    evaluateExerciseQuestion(byLabel('2'), { questionType: 'mcq', selectedOptionId: 'opt-a' })
+      .isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byLabel('2'), { questionType: 'mcq', selectedOptionId: 'opt-b' })
+      .isCorrect,
+    false
+  );
+
+  // Q5: equivalent algebraic forms for nth term of 1/9, 4/9, 7/9, ...
+  for (const equiv of ['(3n - 2)/9', '(-2 + 3n)/9', 'n/3 - 2/9', '3n/9 - 2/9']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('5'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true },
+      `Expected Ch. 4 Ex. 1 Q5 to accept ${equiv}`
+    );
+  }
+
+  // Q6: commutative term order for 1000 - 50m
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('6'), {
+      questionType: 'expression',
+      answer: '-50m + 1000',
+    }),
+    { isCorrect: true, answerCorrect: true }
   );
 });

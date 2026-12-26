@@ -16,6 +16,7 @@ import {
   getRealQuadraticEqEx3Progress,
   getRealQuadraticEqEx4Progress,
   getRealQuadraticEqEx5Progress,
+  getRealArithmeticProgEx1Progress,
   hasLiveSubjectContent,
 } from './homeProgress';
 import {
@@ -36,6 +37,10 @@ import {
   VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
 } from '../data/cgbseClass10MathQuadraticEqData';
+import {
+  ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+  VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+} from '../data/cgbseClass10MathArithmeticProgData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -724,6 +729,56 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_quadratic_eq_questions_cgbse-g10-math-c3-ex5'
+      )
+    );
+  });
+
+  it('persists Chapter 4 Arithmetic Progression Exercise 1 progress under its own key without affecting Ch. 1-3', () => {
+    assert.equal(getRealArithmeticProgEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitDivisionAttempt('cgbse-g10-math-c1-ex1', 'cgbse-g10-math-c1-ex1-q1', 'x - 2', '3');
+    submitModuleExerciseAttempt(
+      QUADRATIC_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c3-ex5',
+      VERIFIED_QUADRATIC_EQ_EX5_QUESTIONS,
+      'cgbse-g10-math-c3-ex5-q2-2',
+      { questionType: 'expression', answer: 'x^2 + 16x + 55 = 0' }
+    );
+
+    const initial = getRealArithmeticProgEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(initial);
+    assert.equal(initial.hasStarted, false);
+    assert.equal(initial.solvedCount, 0);
+    assert.equal(initial.totalQuestions, 11);
+
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex1',
+      VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+      'cgbse-g10-math-c4-ex1-q2',
+      { questionType: 'mcq', selectedOptionId: 'opt-a' }
+    );
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex1',
+      VERIFIED_ARITHMETIC_PROG_EX1_QUESTIONS,
+      'cgbse-g10-math-c4-ex1-q7',
+      { questionType: 'expression', answer: '31' }
+    );
+
+    const ch1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch3Ex5After = getRealQuadraticEqEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch4Ex1After = getRealArithmeticProgEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch1After && ch3Ex5After && ch4Ex1After);
+    assert.equal(ch1After.solvedCount, 1);
+    assert.equal(ch3Ex5After.solvedCount, 1);
+    assert.equal(ch4Ex1After.hasStarted, true);
+    assert.equal(ch4Ex1After.solvedCount, 2);
+    assert.equal(ch4Ex1After.totalQuestions, 11);
+    assert.equal(ch4Ex1After.attemptedCount, 2);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex1'
       )
     );
   });

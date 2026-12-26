@@ -170,6 +170,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Discriminant & Quadratic Formula'
       : topic.id === 'cgbse-g10-math-c3-ex5'
       ? 'Sum, Product & Forming Equations'
+      : topic.id === 'cgbse-g10-math-c4-ex1'
+      ? 'AP Basics & nth Term'
       : null;
 
   const solvedCount = useMemo(() => {

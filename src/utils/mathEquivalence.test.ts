@@ -264,9 +264,16 @@ test('treats equivalent finite decimals and rational fractions as equal', () => 
   assert.equal(areAlgebraicExpressionsEqual('.2', '1/5'), true);
   assert.equal(areAlgebraicExpressionsEqual('43.80', '43.8'), true);
   assert.equal(areAlgebraicExpressionsEqual('43.8', '43.80'), true);
+  assert.equal(areAlgebraicExpressionsEqual('219/5', '43.8'), true);
+  assert.equal(areAlgebraicExpressionsEqual('₹43.80', '43.8', { unitSuffix: '₹' }), true);
+  assert.equal(areAlgebraicExpressionsEqual('43.80 ₹', '43.8', { unitSuffix: '₹' }), true);
   assert.equal(areAlgebraicExpressionsEqual('1.2', '11/10'), false);
 
-  assert.deepEqual(evaluateExpressionAnswer('43.8', '43.80'), {
+  assert.deepEqual(evaluateExpressionAnswer('43.8', '43.80', '₹'), {
+    isCorrect: true,
+    answerCorrect: true,
+  });
+  assert.deepEqual(evaluateExpressionAnswer('43.8', '219/5', '₹'), {
     isCorrect: true,
     answerCorrect: true,
   });

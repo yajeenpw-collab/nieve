@@ -339,7 +339,9 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
           {useCompactGrid ? (
             <div
               className={
-                questions.length > 12
+                questions.length > 18
+                  ? 'grid grid-cols-4 sm:grid-cols-7 md:grid-cols-10 gap-1.5'
+                  : questions.length > 12
                   ? 'grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-1.5'
                   : questions.length === 10
                   ? 'grid grid-cols-5 sm:grid-cols-10 gap-1.5'

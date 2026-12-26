@@ -314,7 +314,7 @@ describe('homeProgress utilities', () => {
     assert.ok(initial);
     assert.equal(initial.hasStarted, false);
     assert.equal(initial.solvedCount, 0);
-    assert.equal(initial.totalQuestions, 18);
+    assert.equal(initial.totalQuestions, 28);
 
     submitModuleExerciseAttempt(
       LINEAR_EQ_STORAGE_KEY_PREFIX,
@@ -330,6 +330,13 @@ describe('homeProgress utilities', () => {
       'cgbse-g10-math-c2-ex2-q4-3',
       { questionType: 'dual-input', valueA: '11/10', valueB: '1/5' }
     );
+    submitModuleExerciseAttempt(
+      LINEAR_EQ_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c2-ex2',
+      VERIFIED_LINEAR_EQ_EX2_QUESTIONS,
+      'cgbse-g10-math-c2-ex2-q5',
+      { questionType: 'expression', answer: '43.80' }
+    );
 
     const ch1After = getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
     const ex1After = getRealLinearEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
@@ -339,9 +346,9 @@ describe('homeProgress utilities', () => {
     assert.equal(ex1After.solvedCount, 1);
     assert.equal(ex1After.totalQuestions, 9);
     assert.equal(ex2After.hasStarted, true);
-    assert.equal(ex2After.solvedCount, 2);
-    assert.equal(ex2After.totalQuestions, 18);
-    assert.equal(ex2After.attemptedCount, 2);
+    assert.equal(ex2After.solvedCount, 3);
+    assert.equal(ex2After.totalQuestions, 28);
+    assert.equal(ex2After.attemptedCount, 3);
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_linear_eq_questions_cgbse-g10-math-c2-ex2'

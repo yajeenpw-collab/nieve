@@ -202,7 +202,7 @@ export function getRealLinearEqEx2Progress(
     myClass,
     'cgbse-g10-math-c2-ex2',
     'Exercise 2',
-    18
+    28
   );
 }
 

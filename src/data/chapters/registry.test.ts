@@ -50,11 +50,11 @@ test('lazy chapter registry loads CGBSE Class 10 Linear Equations (Ch. 2) module
   assert.equal(mod.exercises[0].questionCount, 9);
   assert.equal(mod.exercises[1].id, 'cgbse-g10-math-c2-ex2');
   assert.equal(mod.exercises[1].isReady, true);
-  assert.equal(mod.exercises[1].questionCount, 18);
+  assert.equal(mod.exercises[1].questionCount, 28);
   assert.equal(mod.exercises[2].isReady, false);
   assert.equal(mod.exercises[2].questionCount, 0);
   assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex1']?.length, 9);
-  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex2']?.length, 18);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex2']?.length, 28);
 });
 
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {

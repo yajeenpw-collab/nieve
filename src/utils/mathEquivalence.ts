@@ -25,10 +25,13 @@ export function normalizeAlgebraicExpression(expr: string, unitSuffix?: string):
   let s = expr.trim();
 
   // Optionally strip a trailing unit suffix (e.g., "3x + 2 m" -> "3x + 2", "14x units" -> "14x")
+  // or a leading/trailing currency symbol (e.g., "₹43.80" -> "43.80")
   if (unitSuffix) {
     const escapedUnit = unitSuffix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const unitPattern =
-      unitSuffix.toLowerCase() === 'units'
+      unitSuffix === '₹'
+        ? /(?:^₹\s*|\s*₹$)/g
+        : unitSuffix.toLowerCase() === 'units'
         ? /\s+units?$/i
         : new RegExp(`\\s+${escapedUnit}$`, 'i');
     s = s.replace(unitPattern, '').trim();

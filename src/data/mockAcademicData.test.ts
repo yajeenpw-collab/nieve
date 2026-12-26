@@ -500,8 +500,8 @@ test('All 9 verified Chapter 2 Exercise 1 (Linear Equations) questions evaluate 
   );
 });
 
-test('All 18 verified Chapter 2 Exercise 2 Part 1 questions evaluate accurately', () => {
-  assert.equal(VERIFIED_LINEAR_EQ_EX2_QUESTIONS.length, 18);
+test('All 28 verified Chapter 2 Exercise 2 questions evaluate accurately', () => {
+  assert.equal(VERIFIED_LINEAR_EQ_EX2_QUESTIONS.length, 28);
 
   const byLabel = (label: string) =>
     VERIFIED_LINEAR_EQ_EX2_QUESTIONS.find((q) => q.shortLabel === label)!;
@@ -522,6 +522,12 @@ test('All 18 verified Chapter 2 Exercise 2 Part 1 questions evaluate accurately'
           `Expected Ch. 2 Ex. 2 Q${q.shortLabel} wrong option ${optId} to be rejected`
         );
       }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 2 Ex. 2 Q${q.shortLabel} to validate`
+      );
     } else if (q.questionType === 'dual-input') {
       assert.deepEqual(
         evaluateExerciseQuestion(q, {
@@ -565,6 +571,54 @@ test('All 18 verified Chapter 2 Exercise 2 Part 1 questions evaluate accurately'
       questionType: 'dual-input',
       valueA: '0',
       valueB: '0',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+
+  // Q5 decimal/fraction/currency equivalence: 43.8 == 43.80 == 219/5
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('5'), { questionType: 'expression', answer: '43.80' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('5'), { questionType: 'expression', answer: '219/5' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('5'), { questionType: 'expression', answer: '₹43.80' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('5'), { questionType: 'expression', answer: '43.5' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Partial-credit feedback checks on Q6-Q14 word problems
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('7'), { questionType: 'dual-input', valueA: '69', valueB: '26' }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('11'), {
+      questionType: 'dual-input',
+      valueA: '50 years',
+      valueB: '20 years',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('12'), {
+      questionType: 'dual-input',
+      valueA: '40',
+      valueB: '35',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('14'), {
+      questionType: 'dual-input',
+      valueA: '40 units',
+      valueB: '30 units',
     }),
     { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
   );

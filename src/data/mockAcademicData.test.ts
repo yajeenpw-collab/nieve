@@ -25,6 +25,7 @@ import {
   VERIFIED_QUADRATIC_EQ_EX1_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX2_QUESTIONS,
   VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS,
+  VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS,
 } from './cgbseClass10MathQuadraticEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
@@ -940,6 +941,99 @@ test('All 17 verified Chapter 3 Exercise 3 (Completing the Square & Word Problem
   );
   assert.deepEqual(
     evaluateExerciseQuestion(byLabel('11'), { questionType: 'expression', answer: '16' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+});
+
+test('All 25 verified Chapter 3 Exercise 4 (Discriminant & Quadratic Formula) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS.length, 25);
+
+  const byLabel = (label: string) =>
+    VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 3 Ex. 4 Q${q.shortLabel} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 3 Ex. 4 Q${q.shortLabel} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 3 Ex. 4 Q${q.shortLabel} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.equal(q.unorderedPair, true, `Expected Ch. 3 Ex. 4 Q${q.shortLabel} to be unorderedPair`);
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 3 Ex. 4 Q${q.shortLabel} direct order to validate`
+      );
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldB.expected,
+          valueB: q.fieldA.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 3 Ex. 4 Q${q.shortLabel} reversed order to validate`
+      );
+    }
+  }
+
+  // Q1(iii): exact discriminant is 32 (rejects 26)
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(iii)'), { questionType: 'expression', answer: '32' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(iii)'), { questionType: 'expression', answer: '26' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Q1(v): equivalent forms of (p + q)^2
+  for (const equiv of ['(p + q)^2', '(p + q)²', '(q + p)^2', 'p^2 + 2pq + q^2', 'p^2 + q^2 + 2pq']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byLabel('1(v)'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true },
+      `Expected Ch. 3 Ex. 4 Q1(v) to accept ${equiv}`
+    );
+  }
+
+  // Q2(v): exact nature of roots is No real roots / imaginary (D = -88/45 < 0)
+  assert.equal(
+    evaluateExerciseQuestion(byLabel('2(v)'), { questionType: 'mcq', selectedOptionId: 'opt-a' })
+      .isCorrect,
+    true
+  );
+  assert.equal(
+    evaluateExerciseQuestion(byLabel('2(v)'), { questionType: 'mcq', selectedOptionId: 'opt-c' })
+      .isCorrect,
+    false
+  );
+
+  // Q3(i): fraction 25/2 and decimal 12.5
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3(i)'), { questionType: 'expression', answer: '25/2' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('3(i)'), { questionType: 'expression', answer: '12.5' }),
     { isCorrect: true, answerCorrect: true }
   );
 });

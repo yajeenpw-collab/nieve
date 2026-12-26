@@ -94,6 +94,7 @@ export interface ExpressionExerciseQuestion extends PolynomialQuestion {
   answerLabel: string;
   answerPlaceholder: string;
   expectedAnswer: string;
+  alternateExpectedAnswers?: string[];
   unitSuffix?: string;
   matchMode?: 'algebraic' | 'factored' | 'factor-list';
   inputHint?: string;
@@ -767,12 +768,27 @@ export function evaluateExerciseQuestion(
 
     case 'expression':
       if (attempt.questionType === 'expression') {
-        return evaluateExpressionAnswer(
+        const primary = evaluateExpressionAnswer(
           question.expectedAnswer,
           attempt.answer,
           question.unitSuffix,
           question.matchMode
         );
+        if (primary.isCorrect || !question.alternateExpectedAnswers?.length) {
+          return primary;
+        }
+        for (const alt of question.alternateExpectedAnswers) {
+          const altResult = evaluateExpressionAnswer(
+            alt,
+            attempt.answer,
+            question.unitSuffix,
+            question.matchMode
+          );
+          if (altResult.isCorrect) {
+            return altResult;
+          }
+        }
+        return primary;
       }
       return { isCorrect: false, answerCorrect: false };
 

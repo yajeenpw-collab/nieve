@@ -1393,4 +1393,710 @@ export const VERIFIED_QUADRATIC_EQ_EX3_QUESTIONS: InteractiveExerciseQuestion[] 
   },
 ];
 
+/**
+ * Verified CGBSE Class 10 Mathematics Chapter 3 Exercise 4 Textbook Questions (25 questions)
+ * Topic: Discriminant & Quadratic Formula
+ * Note: Q1(iii) uses mathematically exact D = 32 (8 - (-24));
+ *       Q2(v) uses mathematically exact D = -88/45 < 0 (No real roots / imaginary).
+ */
+export const VERIFIED_QUADRATIC_EQ_EX4_QUESTIONS: InteractiveExerciseQuestion[] = [
+  // Q1(i)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q1-1',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 1,
+    questionNumber: 1,
+    shortLabel: '1(i)',
+    questionType: 'expression',
+    questionText: 'Find the discriminant D = b² - 4ac of the quadratic equation: x² - 4x + 2 = 0',
+    givenItems: [
+      { label: 'Equation', value: 'x² - 4x + 2 = 0', tone: 'blue' },
+      { label: 'Coefficients', value: 'a = 1, b = -4, c = 2', tone: 'indigo' },
+    ],
+    answerLabel: 'Discriminant (D)',
+    answerPlaceholder: 'Enter discriminant value',
+    expectedAnswer: '8',
+    formulaHeading: 'Discriminant Formula: D = b² - 4ac',
+    solutionWorking: [
+      'Compare x² - 4x + 2 = 0 with ax² + bx + c = 0:',
+      'a = 1, b = -4, c = 2',
+      'D = b² - 4ac = (-4)² - 4(1)(2) = 16 - 8 = 8',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Identify coefficients: a = 1, b = -4, c = 2' },
+      { stepNumber: 2, calculation: 'Substitute in D = b² - 4ac = (-4)² - 4(1)(2)' },
+      { stepNumber: 3, calculation: 'Simplify: 16 - 8 = 8' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(ii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q1-2',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 1,
+    questionNumber: 2,
+    shortLabel: '1(ii)',
+    questionType: 'expression',
+    questionText:
+      'Find the discriminant D = b² - 4ac of the quadratic equation: (x - 1)(2x - 1) = 0',
+    givenItems: [{ label: 'Equation', value: '(x - 1)(2x - 1) = 0', tone: 'blue' }],
+    answerLabel: 'Discriminant (D)',
+    answerPlaceholder: 'Enter discriminant value',
+    expectedAnswer: '1',
+    formulaHeading: 'Discriminant Formula: D = b² - 4ac',
+    solutionWorking: [
+      'Expand (x - 1)(2x - 1) = 0:',
+      '2x² - 3x + 1 = 0',
+      'a = 2, b = -3, c = 1',
+      'D = (-3)² - 4(2)(1) = 9 - 8 = 1',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Expand: 2x² - 3x + 1 = 0' },
+      { stepNumber: 2, calculation: 'Coefficients: a = 2, b = -3, c = 1' },
+      { stepNumber: 3, calculation: 'D = (-3)² - 4(2)(1) = 9 - 8 = 1' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(iii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q1-3',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 1,
+    questionNumber: 3,
+    shortLabel: '1(iii)',
+    questionType: 'expression',
+    questionText:
+      'Find the discriminant D = b² - 4ac of the quadratic equation: √3x² + 2√2x - 2√3 = 0',
+    givenItems: [
+      { label: 'Equation', value: '√3x² + 2√2x - 2√3 = 0', tone: 'blue' },
+      { label: 'Coefficients', value: 'a = √3, b = 2√2, c = -2√3', tone: 'indigo' },
+    ],
+    answerLabel: 'Discriminant (D)',
+    answerPlaceholder: 'Enter discriminant value',
+    expectedAnswer: '32',
+    formulaHeading: 'Discriminant Formula: D = b² - 4ac',
+    solutionWorking: [
+      'a = √3, b = 2√2, c = -2√3',
+      'D = b² - 4ac',
+      '  = (2√2)² - 4(√3)(-2√3)',
+      '  = 8 + 8(3)',
+      '  = 8 + 24 = 32',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'b² = (2√2)² = 4 × 2 = 8' },
+      { stepNumber: 2, calculation: '-4ac = -4(√3)(-2√3) = 8 × 3 = 24' },
+      { stepNumber: 3, calculation: 'D = 8 + 24 = 32' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(iv)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q1-4',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 1,
+    questionNumber: 4,
+    shortLabel: '1(iv)',
+    questionType: 'expression',
+    questionText: 'Find the discriminant D = b² - 4ac of the quadratic equation: x² - 4x + a = 0',
+    givenItems: [
+      { label: 'Equation', value: 'x² - 4x + a = 0', tone: 'blue' },
+      { label: 'Coefficients', value: 'A = 1, B = -4, C = a', tone: 'indigo' },
+    ],
+    answerLabel: 'Discriminant (D)',
+    answerPlaceholder: 'Enter expression in a',
+    expectedAnswer: '16 - 4a',
+    formulaHeading: 'Discriminant Formula: D = B² - 4AC',
+    solutionWorking: [
+      'Compare x² - 4x + a = 0 with Ax² + Bx + C = 0:',
+      'A = 1, B = -4, C = a',
+      'D = (-4)² - 4(1)(a) = 16 - 4a',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Identify A = 1, B = -4, C = a' },
+      { stepNumber: 2, calculation: 'D = (-4)² - 4(1)(a) = 16 - 4a' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q1(v)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q1-5',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 1,
+    questionNumber: 5,
+    shortLabel: '1(v)',
+    questionType: 'expression',
+    questionText:
+      'Find the discriminant D = b² - 4ac of the quadratic equation: x² + px + qx = 0 (i.e., x² + (p + q)x = 0)',
+    givenItems: [
+      { label: 'Equation', value: 'x² + (p + q)x + 0 = 0', tone: 'blue' },
+      { label: 'Coefficients', value: 'a = 1, b = p + q, c = 0', tone: 'indigo' },
+    ],
+    answerLabel: 'Discriminant (D)',
+    answerPlaceholder: 'Enter expression in p and q',
+    expectedAnswer: '(p + q)^2',
+    alternateExpectedAnswers: ['(q + p)^2', 'p^2 + 2pq + q^2'],
+    inputHint: 'Accepts (p + q)^2, (p + q)², or expanded form p^2 + 2pq + q^2',
+    formulaHeading: 'Discriminant Formula: D = b² - 4ac',
+    solutionWorking: [
+      'Rewrite x² + px + qx = 0 as x² + (p + q)x + 0 = 0:',
+      'a = 1, b = p + q, c = 0',
+      'D = (p + q)² - 4(1)(0) = (p + q)²',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Group x terms: x² + (p + q)x + 0 = 0' },
+      { stepNumber: 2, calculation: 'a = 1, b = p + q, c = 0' },
+      { stepNumber: 3, calculation: 'D = (p + q)² - 0 = (p + q)²' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2(i)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q2-1',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 2,
+    questionNumber: 6,
+    shortLabel: '2(i)',
+    questionType: 'mcq',
+    questionText: 'Determine the nature of roots of the quadratic equation: x² - 4x + 4 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'Real and equal roots (D = 0)' },
+      { id: 'opt-b', label: 'B', text: 'Distinct real roots (D > 0)' },
+      { id: 'opt-c', label: 'C', text: 'No real roots / imaginary (D < 0)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = (-4)² - 4(1)(4) = 16 - 16 = 0, so the roots are real and equal.',
+    steps: [
+      { stepNumber: 1, calculation: 'a = 1, b = -4, c = 4' },
+      { stepNumber: 2, calculation: 'D = (-4)² - 4(1)(4) = 0' },
+      { stepNumber: 3, calculation: 'D = 0 ⇒ Real and equal roots' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2(ii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q2-2',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 2,
+    questionNumber: 7,
+    shortLabel: '2(ii)',
+    questionType: 'mcq',
+    questionText: 'Determine the nature of roots of the quadratic equation: 2x² + 2x + 2 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'No real roots / imaginary (D < 0)' },
+      { id: 'opt-b', label: 'B', text: 'Real and equal roots (D = 0)' },
+      { id: 'opt-c', label: 'C', text: 'Distinct real roots (D > 0)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = (2)² - 4(2)(2) = 4 - 16 = -12 < 0, so there are no real (imaginary) roots.',
+    steps: [
+      { stepNumber: 1, calculation: 'a = 2, b = 2, c = 2' },
+      { stepNumber: 2, calculation: 'D = 4 - 16 = -12 < 0' },
+      { stepNumber: 3, calculation: 'D < 0 ⇒ No real roots (imaginary)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2(iii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q2-3',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 2,
+    questionNumber: 8,
+    shortLabel: '2(iii)',
+    questionType: 'mcq',
+    questionText: 'Determine the nature of roots of the quadratic equation: 3x² - 2√6x + 2 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'Real and equal roots (D = 0)' },
+      { id: 'opt-b', label: 'B', text: 'Distinct real roots (D > 0)' },
+      { id: 'opt-c', label: 'C', text: 'No real roots / imaginary (D < 0)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = (-2√6)² - 4(3)(2) = 24 - 24 = 0, so the roots are real and equal.',
+    steps: [
+      { stepNumber: 1, calculation: 'a = 3, b = -2√6, c = 2' },
+      { stepNumber: 2, calculation: 'D = (-2√6)² - 4(3)(2) = 24 - 24 = 0' },
+      { stepNumber: 3, calculation: 'D = 0 ⇒ Real and equal roots' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2(iv)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q2-4',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 2,
+    questionNumber: 9,
+    shortLabel: '2(iv)',
+    questionType: 'mcq',
+    questionText: 'Determine the nature of roots of the quadratic equation: x² + 2√5x - 1 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'Distinct real roots (D > 0)' },
+      { id: 'opt-b', label: 'B', text: 'Real and equal roots (D = 0)' },
+      { id: 'opt-c', label: 'C', text: 'No real roots / imaginary (D < 0)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = (2√5)² - 4(1)(-1) = 20 + 4 = 24 > 0, so the roots are real and distinct.',
+    steps: [
+      { stepNumber: 1, calculation: 'a = 1, b = 2√5, c = -1' },
+      { stepNumber: 2, calculation: 'D = 20 + 4 = 24 > 0' },
+      { stepNumber: 3, calculation: 'D > 0 ⇒ Distinct real roots' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q2(v)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q2-5',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 2,
+    questionNumber: 10,
+    shortLabel: '2(v)',
+    questionType: 'mcq',
+    questionText:
+      'Determine the nature of roots of the quadratic equation: (3/5)x² - (2/3)x + 1 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: 'No real roots / imaginary (D < 0)' },
+      { id: 'opt-b', label: 'B', text: 'Real and equal roots (D = 0)' },
+      { id: 'opt-c', label: 'C', text: 'Distinct real roots (D > 0)' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'a = 3/5, b = -2/3, c = 1. D = (-2/3)² - 4(3/5)(1) = 4/9 - 12/5 = (20 - 108)/45 = -88/45 < 0, so there are no real (imaginary) roots.',
+    steps: [
+      { stepNumber: 1, calculation: 'a = 3/5, b = -2/3, c = 1' },
+      { stepNumber: 2, calculation: 'D = 4/9 - 12/5 = (20 - 108)/45 = -88/45 < 0' },
+      { stepNumber: 3, calculation: 'D < 0 ⇒ No real roots (imaginary)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(i)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q3-1',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 3,
+    questionNumber: 11,
+    shortLabel: '3(i)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the quadratic equation has real and equal roots (D = 0): 2x² - 10x + k = 0',
+    givenItems: [
+      { label: 'Equation', value: '2x² - 10x + k = 0', tone: 'blue' },
+      { label: 'Condition', value: 'D = 0', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '25/2',
+    inputHint: 'Accepts fraction (25/2) or decimal (12.5)',
+    formulaHeading: 'Condition for Equal Roots: D = 0',
+    solutionWorking: [
+      'a = 2, b = -10, c = k',
+      'For real and equal roots, D = b² - 4ac = 0:',
+      '(-10)² - 4(2)(k) = 0',
+      '⇒ 100 - 8k = 0',
+      '⇒ k = 100/8 = 25/2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Set D = 0: (-10)² - 4(2)(k) = 0' },
+      { stepNumber: 2, calculation: 'Simplify: 100 - 8k = 0 ⇒ k = 25/2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(ii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q3-2',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 3,
+    questionNumber: 12,
+    shortLabel: '3(ii)',
+    questionType: 'mcq',
+    questionText:
+      'Find the values of k for which the quadratic equation has real and equal roots (D = 0): kx² - 5x + k = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '±5/2' },
+      { id: 'opt-b', label: 'B', text: '±2/5' },
+      { id: 'opt-c', label: 'C', text: '5/2 only' },
+      { id: 'opt-d', label: 'D', text: '±5' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = (-5)² - 4(k)(k) = 25 - 4k² = 0 ⇒ k² = 25/4 ⇒ k = ±5/2.',
+    steps: [
+      { stepNumber: 1, calculation: 'Set D = 0: 25 - 4k² = 0' },
+      { stepNumber: 2, calculation: 'Solve: k² = 25/4 ⇒ k = ±5/2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(iii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q3-3',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 3,
+    questionNumber: 13,
+    shortLabel: '3(iii)',
+    questionType: 'mcq',
+    questionText:
+      'Find the values of k for which the quadratic equation has real and equal roots (D = 0): 2x² + kx + 9/8 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '±3' },
+      { id: 'opt-b', label: 'B', text: '±9' },
+      { id: 'opt-c', label: 'C', text: '±3/2' },
+      { id: 'opt-d', label: 'D', text: '3 only' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = k² - 4(2)(9/8) = k² - 9 = 0 ⇒ k² = 9 ⇒ k = ±3.',
+    steps: [
+      { stepNumber: 1, calculation: 'Set D = 0: k² - 4(2)(9/8) = 0' },
+      { stepNumber: 2, calculation: 'Simplify: k² - 9 = 0 ⇒ k = ±3' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(iv)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q3-4',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 3,
+    questionNumber: 14,
+    shortLabel: '3(iv)',
+    questionType: 'mcq',
+    questionText:
+      'Find the values of k for which the quadratic equation has real and equal roots (D = 0): 9x² - kx + 16 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '±24' },
+      { id: 'opt-b', label: 'B', text: '±12' },
+      { id: 'opt-c', label: 'C', text: '24 only' },
+      { id: 'opt-d', label: 'D', text: '±16' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'D = (-k)² - 4(9)(16) = k² - 576 = 0 ⇒ k² = 576 ⇒ k = ±24.',
+    steps: [
+      { stepNumber: 1, calculation: 'Set D = 0: k² - 4(9)(16) = 0' },
+      { stepNumber: 2, calculation: 'Simplify: k² = 576 ⇒ k = ±24' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q3(v)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q3-5',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 3,
+    questionNumber: 15,
+    shortLabel: '3(v)',
+    questionType: 'expression',
+    questionText:
+      'Find the value of k for which the quadratic equation has real and equal roots (D = 0): kx² + 4x + 1 = 0',
+    givenItems: [
+      { label: 'Equation', value: 'kx² + 4x + 1 = 0', tone: 'blue' },
+      { label: 'Condition', value: 'D = 0', tone: 'indigo' },
+    ],
+    answerLabel: 'Value of k',
+    answerPlaceholder: 'Enter value of k',
+    expectedAnswer: '4',
+    formulaHeading: 'Condition for Equal Roots: D = 0',
+    solutionWorking: [
+      'a = k, b = 4, c = 1',
+      'For real and equal roots, D = 0:',
+      '(4)² - 4(k)(1) = 0',
+      '⇒ 16 - 4k = 0',
+      '⇒ k = 4',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Set D = 0: 16 - 4k = 0' },
+      { stepNumber: 2, calculation: 'Solve: k = 4' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(i)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-1',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 4,
+    questionNumber: 16,
+    shortLabel: '4(i)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 9x² + 7x - 2 = 0',
+    givenItems: [{ label: 'Equation', value: '9x² + 7x - 2 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '2/9' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-1' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'a = 9, b = 7, c = -2',
+      'D = 7² - 4(9)(-2) = 49 + 72 = 121',
+      'x = (-7 ± √121) / (2 × 9) = (-7 ± 11) / 18',
+      '⇒ x = 4/18 = 2/9  or  x = -18/18 = -1',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'D = 49 + 72 = 121 (√D = 11)' },
+      { stepNumber: 2, calculation: 'x = (-7 ± 11) / 18' },
+      { stepNumber: 3, calculation: 'Roots: 2/9 and -1' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(ii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-2',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 4,
+    questionNumber: 17,
+    shortLabel: '4(ii)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 6x² + x - 2 = 0',
+    givenItems: [{ label: 'Equation', value: '6x² + x - 2 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '1/2' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-2/3' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'a = 6, b = 1, c = -2',
+      'D = 1² - 4(6)(-2) = 1 + 48 = 49',
+      'x = (-1 ± √49) / (2 × 6) = (-1 ± 7) / 12',
+      '⇒ x = 6/12 = 1/2  or  x = -8/12 = -2/3',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'D = 1 + 48 = 49 (√D = 7)' },
+      { stepNumber: 2, calculation: 'x = (-1 ± 7) / 12' },
+      { stepNumber: 3, calculation: 'Roots: 1/2 and -2/3' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(iii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-3',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 4,
+    questionNumber: 18,
+    shortLabel: '4(iii)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 6x² + 7x - 10 = 0',
+    givenItems: [{ label: 'Equation', value: '6x² + 7x - 10 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '5/6' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-2' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'a = 6, b = 7, c = -10',
+      'D = 7² - 4(6)(-10) = 49 + 240 = 289',
+      'x = (-7 ± √289) / (2 × 6) = (-7 ± 17) / 12',
+      '⇒ x = 10/12 = 5/6  or  x = -24/12 = -2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'D = 49 + 240 = 289 (√D = 17)' },
+      { stepNumber: 2, calculation: 'x = (-7 ± 17) / 12' },
+      { stepNumber: 3, calculation: 'Roots: 5/6 and -2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(iv)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-4',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 4,
+    questionNumber: 19,
+    shortLabel: '4(iv)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 2x² - 9x + 7 = 0',
+    givenItems: [{ label: 'Equation', value: '2x² - 9x + 7 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '7/2' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '1' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'a = 2, b = -9, c = 7',
+      'D = (-9)² - 4(2)(7) = 81 - 56 = 25',
+      'x = (9 ± √25) / (2 × 2) = (9 ± 5) / 4',
+      '⇒ x = 14/4 = 7/2  or  x = 4/4 = 1',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'D = 81 - 56 = 25 (√D = 5)' },
+      { stepNumber: 2, calculation: 'x = (9 ± 5) / 4' },
+      { stepNumber: 3, calculation: 'Roots: 7/2 and 1' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(v)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-5',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 4,
+    questionNumber: 20,
+    shortLabel: '4(v)',
+    questionType: 'mcq',
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): x² - 7x - 5 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '(7 + √69)/2, (7 - √69)/2' },
+      { id: 'opt-b', label: 'B', text: '(-7 + √69)/2, (-7 - √69)/2' },
+      { id: 'opt-c', label: 'C', text: '(7 + √29)/2, (7 - √29)/2' },
+      { id: 'opt-d', label: 'D', text: '(7 + √69)/4, (7 - √69)/4' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation: 'a = 1, b = -7, c = -5. D = 49 + 20 = 69. x = (7 ± √69)/2.',
+    steps: [
+      { stepNumber: 1, calculation: 'D = (-7)² - 4(1)(-5) = 49 + 20 = 69' },
+      { stepNumber: 2, calculation: 'x = (7 ± √69) / 2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(vi)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-6',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 5,
+    questionNumber: 21,
+    shortLabel: '4(vi)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 4 - 11x = 3x²',
+    givenItems: [{ label: 'Equation', value: '4 - 11x = 3x²', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '1/3' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-4' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'Rewrite in standard form: 3x² + 11x - 4 = 0',
+      'a = 3, b = 11, c = -4',
+      'D = 11² - 4(3)(-4) = 121 + 48 = 169',
+      'x = (-11 ± 13) / 6',
+      '⇒ x = 2/6 = 1/3  or  x = -24/6 = -4',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'Standard form: 3x² + 11x - 4 = 0' },
+      { stepNumber: 2, calculation: 'D = 121 + 48 = 169 (√D = 13)' },
+      { stepNumber: 3, calculation: 'x = (-11 ± 13) / 6 ⇒ 1/3, -4' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(vii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-7',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 5,
+    questionNumber: 22,
+    shortLabel: '4(vii)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 9x² - 4 = 0',
+    givenItems: [{ label: 'Equation', value: '9x² - 4 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '2/3' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-2/3' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'a = 9, b = 0, c = -4',
+      'D = 0² - 4(9)(-4) = 144',
+      'x = (0 ± 12) / 18 = ±2/3',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'D = 0 - 4(9)(-4) = 144 (√D = 12)' },
+      { stepNumber: 2, calculation: 'x = ±12 / 18 ⇒ 2/3, -2/3' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(viii)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-8',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 5,
+    questionNumber: 23,
+    shortLabel: '4(viii)',
+    questionType: 'mcq',
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): √3x² - 10x - 8√3 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '4√3, -2√3/3' },
+      { id: 'opt-b', label: 'B', text: '-4√3, 2√3/3' },
+      { id: 'opt-c', label: 'C', text: '2√3, -4√3/3' },
+      { id: 'opt-d', label: 'D', text: '4√3, 2√3/3' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'a = √3, b = -10, c = -8√3. D = 100 + 4(√3)(8√3) = 100 + 96 = 196. x = (10 ± 14)/(2√3) ⇒ 24/(2√3) = 4√3 or -4/(2√3) = -2√3/3.',
+    steps: [
+      { stepNumber: 1, calculation: 'D = (-10)² - 4(√3)(-8√3) = 100 + 96 = 196 (√D = 14)' },
+      { stepNumber: 2, calculation: 'x = (10 ± 14) / (2√3)' },
+      { stepNumber: 3, calculation: 'Roots: 12/√3 = 4√3 and -2/√3 = -2√3/3' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(ix)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-9',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 5,
+    questionNumber: 24,
+    shortLabel: '4(ix)',
+    questionType: 'dual-input',
+    unorderedPair: true,
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 2x² + x - 6 = 0',
+    givenItems: [{ label: 'Equation', value: '2x² + x - 6 = 0', tone: 'blue' }],
+    fieldA: { label: 'Root 1', placeholder: 'Enter first root', expected: '3/2' },
+    fieldB: { label: 'Root 2', placeholder: 'Enter second root', expected: '-2' },
+    formulaHeading: 'Quadratic Formula',
+    solutionWorking: [
+      'a = 2, b = 1, c = -6',
+      'D = 1² - 4(2)(-6) = 1 + 48 = 49',
+      'x = (-1 ± 7) / 4',
+      '⇒ x = 6/4 = 3/2  or  x = -8/4 = -2',
+    ].join('\n'),
+    steps: [
+      { stepNumber: 1, calculation: 'D = 1 + 48 = 49 (√D = 7)' },
+      { stepNumber: 2, calculation: 'x = (-1 ± 7) / 4' },
+      { stepNumber: 3, calculation: 'Roots: 3/2 and -2' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+  // Q4(x)
+  {
+    id: 'cgbse-g10-math-c3-ex4-q4-10',
+    exerciseId: 'cgbse-g10-math-c3-ex4',
+    batchNumber: 5,
+    questionNumber: 25,
+    shortLabel: '4(x)',
+    questionType: 'mcq',
+    questionText:
+      'Solve using the quadratic formula x = (-b ± √(b² - 4ac)) / (2a): 2x² - 2√6x + 3 = 0',
+    options: [
+      { id: 'opt-a', label: 'A', text: '√6/2 (repeated real root)' },
+      { id: 'opt-b', label: 'B', text: '-√6/2 (repeated real root)' },
+      { id: 'opt-c', label: 'C', text: '√6, √6/2' },
+      { id: 'opt-d', label: 'D', text: 'No real roots' },
+    ],
+    correctOptionId: 'opt-a',
+    explanation:
+      'a = 2, b = -2√6, c = 3. D = (-2√6)² - 4(2)(3) = 24 - 24 = 0. So x = 2√6 / 4 = √6/2 (repeated real root).',
+    steps: [
+      { stepNumber: 1, calculation: 'D = 24 - 24 = 0' },
+      { stepNumber: 2, calculation: 'x = 2√6 / (2 × 2) = √6/2 (repeated real root)' },
+    ],
+    completed: false,
+    createdAt: '2026-12-26T00:00:00.000Z',
+  },
+];
+
+
 

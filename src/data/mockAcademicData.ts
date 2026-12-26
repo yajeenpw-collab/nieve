@@ -138,6 +138,35 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c2': [
+    {
+      id: 'cgbse-g10-math-c2-ex1',
+      chapterId: 'cgbse-g10-math-c2',
+      name: 'Exercise 1',
+      description: 'Forming pairs of linear equations and solving graphically.',
+      order: 1,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c2-ex2',
+      chapterId: 'cgbse-g10-math-c2',
+      name: 'Exercise 2',
+      description: 'Algebraic methods of solving linear equations and word problems.',
+      order: 2,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c2-ex3',
+      chapterId: 'cgbse-g10-math-c2',
+      name: 'Exercise 3',
+      description: 'Conditions for solvability: unique, infinite, and no solution.',
+      order: 3,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -210,6 +239,7 @@ export const fetchChaptersBySubject = async (
         const id = buildStableChapterId(subjectId, name);
         const isHinCh1 = id === 'cgbse-g10-hin-c1';
         const isMathCh1 = id === 'cgbse-g10-math-c1';
+        const isMathCh2 = id === 'cgbse-g10-math-c2';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -220,6 +250,8 @@ export const fetchChaptersBySubject = async (
             ? 'कवि: केदारनाथ अग्रवाल'
             : isMathCh1
             ? 'Polynomials concept modules and 4 chapter exercises.'
+            : isMathCh2
+            ? 'Forming linear equations, graphical solutions, and algebraic methods.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

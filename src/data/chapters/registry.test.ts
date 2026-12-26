@@ -33,6 +33,26 @@ test('lazy chapter registry loads CGBSE Class 10 Polynomials module asynchronous
   assert.strictEqual(first, second);
 });
 
+test('lazy chapter registry loads CGBSE Class 10 Linear Equations (Ch. 2) module asynchronously', async () => {
+  clearChapterModuleCache();
+
+  assert.equal(hasChapterModule('cgbse-g10-math-c2', 'cgbse'), true);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c2', 'cgbse'), 'exercises');
+
+  const mod = await loadChapterModule('cgbse-g10-math-c2', 'cgbse');
+  assert.ok(mod);
+  assert.equal(mod.mode, 'exercises');
+  assert.equal(mod.chapterId, 'cgbse-g10-math-c2');
+  assert.equal(mod.storageKeyPrefix, 'nieve_cgbse_g10_math_linear_eq_questions_');
+  assert.equal(mod.exercises.length, 3);
+  assert.equal(mod.exercises[0].id, 'cgbse-g10-math-c2-ex1');
+  assert.equal(mod.exercises[0].isReady, true);
+  assert.equal(mod.exercises[0].questionCount, 9);
+  assert.equal(mod.exercises[1].isReady, false);
+  assert.equal(mod.exercises[2].isReady, false);
+  assert.equal(mod.verifiedQuestionsByExerciseId['cgbse-g10-math-c2-ex1']?.length, 9);
+});
+
 test('lazy chapter registry loads CGBSE Class 10 Hindi Chapter 1 textbook-qa module', async () => {
   clearChapterModuleCache();
 
@@ -53,10 +73,13 @@ test('lazy chapter registry strictly isolates CBSE from CGBSE modules and return
 
   assert.deepEqual(getRegisteredChapterIds('cbse'), []);
   assert.equal(hasChapterModule('cgbse-g10-math-c1', 'cbse'), false);
+  assert.equal(hasChapterModule('cgbse-g10-math-c2', 'cbse'), false);
   assert.equal(hasChapterModule('cgbse-g10-hin-c1', 'cbse'), false);
   assert.equal(getChapterStudyMode('cgbse-g10-math-c1', 'cbse'), null);
+  assert.equal(getChapterStudyMode('cgbse-g10-math-c2', 'cbse'), null);
 
   assert.equal(await loadChapterModule('cgbse-g10-math-c1', 'cbse'), null);
+  assert.equal(await loadChapterModule('cgbse-g10-math-c2', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-hin-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cbse-g10-math-c1', 'cbse'), null);
   assert.equal(await loadChapterModule('cgbse-g10-math-nonexistent', 'cgbse'), null);

@@ -18,6 +18,15 @@ import {
   hideExerciseSolution,
 } from '../../data/cgbseClass10MathPolynomialsData';
 import { ExerciseAttemptInput } from '../../utils/mathEquivalence';
+import { loadChapterModule } from '../../data/chapters/registry';
+import { ExercisesChapterModule } from '../../data/chapters/types';
+import {
+  getModuleExerciseQuestions,
+  submitModuleExerciseAttempt,
+  resetModuleExerciseAttempt,
+  revealModuleExerciseSolution,
+  hideModuleExerciseSolution,
+} from '../../utils/exerciseStorage';
 import { StudyHeaderStrip } from './StudyHeaderStrip';
 import { ExerciseQuestionRenderer } from './ExerciseQuestionRenderer';
 import { Card } from '../../components/ui/Card';
@@ -30,6 +39,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Circle,
+  Loader2,
 } from 'lucide-react';
 
 interface PolynomialsExerciseViewProps {
@@ -44,14 +54,77 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
   const { setSelectedTopic } = useClassesState();
   const { board } = useUserPreferences();
 
+  const isPolynomialsChapter = chapter.id === 'cgbse-g10-math-c1';
+
+  const [exerciseModule, setExerciseModule] = useState<ExercisesChapterModule | null>(null);
+  const [moduleLoading, setModuleLoading] = useState<boolean>(!isPolynomialsChapter);
   const [questions, setQuestions] = useState<InteractiveExerciseQuestion[]>([]);
   const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(0);
 
   useEffect(() => {
-    const loaded = getPolynomialsQuestions(topic.id) as InteractiveExerciseQuestion[];
-    setQuestions(loaded);
-    setActiveQuestionIndex(0);
-  }, [topic.id]);
+    if (isPolynomialsChapter) {
+      setExerciseModule(null);
+      setModuleLoading(false);
+      const loaded = getPolynomialsQuestions(topic.id) as InteractiveExerciseQuestion[];
+      setQuestions(loaded);
+      setActiveQuestionIndex(0);
+      return;
+    }
+
+    let active = true;
+    const loadModuleAndQuestions = async () => {
+      setModuleLoading(true);
+      try {
+        const mod = await loadChapterModule(chapter.id, board);
+        if (!active) return;
+        if (mod && mod.mode === 'exercises') {
+          setExerciseModule(mod);
+          const baseQuestions = mod.verifiedQuestionsByExerciseId[topic.id] ?? [];
+          const loaded = mod.storageKeyPrefix
+            ? getModuleExerciseQuestions(mod.storageKeyPrefix, topic.id, baseQuestions)
+            : baseQuestions;
+          setQuestions(loaded);
+        } else {
+          setExerciseModule(null);
+          setQuestions([]);
+        }
+      } catch (err) {
+        console.error('Failed to load exercise module', err);
+        if (active) {
+          setExerciseModule(null);
+          setQuestions([]);
+        }
+      } finally {
+        if (active) {
+          setModuleLoading(false);
+          setActiveQuestionIndex(0);
+        }
+      }
+    };
+    loadModuleAndQuestions();
+    return () => {
+      active = false;
+    };
+  }, [chapter.id, board, topic.id, isPolynomialsChapter]);
+
+  const exercisesList = useMemo(() => {
+    if (isPolynomialsChapter) {
+      return POLYNOMIALS_EXERCISES.map((ex) => ({
+        id: ex.id,
+        exerciseNumber: ex.exerciseNumber,
+        title: ex.title,
+        description: ex.description,
+        questionCount: getPolynomialsQuestions(ex.id).length,
+      }));
+    }
+    return (exerciseModule?.exercises ?? []).map((ex) => ({
+      id: ex.id,
+      exerciseNumber: ex.exerciseNumber,
+      title: ex.title,
+      description: ex.description,
+      questionCount: ex.questionCount,
+    }));
+  }, [isPolynomialsChapter, exerciseModule]);
 
   const isInteractiveReady = isExerciseContentReady(topic.id, board) && questions.length > 0;
 
@@ -62,14 +135,15 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
 
   const exerciseInfo = useMemo(() => {
     return (
-      POLYNOMIALS_EXERCISES.find((e) => e.id === topic.id) || {
+      exercisesList.find((e) => e.id === topic.id) || {
         id: topic.id,
         exerciseNumber: topic.order,
         title: topic.name,
         description: topic.description,
+        questionCount: questions.length,
       }
     );
-  }, [topic]);
+  }, [exercisesList, topic, questions.length]);
 
   const headerSubtitle =
     topic.id === 'cgbse-g10-math-c1-ex1'
@@ -80,6 +154,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Factorisation'
       : topic.id === 'cgbse-g10-math-c1-ex4'
       ? 'Zeros & Coefficients'
+      : topic.id === 'cgbse-g10-math-c2-ex1'
+      ? 'Forming Equations & Graphical Solutions'
       : null;
 
   const solvedCount = useMemo(() => {
@@ -92,29 +168,80 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
 
   const handleSubmitAttempt = (attempt: ExerciseAttemptInput) => {
     if (!activeQuestion) return;
-    const updated = submitExerciseAttempt(topic.id, activeQuestion.id, attempt);
-    setQuestions(updated);
+    if (isPolynomialsChapter) {
+      setQuestions(submitExerciseAttempt(topic.id, activeQuestion.id, attempt));
+      return;
+    }
+    if (exerciseModule?.storageKeyPrefix) {
+      const baseQuestions = exerciseModule.verifiedQuestionsByExerciseId[topic.id] ?? [];
+      setQuestions(
+        submitModuleExerciseAttempt(
+          exerciseModule.storageKeyPrefix,
+          topic.id,
+          baseQuestions,
+          activeQuestion.id,
+          attempt
+        )
+      );
+    }
   };
 
   const handleResetAttempt = () => {
     if (!activeQuestion) return;
-    const updated = resetExerciseAttempt(topic.id, activeQuestion.id);
-    setQuestions(updated);
+    if (isPolynomialsChapter) {
+      setQuestions(resetExerciseAttempt(topic.id, activeQuestion.id));
+      return;
+    }
+    if (exerciseModule?.storageKeyPrefix) {
+      const baseQuestions = exerciseModule.verifiedQuestionsByExerciseId[topic.id] ?? [];
+      setQuestions(
+        resetModuleExerciseAttempt(
+          exerciseModule.storageKeyPrefix,
+          topic.id,
+          baseQuestions,
+          activeQuestion.id
+        )
+      );
+    }
   };
 
   const handleToggleSolution = () => {
     if (!activeQuestion) return;
-    if (activeQuestion.solutionRevealed && !activeQuestion.isSubmitted) {
-      setQuestions(hideExerciseSolution(topic.id, activeQuestion.id));
-    } else {
-      setQuestions(revealExerciseSolution(topic.id, activeQuestion.id));
+    if (isPolynomialsChapter) {
+      if (activeQuestion.solutionRevealed && !activeQuestion.isSubmitted) {
+        setQuestions(hideExerciseSolution(topic.id, activeQuestion.id));
+      } else {
+        setQuestions(revealExerciseSolution(topic.id, activeQuestion.id));
+      }
+      return;
+    }
+    if (exerciseModule?.storageKeyPrefix) {
+      const baseQuestions = exerciseModule.verifiedQuestionsByExerciseId[topic.id] ?? [];
+      if (activeQuestion.solutionRevealed && !activeQuestion.isSubmitted) {
+        setQuestions(
+          hideModuleExerciseSolution(
+            exerciseModule.storageKeyPrefix,
+            topic.id,
+            baseQuestions,
+            activeQuestion.id
+          )
+        );
+      } else {
+        setQuestions(
+          revealModuleExerciseSolution(
+            exerciseModule.storageKeyPrefix,
+            topic.id,
+            baseQuestions,
+            activeQuestion.id
+          )
+        );
+      }
     }
   };
 
-  const handleSwitchExercise = (ex: (typeof POLYNOMIALS_EXERCISES)[0]) => {
+  const handleSwitchExercise = (ex: (typeof exercisesList)[0]) => {
     if (!isExerciseContentReady(ex.id, board)) return;
-    const exQuestions = getPolynomialsQuestions(ex.id);
-    if (exQuestions.length === 0) return;
+    if (ex.questionCount === 0) return;
 
     setSelectedTopic({
       id: ex.id,
@@ -159,9 +286,9 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         className="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full"
         aria-label="Chapter exercises"
       >
-        {POLYNOMIALS_EXERCISES.map((ex) => {
+        {exercisesList.map((ex) => {
           const isActive = ex.id === topic.id;
-          const exQuestionCount = getPolynomialsQuestions(ex.id).length;
+          const exQuestionCount = ex.questionCount;
           const isReady = isExerciseContentReady(ex.id, board) && exQuestionCount > 0;
 
           if (!isReady) {
@@ -201,7 +328,11 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
         })}
       </div>
 
-      {isInteractiveReady && activeQuestion ? (
+      {moduleLoading ? (
+        <div className="flex justify-center items-center py-16">
+          <Loader2 className="w-7 h-7 animate-spin text-blue-600" />
+        </div>
+      ) : isInteractiveReady && activeQuestion ? (
         <div className="space-y-3.5 min-w-0 max-w-full">
           {useCompactGrid ? (
             <div
@@ -210,6 +341,8 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
                   ? 'grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-1.5'
                   : questions.length === 10
                   ? 'grid grid-cols-5 sm:grid-cols-10 gap-1.5'
+                  : questions.length === 9
+                  ? 'grid grid-cols-5 sm:grid-cols-9 gap-1.5'
                   : 'grid grid-cols-6 sm:grid-cols-12 gap-1.5'
               }
               role="tablist"
@@ -352,9 +485,9 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ) : (
         <EmptyState
           title={`${exerciseInfo.title} is coming soon`}
-          description="Questions and worked solutions for this exercise are being prepared. Return to Polynomials Overview to study available exercises."
+          description="Questions and worked solutions for this exercise are being prepared. Return to Chapter Overview to study available exercises."
           icon={<Calculator className="w-6 h-6 text-blue-600" />}
-          actionLabel="Back to Polynomials"
+          actionLabel={`Back to ${chapter.name}`}
           onAction={() => setSelectedTopic(null)}
         />
       )}

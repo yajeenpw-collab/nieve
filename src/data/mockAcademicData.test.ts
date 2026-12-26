@@ -16,6 +16,7 @@ import {
   VERIFIED_EXERCISE_3_QUESTIONS,
   VERIFIED_EXERCISE_4_QUESTIONS,
 } from './cgbseClass10MathPolynomialsData';
+import { VERIFIED_LINEAR_EQ_EX1_QUESTIONS } from './cgbseClass10MathLinearEqData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -72,8 +73,9 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Other chapters are stable and not positional (-c2, -c3)
-  assert.notEqual(run1[1].id, 'cgbse-g10-math-c2');
+  // Legacy ID preserved for live Chapter 2 module; unbuilt chapters remain order-independent
+  assert.equal(run1[1].id, 'cgbse-g10-math-c2');
+  assert.notEqual(run1[2].id, 'cgbse-g10-math-c3');
   assert.equal(
     buildStableChapterId('cgbse-g10-math', 'Quadratic Equation in one variable'),
     run1[2].id
@@ -418,5 +420,79 @@ test('All 10 verified Exercise 4 questions evaluate accurately via evaluateExerc
   assert.deepEqual(
     evaluateExerciseQuestion(byLabel('2(i)'), { questionType: 'dual-input', valueA: '10', valueB: '24' }),
     { isCorrect: false, fieldACorrect: false, fieldBCorrect: true }
+  );
+});
+
+test('All 9 verified Chapter 2 Exercise 1 (Linear Equations) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_LINEAR_EQ_EX1_QUESTIONS.length, 9);
+
+  const byLabel = (label: string) =>
+    VERIFIED_LINEAR_EQ_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  for (const q of VERIFIED_LINEAR_EQ_EX1_QUESTIONS) {
+    if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 2 Ex. 1 Q${q.shortLabel} to validate`
+      );
+    } else if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId }).isCorrect,
+        true,
+        `Expected Ch. 2 Ex. 1 Q${q.shortLabel} correct option to validate`
+      );
+      for (const wrongId of ['opt-b', 'opt-c', 'opt-d']) {
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: wrongId }).isCorrect,
+          false,
+          `Expected Ch. 2 Ex. 1 Q${q.shortLabel} option ${wrongId} to be rejected`
+        );
+      }
+    }
+  }
+
+  // Equation rearrangement & partial-correct checks
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(i)'), {
+      questionType: 'dual-input',
+      valueA: '6y + 3x = 3,900',
+      valueB: 'x + 2y - 1300 = 0',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(ii)'), {
+      questionType: 'dual-input',
+      valueA: 'y + x = 16',
+      valueB: 'x + y = 8',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('1(v)'), {
+      questionType: 'dual-input',
+      valueA: 'x + y = 90',
+      valueB: '2x - y = 0',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+
+  // Graph questions carry coordinate graphData and evaluate numeric intersections
+  assert.ok(byLabel('2(a)').graphData);
+  assert.ok(byLabel('2(b)').graphData);
+  assert.ok(byLabel('2(c)').graphData);
+  assert.ok(byLabel('2(d)').graphData);
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(a)'), { questionType: 'dual-input', valueA: '2', valueB: '3' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byLabel('2(d)'), { questionType: 'dual-input', valueA: '-1', valueB: '2' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
   );
 });

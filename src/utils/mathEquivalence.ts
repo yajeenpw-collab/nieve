@@ -486,11 +486,74 @@ export function evaluateExpressionAnswer(
   };
 }
 
+/**
+ * Compares two linear equations of the form `LHS = RHS` by normalizing `(LHS - RHS)`
+ * using multivariate polynomial equivalence, allowing equivalent rearrangements
+ * (e.g., `x + y = 16` == `y + x = 16` == `x + y - 16 = 0`; `y = 2x` == `2x = y` == `2x - y = 0`).
+ * Preserves coefficient scaling so `3x + 6y = 3900` stays distinct from `x + 2y = 1300`.
+ */
+export function areLinearEquationsEqual(userExpr: string, expectedExpr: string): boolean {
+  if (!userExpr || !expectedExpr) return false;
+
+  const sanitizeEquation = (raw: string): [string, string] | null => {
+    // Strip thousands commas inside numbers (e.g., "3,900" -> "3900")
+    const cleaned = raw.trim().replace(/(\d),(?=\d{3}\b)/g, '$1');
+    const parts = cleaned.split('=');
+    if (parts.length !== 2) return null;
+    const lhs = parts[0].trim();
+    const rhs = parts[1].trim();
+    if (!lhs || !rhs) return null;
+    return [lhs, rhs];
+  };
+
+  const userSides = sanitizeEquation(userExpr);
+  const expSides = sanitizeEquation(expectedExpr);
+  if (!userSides || !expSides) return false;
+
+  const buildDiffMap = (lhs: string, rhs: string): Map<string, number> | null => {
+    const lhsMap = parseMultivariatePolynomial(lhs);
+    const rhsMap = parseMultivariatePolynomial(rhs);
+    if (!lhsMap || !rhsMap) return null;
+
+    const diff = new Map<string, number>();
+    for (const [k, v] of Array.from(lhsMap.entries())) {
+      diff.set(k, (diff.get(k) || 0) + v);
+    }
+    for (const [k, v] of Array.from(rhsMap.entries())) {
+      diff.set(k, (diff.get(k) || 0) - v);
+    }
+    for (const [k, v] of Array.from(diff.entries())) {
+      if (Math.abs(v) < 1e-9) diff.delete(k);
+    }
+    return diff;
+  };
+
+  const userDiff = buildDiffMap(userSides[0], userSides[1]);
+  const expDiff = buildDiffMap(expSides[0], expSides[1]);
+  if (!userDiff || !expDiff || expDiff.size === 0 || userDiff.size !== expDiff.size) {
+    return false;
+  }
+
+  let matchesPositive = true;
+  let matchesNegative = true;
+  for (const [key, expVal] of Array.from(expDiff.entries())) {
+    const userVal = userDiff.get(key) || 0;
+    if (Math.abs(userVal - expVal) > 1e-9) matchesPositive = false;
+    if (Math.abs(userVal + expVal) > 1e-9) matchesNegative = false;
+  }
+
+  return matchesPositive || matchesNegative;
+}
+
 function areDualFieldValuesEqual(
   userVal: string,
   expectedVal: string,
-  unitSuffix?: string
+  unitSuffix?: string,
+  mode: 'numeric' | 'equation' = 'numeric'
 ): boolean {
+  if (mode === 'equation') {
+    return areLinearEquationsEqual(userVal, expectedVal);
+  }
   const userNum = parseNumericOrRational(userVal, unitSuffix);
   const expNum = parseNumericOrRational(expectedVal, unitSuffix);
   if (userNum !== null && expNum !== null) {
@@ -508,10 +571,12 @@ export function evaluateDualInputAnswer(
   userA: string,
   userB: string,
   unitSuffixA?: string,
-  unitSuffixB?: string
+  unitSuffixB?: string,
+  modeA: 'numeric' | 'equation' = 'numeric',
+  modeB: 'numeric' | 'equation' = 'numeric'
 ): ExerciseEvaluationResult {
-  const fieldACorrect = areDualFieldValuesEqual(userA, expectedA, unitSuffixA);
-  const fieldBCorrect = areDualFieldValuesEqual(userB, expectedB, unitSuffixB);
+  const fieldACorrect = areDualFieldValuesEqual(userA, expectedA, unitSuffixA, modeA);
+  const fieldBCorrect = areDualFieldValuesEqual(userB, expectedB, unitSuffixB, modeB);
   return {
     isCorrect: fieldACorrect && fieldBCorrect,
     fieldACorrect,

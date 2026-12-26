@@ -9,6 +9,7 @@ import {
 } from '../../data/cgbseClass10MathPolynomialsData';
 import { loadChapterModule } from '../../data/chapters/registry';
 import { ExercisesChapterModule } from '../../data/chapters/types';
+import { getModuleExerciseQuestions } from '../../utils/exerciseStorage';
 import { StudyHeaderStrip } from './StudyHeaderStrip';
 import { Badge } from '../../components/ui/Badge';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -149,7 +150,13 @@ export const TopicsView: React.FC = () => {
       return { isReady: true, questionCount: 0, solvedCount: 0, hasStarted: false };
     }
     const moduleMeta = exerciseModule?.exercises.find((e) => e.id === topic.id);
-    const liveQuestions = getPolynomialsQuestions(topic.id) as InteractiveExerciseQuestion[];
+    const liveQuestions: InteractiveExerciseQuestion[] = exerciseModule?.storageKeyPrefix
+      ? getModuleExerciseQuestions(
+          exerciseModule.storageKeyPrefix,
+          topic.id,
+          exerciseModule.verifiedQuestionsByExerciseId[topic.id] ?? []
+        )
+      : (getPolynomialsQuestions(topic.id) as InteractiveExerciseQuestion[]);
     const questionCount = moduleMeta ? moduleMeta.questionCount : liveQuestions.length;
     const isReady = questionCount > 0;
     const solvedCount = isReady

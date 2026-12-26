@@ -24,6 +24,7 @@ export interface ChapterExerciseSummary extends PolynomialExerciseInfo {
 
 export interface ExercisesChapterModule extends ChapterModuleBase {
   mode: 'exercises';
+  storageKeyPrefix?: string;
   exercises: ChapterExerciseSummary[];
   verifiedQuestionsByExerciseId: Record<string, InteractiveExerciseQuestion[]>;
 }

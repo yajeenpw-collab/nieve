@@ -22,7 +22,6 @@ const ClassesContent: React.FC = () => {
     selectedTopic,
   } = useClassesState();
 
-  const isPolynomialsChapter = selectedChapter?.id === 'cgbse-g10-math-c1';
   const chapterStudyMode = selectedChapter
     ? getChapterStudyMode(selectedChapter.id, board)
     : null;
@@ -75,7 +74,7 @@ const ClassesContent: React.FC = () => {
           )
         )}
         {selectedTopic && (
-          isPolynomialsChapter && selectedChapter ? (
+          chapterStudyMode === 'exercises' && selectedChapter ? (
             <PolynomialsExerciseView topic={selectedTopic} chapter={selectedChapter} />
           ) : (
             <LessonView />

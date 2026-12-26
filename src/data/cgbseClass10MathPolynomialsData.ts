@@ -21,6 +21,29 @@ export interface DivisionStep {
   explanation?: string;
 }
 
+export interface GraphPoint {
+  x: number;
+  y: number;
+  label?: string;
+}
+
+export interface GraphLine {
+  id: string;
+  label: string;
+  color: 'blue' | 'indigo' | 'emerald' | 'rose';
+  points: GraphPoint[];
+  dashed?: boolean;
+}
+
+export interface CoordinateGraphData {
+  title?: string;
+  xRange: [number, number];
+  yRange: [number, number];
+  lines: GraphLine[];
+  intersection?: GraphPoint;
+  note?: string;
+}
+
 export interface PolynomialQuestion {
   id: string;
   exerciseId: string;
@@ -29,6 +52,7 @@ export interface PolynomialQuestion {
   shortLabel?: string;
   questionText: string;
   notes?: string;
+  graphData?: CoordinateGraphData;
   completed: boolean;
   createdAt: string;
   // Shared student interaction state
@@ -88,6 +112,7 @@ export interface DualInputFieldSpec {
   expected: string;
   unitSuffix?: string;
   hint?: string;
+  mode?: 'numeric' | 'equation';
 }
 
 export interface DualInputExerciseQuestion extends PolynomialQuestion {
@@ -769,7 +794,9 @@ export function evaluateExerciseQuestion(
           attempt.valueA,
           attempt.valueB,
           question.fieldA.unitSuffix,
-          question.fieldB.unitSuffix
+          question.fieldB.unitSuffix,
+          question.fieldA.mode,
+          question.fieldB.mode
         );
       }
       return { isCorrect: false, fieldACorrect: false, fieldBCorrect: false };

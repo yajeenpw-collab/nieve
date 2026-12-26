@@ -9,6 +9,7 @@ import {
   InteractiveExerciseQuestion,
 } from '../../data/cgbseClass10MathPolynomialsData';
 import { ExerciseAttemptInput } from '../../utils/mathEquivalence';
+import { CoordinateGraphSvg } from './CoordinateGraphSvg';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import {
@@ -268,7 +269,13 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
             Question {question.shortLabel || question.questionNumber}
           </span>
           <span className="text-xs text-slate-600 font-medium">
-            {QUESTION_TYPE_LABELS[question.questionType]}
+            {question.questionType === 'dual-input'
+              ? question.fieldA.mode === 'equation'
+                ? 'Forming Linear Equations'
+                : question.graphData
+                ? 'Graphical Solution'
+                : QUESTION_TYPE_LABELS[question.questionType]
+              : QUESTION_TYPE_LABELS[question.questionType]}
           </span>
         </div>
 
@@ -291,6 +298,8 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
           {question.questionText}
         </p>
       </div>
+
+      {question.graphData && <CoordinateGraphSvg data={question.graphData} />}
 
       {question.questionType === 'division' && question.standardFormNote && (
         <div className="px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-2.5 text-xs text-amber-950 overflow-x-auto max-w-full">
@@ -790,12 +799,18 @@ export const ExerciseQuestionRenderer: React.FC<ExerciseQuestionRendererProps> =
                     <>
                       {!question.fieldACorrect && (
                         <li>
-                          <strong>{question.fieldA.label} is incorrect:</strong> Check the sign and ratio in the working below.
+                          <strong>{question.fieldA.label} is incorrect:</strong>{' '}
+                          {question.fieldA.mode === 'equation'
+                            ? 'Check the variables, signs, and equation format (LHS = RHS) below.'
+                            : 'Check the sign and ratio in the working below.'}
                         </li>
                       )}
                       {!question.fieldBCorrect && (
                         <li>
-                          <strong>{question.fieldB.label} is incorrect:</strong> Check the sign and ratio in the working below.
+                          <strong>{question.fieldB.label} is incorrect:</strong>{' '}
+                          {question.fieldB.mode === 'equation'
+                            ? 'Check the variables, signs, and equation format (LHS = RHS) below.'
+                            : 'Check the sign and ratio in the working below.'}
                         </li>
                       )}
                     </>

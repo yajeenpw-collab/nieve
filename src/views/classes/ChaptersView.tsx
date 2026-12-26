@@ -12,6 +12,7 @@ import {
 import {
   CGBSE_CLASS_10_GRADE,
   getRealExercise1Progress,
+  getRealLinearEqEx1Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -62,6 +63,13 @@ export const ChaptersView: React.FC = () => {
       return null;
     }
     return getRealExercise1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const linearEqProgress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealLinearEqEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
   if (!selectedSubject) return null;
@@ -126,6 +134,10 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c1' &&
             Boolean(polynomialsProgress?.hasStarted);
+          const showLinearEqProgress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c2' &&
+            Boolean(linearEqProgress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -156,6 +168,14 @@ export const ChaptersView: React.FC = () => {
                       {polynomialsProgress.isComplete
                         ? 'Ex 1 Complete'
                         : `Ex 1: ${polynomialsProgress.solvedCount}/${polynomialsProgress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showLinearEqProgress && linearEqProgress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {linearEqProgress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${linearEqProgress.solvedCount}/${linearEqProgress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

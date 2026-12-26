@@ -4,6 +4,7 @@ import {
   areAlgebraicExpressionsEqual,
   areFactoredExpressionsEqual,
   areFactorListExpressionsEqual,
+  areLinearEquationsEqual,
   evaluateBooleanVerification,
   evaluateDivisionOrProof,
   evaluateDualInputAnswer,
@@ -201,4 +202,56 @@ test('matches factor lists and evaluates dual-input rational fields independentl
     fieldACorrect: true,
     fieldBCorrect: false,
   });
+});
+
+test('matches equivalent linear equations and evaluates equation-mode dual-input fields', () => {
+  // Commutative and rearranged forms
+  assert.equal(areLinearEquationsEqual('x + y = 16', 'x + y = 16'), true);
+  assert.equal(areLinearEquationsEqual('y + x = 16', 'x + y = 16'), true);
+  assert.equal(areLinearEquationsEqual('x + y - 16 = 0', 'x + y = 16'), true);
+  assert.equal(areLinearEquationsEqual('16 = x + y', 'x + y = 16'), true);
+
+  // Negated LHS - RHS rearrangement (e.g. y = 2x vs 2x - y = 0)
+  assert.equal(areLinearEquationsEqual('2x = y', 'y = 2x'), true);
+  assert.equal(areLinearEquationsEqual('2x - y = 0', 'y = 2x'), true);
+  assert.equal(areLinearEquationsEqual('y - 2x = 0', 'y = 2x'), true);
+  assert.equal(areLinearEquationsEqual('y − 2x = 0', 'y = 2x'), true);
+
+  // Whitespace and thousands comma insensitivity
+  assert.equal(areLinearEquationsEqual('3x + 6y = 3,900', '3x + 6y = 3900'), true);
+  assert.equal(areLinearEquationsEqual('  3x+6y=3900  ', '3x + 6y = 3900'), true);
+
+  // Reject wrong equation, scaled duplicate equation, or missing equals sign
+  assert.equal(areLinearEquationsEqual('x + y = 8', 'x - y = 8'), false);
+  assert.equal(areLinearEquationsEqual('3x + 6y = 3900', 'x + 2y = 1300'), false);
+  assert.equal(areLinearEquationsEqual('x + y - 16', 'x + y = 16'), false);
+  assert.equal(areLinearEquationsEqual('x = y = 16', 'x + y = 16'), false);
+
+  // Dual-input equation mode preserves per-field feedback
+  assert.deepEqual(
+    evaluateDualInputAnswer(
+      '3x + 6y = 3900',
+      'x + 2y = 1300',
+      '6y + 3x = 3,900',
+      'x + 2y - 1300 = 0',
+      undefined,
+      undefined,
+      'equation',
+      'equation'
+    ),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateDualInputAnswer(
+      'x + y = 16',
+      'x - y = 8',
+      'y + x = 16',
+      'x + y = 8',
+      undefined,
+      undefined,
+      'equation',
+      'equation'
+    ),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
 });

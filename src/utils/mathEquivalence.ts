@@ -31,6 +31,8 @@ export function normalizeAlgebraicExpression(expr: string, unitSuffix?: string):
     const unitPattern =
       unitSuffix === '₹'
         ? /(?:^₹\s*|\s*₹$)/g
+        : unitSuffix === '%'
+        ? /\s*%$/
         : unitSuffix.toLowerCase() === 'units'
         ? /\s+units?$/i
         : new RegExp(`\\s+${escapedUnit}$`, 'i');
@@ -207,6 +209,76 @@ export function parseNumericOrRational(expr: string, unitSuffix?: string): numbe
 }
 
 /**
+ * Parses an algebraic polynomial optionally divided by a single non-zero numeric constant,
+ * or with a leading numeric fraction coefficient (e.g., "xy/2", "(x*y)/2", "0.5xy", "(1/2)xy").
+ * Returns null if the expression contains variable denominators or unsupported syntax.
+ */
+function parsePolynomialWithConstantDivisor(
+  expr: string,
+  unitSuffix?: string
+): Map<string, number> | null {
+  const norm = normalizeAlgebraicExpression(expr, unitSuffix);
+  if (!norm) return null;
+
+  // Reject division by zero
+  if (/[+-]?\d+(?:\.\d+)?\/[+-]?0(?:\.0+)?(?![0-9.])/.test(norm)) {
+    return null;
+  }
+
+  // Case 1: no '/' -> standard polynomial
+  if (!norm.includes('/')) {
+    return parseMultivariatePolynomial(norm);
+  }
+
+  // Case 2: leading numeric fraction multiplier e.g. (1/2)xy or 1/2xy
+  const leadFracParens = norm.match(/^\(([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)\)(.+)$/);
+  if (leadFracParens) {
+    const num = Number(leadFracParens[1]);
+    const den = Number(leadFracParens[2]);
+    if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return null;
+    const basePoly = parseMultivariatePolynomial(leadFracParens[3]);
+    if (!basePoly) return null;
+    const scaled = new Map<string, number>();
+    for (const [k, v] of Array.from(basePoly.entries())) {
+      scaled.set(k, v * (num / den));
+    }
+    return scaled;
+  }
+
+  // Case 3: single '/' splitting numerator / non-zero numeric constant (optional outer parens on numerator)
+  const slashIdx = norm.indexOf('/');
+  if (slashIdx === -1 || norm.indexOf('/', slashIdx + 1) !== -1) {
+    return null;
+  }
+
+  let numerator = norm.slice(0, slashIdx);
+  const denominator = norm.slice(slashIdx + 1);
+  if (!/^[+-]?\d+(?:\.\d+)?$/.test(denominator)) {
+    return null;
+  }
+  const divisor = Number(denominator);
+  if (!Number.isFinite(divisor) || divisor === 0) {
+    return null;
+  }
+
+  if (numerator.startsWith('(') && numerator.endsWith(')')) {
+    const inner = numerator.slice(1, -1);
+    if (!inner.includes('(') && !inner.includes(')')) {
+      numerator = inner;
+    }
+  }
+
+  const basePoly = parseMultivariatePolynomial(numerator);
+  if (!basePoly) return null;
+
+  const scaled = new Map<string, number>();
+  for (const [k, v] of Array.from(basePoly.entries())) {
+    scaled.set(k, v / divisor);
+  }
+  return scaled;
+}
+
+/**
  * Compares two algebraic expressions for mathematical equivalence.
  * Supports:
  * - Arbitrary whitespace and Unicode minus signs
@@ -238,7 +310,19 @@ export function areAlgebraicExpressionsEqual(
       return false;
     }
     if (/[a-z]/.test(normExpected)) {
-      return normUser === normExpected;
+      if (normUser === normExpected) return true;
+      const polyUser = parsePolynomialWithConstantDivisor(userExpr, options?.unitSuffix);
+      const polyExpected = parsePolynomialWithConstantDivisor(expectedExpr, options?.unitSuffix);
+      if (polyUser && polyExpected) {
+        if (polyUser.size !== polyExpected.size) return false;
+        for (const [key, val] of Array.from(polyExpected.entries())) {
+          if (Math.abs((polyUser.get(key) || 0) - val) > 1e-9) {
+            return false;
+          }
+        }
+        return true;
+      }
+      return false;
     }
     return false;
   }

@@ -539,6 +539,108 @@ export function getRealArithmeticProgEx3Progress(
   );
 }
 
+function getRealRatioPropExerciseProgress(
+  board: BoardType,
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
+): ExerciseProgressSummary | null {
+  if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
+    return null;
+  }
+
+  let savedList: Record<string, unknown>[] = [];
+  try {
+    const raw = localStorage.getItem(
+      `nieve_cgbse_g10_math_ratio_prop_questions_${exerciseId}`
+    );
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      savedList = parsed.filter(
+        (item): item is Record<string, unknown> =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
+      );
+    }
+  } catch {
+    return null;
+  }
+
+  const solvedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted && q.isCorrect)
+  ).length;
+  const attemptedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted || (typeof q.attemptsCount === 'number' && q.attemptsCount > 0))
+  ).length;
+
+  return {
+    exerciseId,
+    subjectName: 'Mathematics',
+    chapterName: 'Ratio and Proportion',
+    exerciseTitle,
+    solvedCount,
+    attemptedCount,
+    totalQuestions,
+    hasStarted: attemptedCount > 0,
+    isComplete: solvedCount >= totalQuestions,
+  };
+}
+
+/**
+ * Reads real persisted Chapter 5 (Ratio and Proportion) Exercise 1 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealRatioPropEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealRatioPropExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c5-ex1',
+    'Exercise 1',
+    6
+  );
+}
+
+/**
+ * Reads real persisted Chapter 5 (Ratio and Proportion) Exercise 2 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealRatioPropEx2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealRatioPropExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c5-ex2',
+    'Exercise 2',
+    5
+  );
+}
+
+/**
+ * Reads real persisted Chapter 5 (Ratio and Proportion) Exercise 3 progress
+ * directly from its dedicated localStorage key without eagerly importing the chapter module.
+ */
+export function getRealRatioPropEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealRatioPropExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c5-ex3',
+    'Exercise 3',
+    19
+  );
+}
+
 /**
  * Builds the exact Grade -> Subject -> Chapter -> Topic resume target for CGBSE Class 10 Polynomials Exercise 1.
  */

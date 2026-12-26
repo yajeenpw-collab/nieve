@@ -180,6 +180,12 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Arithmetic Mean'
       : topic.id === 'cgbse-g10-math-c4-ex3'
       ? 'Sum of n Terms & Word Problems'
+      : topic.id === 'cgbse-g10-math-c5-ex1'
+      ? 'Ratios, Rates & Work Efficiency'
+      : topic.id === 'cgbse-g10-math-c5-ex2'
+      ? 'Ratios, Shares & Mixtures'
+      : topic.id === 'cgbse-g10-math-c5-ex3'
+      ? 'Proportion, Direct & Inverse Variation'
       : null;
 
   const solvedCount = useMemo(() => {

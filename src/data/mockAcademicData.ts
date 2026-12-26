@@ -244,6 +244,38 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c5': [
+    {
+      id: 'cgbse-g10-math-c5-ex1',
+      chapterId: 'cgbse-g10-math-c5',
+      name: 'Exercise 1: Ratios, Rates & Work Efficiency',
+      description:
+        'Comparing scoring rates, race speeds, fresh-to-salt water ratios, and work efficiency problems.',
+      order: 1,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c5-ex2',
+      chapterId: 'cgbse-g10-math-c5',
+      name: 'Exercise 2: Ratios, Shares & Mixtures',
+      description:
+        'Dividing quantities in continued/compound ratios, coin denominations, and mixture problems.',
+      order: 2,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c5-ex3',
+      chapterId: 'cgbse-g10-math-c5',
+      name: 'Exercise 3: Proportion, Direct & Inverse Variation',
+      description:
+        'Fourth, third, and mean proportionals, continued proportion proofs, and direct/inverse variation.',
+      order: 3,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -319,6 +351,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh2 = id === 'cgbse-g10-math-c2';
         const isMathCh3 = id === 'cgbse-g10-math-c3';
         const isMathCh4 = id === 'cgbse-g10-math-c4';
+        const isMathCh5 = id === 'cgbse-g10-math-c5';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -335,6 +368,8 @@ export const fetchChaptersBySubject = async (
             ? 'Identifying quadratic equations, roots, factorisation, and the quadratic formula.'
             : isMathCh4
             ? 'Identifying APs, common difference, nth term, and sum of n terms.'
+            : isMathCh5
+            ? 'Ratios, work efficiency, shares, mixtures, proportion, and direct/inverse variation.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

@@ -33,6 +33,11 @@ import {
   VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
   VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
 } from './cgbseClass10MathArithmeticProgData';
+import {
+  VERIFIED_RATIO_PROP_EX1_QUESTIONS,
+  VERIFIED_RATIO_PROP_EX2_QUESTIONS,
+  VERIFIED_RATIO_PROP_EX3_QUESTIONS,
+} from './cgbseClass10MathRatioPropData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -89,14 +94,15 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy IDs preserved for live Chapters 2, 3, and 4; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2, 3, 4, and 5; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
   assert.equal(run1[2].id, 'cgbse-g10-math-c3');
   assert.equal(run1[3].id, 'cgbse-g10-math-c4');
-  assert.notEqual(run1[4].id, 'cgbse-g10-math-c5');
+  assert.equal(run1[4].id, 'cgbse-g10-math-c5');
+  assert.notEqual(run1[5].id, 'cgbse-g10-math-c6');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Ratio and Proportion'),
-    run1[4].id
+    buildStableChapterId('cgbse-g10-math', 'Co-Ordinate Geometry'),
+    run1[5].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -1444,4 +1450,136 @@ test('All 25 verified Chapter 4 Exercise 3 (Sum of n Terms & Word Problems) item
     }),
     { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
   );
+});
+
+test('All 30 verified Chapter 5 (Ratio and Proportion) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_RATIO_PROP_EX1_QUESTIONS.length, 6);
+  assert.equal(VERIFIED_RATIO_PROP_EX2_QUESTIONS.length, 5);
+  assert.equal(VERIFIED_RATIO_PROP_EX3_QUESTIONS.length, 19);
+
+  const all = [
+    ...VERIFIED_RATIO_PROP_EX1_QUESTIONS,
+    ...VERIFIED_RATIO_PROP_EX2_QUESTIONS,
+    ...VERIFIED_RATIO_PROP_EX3_QUESTIONS,
+  ];
+  assert.equal(all.length, 30);
+
+  for (const q of all) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 5 ${q.id} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 5 ${q.id} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 5 ${q.id} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 5 ${q.id} to validate`
+      );
+    }
+  }
+
+  const ex1By = (label: string) =>
+    VERIFIED_RATIO_PROP_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
+  const ex3By = (label: string) =>
+    VERIFIED_RATIO_PROP_EX3_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  // Ex 1 Q2: 11.4 and 57/5 with/without unit
+  for (const ans of ['11.4', '57/5', '11.4 km/h']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex1By('2'), { questionType: 'expression', answer: ans }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 1 Q4: 36/7 days
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex1By('4'), { questionType: 'expression', answer: '36/7 days' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Ex 1 Q5: strictly 25 / 25% and rejects 1
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex1By('5'), { questionType: 'expression', answer: '25' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex1By('5'), { questionType: 'expression', answer: '25%' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex1By('5'), { questionType: 'expression', answer: '1' }),
+    { isCorrect: false, answerCorrect: false }
+  );
+
+  // Ex 3 Q3: xy/2 and equivalent algebraic forms
+  for (const equiv of ['xy/2', '(x*y)/2', '(xy)/2', '0.5xy', '(1/2)xy', 'yx/2']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex3By('3'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true },
+      `Expected Ch. 5 Ex. 3 Q3 to accept ${equiv}`
+    );
+  }
+
+  // Ex 3 Q6: unordered pair {12, 48}, strictly rejects 3
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex3By('6'), {
+      questionType: 'dual-input',
+      valueA: '12',
+      valueB: '48',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex3By('6'), {
+      questionType: 'dual-input',
+      valueA: '48',
+      valueB: '12',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex3By('6'), {
+      questionType: 'dual-input',
+      valueA: '3',
+      valueB: '48',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex3By('6'), {
+      questionType: 'dual-input',
+      valueA: '12',
+      valueB: '3',
+    }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+
+  // Ex 3 Q15: 144/5 and 28.8
+  for (const equiv of ['144/5', '28.8', '144/5 days']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex3By('15'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
 });

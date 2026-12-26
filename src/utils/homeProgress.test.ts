@@ -19,6 +19,9 @@ import {
   getRealArithmeticProgEx1Progress,
   getRealArithmeticProgEx2Progress,
   getRealArithmeticProgEx3Progress,
+  getRealRatioPropEx1Progress,
+  getRealRatioPropEx2Progress,
+  getRealRatioPropEx3Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -46,6 +49,12 @@ import {
   VERIFIED_ARITHMETIC_PROG_EX2_QUESTIONS,
   VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathArithmeticProgData';
+import {
+  RATIO_PROP_STORAGE_KEY_PREFIX,
+  VERIFIED_RATIO_PROP_EX1_QUESTIONS,
+  VERIFIED_RATIO_PROP_EX2_QUESTIONS,
+  VERIFIED_RATIO_PROP_EX3_QUESTIONS,
+} from '../data/cgbseClass10MathRatioPropData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -953,6 +962,71 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_arithmetic_prog_questions_cgbse-g10-math-c4-ex3'
+      )
+    );
+  });
+
+  it('persists Chapter 5 Ratio and Proportion Exercises 1-3 under isolated keys without affecting Ch. 4', () => {
+    assert.equal(getRealRatioPropEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealRatioPropEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealRatioPropEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 4 Ex. 3 to ensure isolation
+    submitModuleExerciseAttempt(
+      ARITHMETIC_PROG_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c4-ex3',
+      VERIFIED_ARITHMETIC_PROG_EX3_QUESTIONS,
+      'cgbse-g10-math-c4-ex3-q1-4',
+      { questionType: 'expression', answer: '33/20' }
+    );
+
+    submitModuleExerciseAttempt(
+      RATIO_PROP_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c5-ex1',
+      VERIFIED_RATIO_PROP_EX1_QUESTIONS,
+      'cgbse-g10-math-c5-ex1-q5',
+      { questionType: 'expression', answer: '25%' }
+    );
+    submitModuleExerciseAttempt(
+      RATIO_PROP_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c5-ex2',
+      VERIFIED_RATIO_PROP_EX2_QUESTIONS,
+      'cgbse-g10-math-c5-ex2-q5',
+      { questionType: 'expression', answer: '100 litres' }
+    );
+    submitModuleExerciseAttempt(
+      RATIO_PROP_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c5-ex3',
+      VERIFIED_RATIO_PROP_EX3_QUESTIONS,
+      'cgbse-g10-math-c5-ex3-q6',
+      { questionType: 'dual-input', valueA: '48', valueB: '12' }
+    );
+
+    const ch4Ex3 = getRealArithmeticProgEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch5Ex1 = getRealRatioPropEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch5Ex2 = getRealRatioPropEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch5Ex3 = getRealRatioPropEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch4Ex3 && ch5Ex1 && ch5Ex2 && ch5Ex3);
+    assert.equal(ch4Ex3.solvedCount, 1);
+    assert.equal(ch5Ex1.solvedCount, 1);
+    assert.equal(ch5Ex1.totalQuestions, 6);
+    assert.equal(ch5Ex2.solvedCount, 1);
+    assert.equal(ch5Ex2.totalQuestions, 5);
+    assert.equal(ch5Ex3.solvedCount, 1);
+    assert.equal(ch5Ex3.totalQuestions, 19);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_ratio_prop_questions_cgbse-g10-math-c5-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_ratio_prop_questions_cgbse-g10-math-c5-ex2'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_ratio_prop_questions_cgbse-g10-math-c5-ex3'
       )
     );
   });

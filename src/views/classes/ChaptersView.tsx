@@ -23,6 +23,9 @@ import {
   getRealArithmeticProgEx1Progress,
   getRealArithmeticProgEx2Progress,
   getRealArithmeticProgEx3Progress,
+  getRealRatioPropEx1Progress,
+  getRealRatioPropEx2Progress,
+  getRealRatioPropEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -152,6 +155,27 @@ export const ChaptersView: React.FC = () => {
     return getRealArithmeticProgEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const ratioPropEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealRatioPropEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const ratioPropEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealRatioPropEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const ratioPropEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealRatioPropEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -258,6 +282,18 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c4' &&
             Boolean(arithmeticProgEx3Progress?.hasStarted);
+          const showRatioPropEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c5' &&
+            Boolean(ratioPropEx1Progress?.hasStarted);
+          const showRatioPropEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c5' &&
+            Boolean(ratioPropEx2Progress?.hasStarted);
+          const showRatioPropEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c5' &&
+            Boolean(ratioPropEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -376,6 +412,30 @@ export const ChaptersView: React.FC = () => {
                       {arithmeticProgEx3Progress.isComplete
                         ? 'Ex 3 Complete'
                         : `Ex 3: ${arithmeticProgEx3Progress.solvedCount}/${arithmeticProgEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showRatioPropEx1Progress && ratioPropEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {ratioPropEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${ratioPropEx1Progress.solvedCount}/${ratioPropEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showRatioPropEx2Progress && ratioPropEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {ratioPropEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${ratioPropEx2Progress.solvedCount}/${ratioPropEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showRatioPropEx3Progress && ratioPropEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {ratioPropEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${ratioPropEx3Progress.solvedCount}/${ratioPropEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

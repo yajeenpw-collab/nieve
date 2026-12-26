@@ -48,6 +48,11 @@ import {
   VERIFIED_BANKING_TAX_EX1_QUESTIONS,
   VERIFIED_BANKING_TAX_EX2_QUESTIONS,
 } from './cgbseClass10MathBankingTaxData';
+import {
+  VERIFIED_TRIGO_EX1_QUESTIONS,
+  VERIFIED_TRIGO_EX2_QUESTIONS,
+  VERIFIED_TRIGO_EX3_QUESTIONS,
+} from './cgbseClass10MathTrigoData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -104,7 +109,7 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy IDs preserved for live Chapters 2-8; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2-9; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
   assert.equal(run1[2].id, 'cgbse-g10-math-c3');
   assert.equal(run1[3].id, 'cgbse-g10-math-c4');
@@ -112,10 +117,11 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(run1[5].id, 'cgbse-g10-math-c6');
   assert.equal(run1[6].id, 'cgbse-g10-math-c7');
   assert.equal(run1[7].id, 'cgbse-g10-math-c8');
-  assert.notEqual(run1[8].id, 'cgbse-g10-math-c9');
+  assert.equal(run1[8].id, 'cgbse-g10-math-c9');
+  assert.notEqual(run1[9].id, 'cgbse-g10-math-c10');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Trigonometric Equations and Identities'),
-    run1[8].id
+    buildStableChapterId('cgbse-g10-math', 'Height and Distance: Trigonometrical Applications'),
+    run1[9].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -1927,4 +1933,134 @@ test('All 19 verified Chapter 8 (Banking and Taxation) questions evaluate accura
     }),
     { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
   );
+});
+
+test('All 38 verified Chapter 9 (Trigonometric Equations and Identities) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_TRIGO_EX1_QUESTIONS.length, 11);
+  assert.equal(VERIFIED_TRIGO_EX2_QUESTIONS.length, 5);
+  assert.equal(VERIFIED_TRIGO_EX3_QUESTIONS.length, 22);
+
+  const all = [
+    ...VERIFIED_TRIGO_EX1_QUESTIONS,
+    ...VERIFIED_TRIGO_EX2_QUESTIONS,
+    ...VERIFIED_TRIGO_EX3_QUESTIONS,
+  ];
+  assert.equal(all.length, 38);
+
+  for (const q of all) {
+    if (q.questionType === 'mcq') {
+      assert.equal(
+        evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: q.correctOptionId })
+          .isCorrect,
+        true,
+        `Expected Ch. 9 ${q.id} correct option to validate`
+      );
+      for (const opt of q.options) {
+        if (opt.id === q.correctOptionId) continue;
+        assert.equal(
+          evaluateExerciseQuestion(q, { questionType: 'mcq', selectedOptionId: opt.id }).isCorrect,
+          false,
+          `Expected Ch. 9 ${q.id} wrong option ${opt.id} to be rejected`
+        );
+      }
+    } else if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 9 ${q.id} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 9 ${q.id} to validate`
+      );
+    }
+  }
+
+  const ex2By = (label: string) =>
+    VERIFIED_TRIGO_EX2_QUESTIONS.find((q) => q.shortLabel === label)!;
+  const ex3By = (label: string) =>
+    VERIFIED_TRIGO_EX3_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  // Ex 2 (i): unordered pair 30° & 90°, rejects 30° & 30°
+  for (const [a, b] of [
+    ['30', '90'],
+    ['90', '30'],
+    ['30°', '90°'],
+    ['90°', '30°'],
+  ]) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex2By('(i)'), { questionType: 'dual-input', valueA: a, valueB: b }),
+      { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+    );
+  }
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('(i)'), { questionType: 'dual-input', valueA: '30', valueB: '30' }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+
+  // Ex 2 (iv): unordered pair 0° & 60°, rejects 0° & 0°
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('(iv)'), { questionType: 'dual-input', valueA: '0', valueB: '60' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('(iv)'), { questionType: 'dual-input', valueA: '60°', valueB: '0°' }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('(iv)'), { questionType: 'dual-input', valueA: '0', valueB: '0' }),
+    { isCorrect: false, fieldACorrect: true, fieldBCorrect: false }
+  );
+
+  // Ex 2 (v): 60 / 60°, working explicitly says cos 60° and never cos 30°
+  const ex2Q5 = ex2By('(v)');
+  assert.equal(ex2Q5.questionType, 'expression');
+  assert.ok(ex2Q5.solutionWorking.includes('cos 60°'));
+  assert.ok(!ex2Q5.solutionWorking.includes('cos 30°'));
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2Q5, { questionType: 'expression', answer: '60' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2Q5, { questionType: 'expression', answer: '60°' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Ex 3 Q2(ii): accepts 1/2 and 0.5
+  for (const equiv of ['1/2', '0.5']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex3By('2(ii)'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 3 Q3(v): accepts 9/2 and 4.5
+  for (const equiv of ['9/2', '4.5']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex3By('3(v)'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 3 Q9: accepts 42 and 42°
+  for (const equiv of ['42', '42°']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex3By('9'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Ex 3 Q12: accepts x^2 + x - 1 and x² + x - 1
+  for (const equiv of ['x^2 + x - 1', 'x² + x - 1']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex3By('12'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
 });

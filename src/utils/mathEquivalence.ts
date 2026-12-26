@@ -33,6 +33,8 @@ export function normalizeAlgebraicExpression(expr: string, unitSuffix?: string):
         ? /(?:^₹\s*|\s*₹$)/g
         : unitSuffix === '%'
         ? /\s*%$/
+        : unitSuffix === '°'
+        ? /\s*°$/
         : unitSuffix.toLowerCase() === 'units'
         ? /\s+units?$/i
         : new RegExp(`\\s+${escapedUnit}$`, 'i');

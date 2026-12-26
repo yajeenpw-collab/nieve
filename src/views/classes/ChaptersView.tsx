@@ -32,6 +32,9 @@ import {
   getRealGraphsEx1Progress,
   getRealBankingTaxEx1Progress,
   getRealBankingTaxEx2Progress,
+  getRealTrigoEx1Progress,
+  getRealTrigoEx2Progress,
+  getRealTrigoEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -224,6 +227,27 @@ export const ChaptersView: React.FC = () => {
     return getRealBankingTaxEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const trigoEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealTrigoEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const trigoEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealTrigoEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const trigoEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealTrigoEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -366,6 +390,18 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c8' &&
             Boolean(bankingTaxEx2Progress?.hasStarted);
+          const showTrigoEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c9' &&
+            Boolean(trigoEx1Progress?.hasStarted);
+          const showTrigoEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c9' &&
+            Boolean(trigoEx2Progress?.hasStarted);
+          const showTrigoEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c9' &&
+            Boolean(trigoEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -556,6 +592,30 @@ export const ChaptersView: React.FC = () => {
                       {bankingTaxEx2Progress.isComplete
                         ? 'Ex 2 Complete'
                         : `Ex 2: ${bankingTaxEx2Progress.solvedCount}/${bankingTaxEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showTrigoEx1Progress && trigoEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {trigoEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${trigoEx1Progress.solvedCount}/${trigoEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showTrigoEx2Progress && trigoEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {trigoEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${trigoEx2Progress.solvedCount}/${trigoEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showTrigoEx3Progress && trigoEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {trigoEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${trigoEx3Progress.solvedCount}/${trigoEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

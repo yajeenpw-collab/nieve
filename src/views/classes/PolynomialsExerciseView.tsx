@@ -198,6 +198,12 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Recurring & Fixed Deposits'
       : topic.id === 'cgbse-g10-math-c8-ex2'
       ? 'Income Tax & Rebates'
+      : topic.id === 'cgbse-g10-math-c9-ex1'
+      ? 'Trigonometric Identities'
+      : topic.id === 'cgbse-g10-math-c9-ex2'
+      ? 'Trigonometric Equations'
+      : topic.id === 'cgbse-g10-math-c9-ex3'
+      ? 'Complementary Angles'
       : null;
 
   const solvedCount = useMemo(() => {

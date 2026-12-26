@@ -28,6 +28,9 @@ import {
   getRealGraphsEx1Progress,
   getRealBankingTaxEx1Progress,
   getRealBankingTaxEx2Progress,
+  getRealTrigoEx1Progress,
+  getRealTrigoEx2Progress,
+  getRealTrigoEx3Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -76,6 +79,12 @@ import {
   VERIFIED_BANKING_TAX_EX1_QUESTIONS,
   VERIFIED_BANKING_TAX_EX2_QUESTIONS,
 } from '../data/cgbseClass10MathBankingTaxData';
+import {
+  TRIGO_STORAGE_KEY_PREFIX,
+  VERIFIED_TRIGO_EX1_QUESTIONS,
+  VERIFIED_TRIGO_EX2_QUESTIONS,
+  VERIFIED_TRIGO_EX3_QUESTIONS,
+} from '../data/cgbseClass10MathTrigoData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1225,6 +1234,71 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_banking_tax_questions_cgbse-g10-math-c8-ex2'
+      )
+    );
+  });
+
+  it('persists Chapter 9 Trigonometric Equations and Identities Exercises 1-3 under isolated keys without affecting Ch. 8', () => {
+    assert.equal(getRealTrigoEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealTrigoEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealTrigoEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 8 Ex. 2 to ensure isolation
+    submitModuleExerciseAttempt(
+      BANKING_TAX_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c8-ex2',
+      VERIFIED_BANKING_TAX_EX2_QUESTIONS,
+      'cgbse-g10-math-c8-ex2-q6',
+      { questionType: 'dual-input', valueA: '31312', valueB: '14812' }
+    );
+
+    submitModuleExerciseAttempt(
+      TRIGO_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c9-ex1',
+      VERIFIED_TRIGO_EX1_QUESTIONS,
+      'cgbse-g10-math-c9-ex1-q1',
+      { questionType: 'mcq', selectedOptionId: 'opt-b' }
+    );
+    submitModuleExerciseAttempt(
+      TRIGO_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c9-ex2',
+      VERIFIED_TRIGO_EX2_QUESTIONS,
+      'cgbse-g10-math-c9-ex2-q1',
+      { questionType: 'dual-input', valueA: '90°', valueB: '30°' }
+    );
+    submitModuleExerciseAttempt(
+      TRIGO_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c9-ex3',
+      VERIFIED_TRIGO_EX3_QUESTIONS,
+      'cgbse-g10-math-c9-ex3-q9',
+      { questionType: 'expression', answer: '42°' }
+    );
+
+    const ch8Ex2 = getRealBankingTaxEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch9Ex1 = getRealTrigoEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch9Ex2 = getRealTrigoEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch9Ex3 = getRealTrigoEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch8Ex2 && ch9Ex1 && ch9Ex2 && ch9Ex3);
+    assert.equal(ch8Ex2.solvedCount, 1);
+    assert.equal(ch9Ex1.solvedCount, 1);
+    assert.equal(ch9Ex1.totalQuestions, 11);
+    assert.equal(ch9Ex2.solvedCount, 1);
+    assert.equal(ch9Ex2.totalQuestions, 5);
+    assert.equal(ch9Ex3.solvedCount, 1);
+    assert.equal(ch9Ex3.totalQuestions, 22);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_trigo_questions_cgbse-g10-math-c9-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_trigo_questions_cgbse-g10-math-c9-ex2'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_trigo_questions_cgbse-g10-math-c9-ex3'
       )
     );
   });

@@ -342,6 +342,38 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c9': [
+    {
+      id: 'cgbse-g10-math-c9-ex1',
+      chapterId: 'cgbse-g10-math-c9',
+      name: 'Exercise 1: Trigonometric Identities',
+      description:
+        'Proving fundamental trigonometric identities using reciprocal, quotient, and Pythagorean relations.',
+      order: 1,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c9-ex2',
+      chapterId: 'cgbse-g10-math-c9',
+      name: 'Exercise 2: Trigonometric Equations',
+      description:
+        'Solving trigonometric equations for acute and boundary angles in 0° ≤ θ ≤ 90°.',
+      order: 2,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c9-ex3',
+      chapterId: 'cgbse-g10-math-c9',
+      name: 'Exercise 3: Complementary Angles',
+      description:
+        'Evaluating ratios, proving identities, and solving equations using (90° − θ) complementary relations.',
+      order: 3,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -421,6 +453,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh6 = id === 'cgbse-g10-math-c6';
         const isMathCh7 = id === 'cgbse-g10-math-c7';
         const isMathCh8 = id === 'cgbse-g10-math-c8';
+        const isMathCh9 = id === 'cgbse-g10-math-c9';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -445,6 +478,8 @@ export const fetchChaptersBySubject = async (
             ? 'Linear and non-linear graphs, constant slope, parabolas, and reading real-life graphs.'
             : isMathCh8
             ? 'Recurring deposits, compounded fixed deposits, income tax slabs, exemptions, and cess.'
+            : isMathCh9
+            ? 'Proving identities, solving trigonometric equations, and applying complementary angle relations.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

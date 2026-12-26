@@ -15,15 +15,15 @@ test('CGBSE Class 10 grade, live subjects, and live chapters report ready status
   const grade = getGradeReadiness('cgbse-g10', 'cgbse');
   assert.equal(grade.status, 'ready');
   assert.equal(grade.hasLiveContent, true);
-  assert.equal(grade.readyChapterCount, 8);
+  assert.equal(grade.readyChapterCount, 9);
   assert.equal(grade.readySubjectCount, 2);
   assert.equal(grade.label, 'Content Ready');
 
   const mathSubject = getSubjectReadiness('cgbse-g10-math', 'cgbse', 16);
   assert.equal(mathSubject.status, 'ready');
   assert.equal(mathSubject.isReady, true);
-  assert.equal(mathSubject.readyChapterCount, 7);
-  assert.equal(mathSubject.label, '7 Ready');
+  assert.equal(mathSubject.readyChapterCount, 8);
+  assert.equal(mathSubject.label, '8 Ready');
   assert.equal(isSubjectContentReady('cgbse-g10-math', 'cgbse'), true);
 
   const hindiSubject = getSubjectReadiness('cgbse-g10-hin', 'cgbse', 24);
@@ -95,6 +95,14 @@ test('CGBSE Class 10 grade, live subjects, and live chapters report ready status
   assert.equal(graphsChapter.kind, 'exercises');
   assert.equal(isExerciseContentReady('cgbse-g10-math-c7-ex1', 'cgbse'), true);
 
+  const bankingTaxChapter = getChapterReadiness('cgbse-g10-math-c8', 'cgbse');
+  assert.equal(bankingTaxChapter.status, 'ready');
+  assert.equal(bankingTaxChapter.isReady, true);
+  assert.equal(bankingTaxChapter.label, '2 Exercises');
+  assert.equal(bankingTaxChapter.kind, 'exercises');
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c8-ex1', 'cgbse'), true);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c8-ex2', 'cgbse'), true);
+
   const hindiCh1 = getChapterReadiness('cgbse-g10-hin-c1', 'cgbse');
   assert.equal(hindiCh1.status, 'ready');
   assert.equal(hindiCh1.isReady, true);
@@ -119,11 +127,11 @@ test('CGBSE non-live classes, syllabus-only subjects, and Chapter 2+ report syll
   assert.equal(science.label, 'Syllabus Only');
   assert.equal(isSubjectContentReady('cgbse-g10-sci', 'cgbse'), false);
 
-  const ch8Id = buildStableChapterId('cgbse-g10-math', 'Banking and Taxation');
-  const ch8 = getChapterReadiness(ch8Id, 'cgbse');
-  assert.equal(ch8.status, 'coming-soon');
-  assert.equal(ch8.isReady, false);
-  assert.equal(ch8.label, 'Coming Soon');
+  const ch9Id = buildStableChapterId('cgbse-g10-math', 'Trigonometric Equations and Identities');
+  const ch9 = getChapterReadiness(ch9Id, 'cgbse');
+  assert.equal(ch9.status, 'coming-soon');
+  assert.equal(ch9.isReady, false);
+  assert.equal(ch9.label, 'Coming Soon');
 });
 
 test('CBSE board is strictly isolated and never inherits CGBSE readiness', () => {
@@ -172,6 +180,10 @@ test('CBSE board is strictly isolated and never inherits CGBSE readiness', () =>
   assert.equal(getChapterReadiness('cgbse-g10-math-c7', 'cbse').isReady, false);
   assert.equal(getChapterReadiness('cgbse-g10-math-c7', 'cbse').label, 'Coming Soon');
   assert.equal(isExerciseContentReady('cgbse-g10-math-c7-ex1', 'cbse'), false);
+  assert.equal(getChapterReadiness('cgbse-g10-math-c8', 'cbse').isReady, false);
+  assert.equal(getChapterReadiness('cgbse-g10-math-c8', 'cbse').label, 'Coming Soon');
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c8-ex1', 'cbse'), false);
+  assert.equal(isExerciseContentReady('cgbse-g10-math-c8-ex2', 'cbse'), false);
 });
 
 test('formatChapterDisplayTitle normalizes English casing while preserving Hindi/Sanskrit and IDs', () => {

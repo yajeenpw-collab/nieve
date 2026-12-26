@@ -194,6 +194,10 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Slope & Equation of a Straight Line'
       : topic.id === 'cgbse-g10-math-c7-ex1'
       ? 'Linear & Non-Linear Graphs'
+      : topic.id === 'cgbse-g10-math-c8-ex1'
+      ? 'Recurring & Fixed Deposits'
+      : topic.id === 'cgbse-g10-math-c8-ex2'
+      ? 'Income Tax & Rebates'
       : null;
 
   const solvedCount = useMemo(() => {

@@ -44,6 +44,10 @@ import {
   VERIFIED_COORD_GEOM_EX3_QUESTIONS,
 } from './cgbseClass10MathCoordGeomData';
 import { VERIFIED_GRAPHS_EX1_QUESTIONS } from './cgbseClass10MathGraphsData';
+import {
+  VERIFIED_BANKING_TAX_EX1_QUESTIONS,
+  VERIFIED_BANKING_TAX_EX2_QUESTIONS,
+} from './cgbseClass10MathBankingTaxData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -100,17 +104,18 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(hinChapters[0].id, 'cgbse-g10-hin-c1');
   assert.equal(hinChapters[0].totalTopics, 4);
 
-  // Legacy IDs preserved for live Chapters 2-7; unbuilt chapters remain order-independent
+  // Legacy IDs preserved for live Chapters 2-8; unbuilt chapters remain order-independent
   assert.equal(run1[1].id, 'cgbse-g10-math-c2');
   assert.equal(run1[2].id, 'cgbse-g10-math-c3');
   assert.equal(run1[3].id, 'cgbse-g10-math-c4');
   assert.equal(run1[4].id, 'cgbse-g10-math-c5');
   assert.equal(run1[5].id, 'cgbse-g10-math-c6');
   assert.equal(run1[6].id, 'cgbse-g10-math-c7');
-  assert.notEqual(run1[7].id, 'cgbse-g10-math-c8');
+  assert.equal(run1[7].id, 'cgbse-g10-math-c8');
+  assert.notEqual(run1[8].id, 'cgbse-g10-math-c9');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Banking and Taxation'),
-    run1[7].id
+    buildStableChapterId('cgbse-g10-math', 'Trigonometric Equations and Identities'),
+    run1[8].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -1821,6 +1826,104 @@ test('All 12 verified Chapter 7 (Graphs) Exercise 1 questions evaluate accuratel
       questionType: 'dual-input',
       valueA: '60',
       valueB: '90',
+    }),
+    { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
+  );
+});
+
+test('All 19 verified Chapter 8 (Banking and Taxation) questions evaluate accurately', () => {
+  assert.equal(VERIFIED_BANKING_TAX_EX1_QUESTIONS.length, 12);
+  assert.equal(VERIFIED_BANKING_TAX_EX2_QUESTIONS.length, 7);
+
+  const all = [
+    ...VERIFIED_BANKING_TAX_EX1_QUESTIONS,
+    ...VERIFIED_BANKING_TAX_EX2_QUESTIONS,
+  ];
+  assert.equal(all.length, 19);
+
+  for (const q of all) {
+    if (q.questionType === 'expression') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, { questionType: 'expression', answer: q.expectedAnswer }),
+        { isCorrect: true, answerCorrect: true },
+        `Expected Ch. 8 ${q.id} (${q.expectedAnswer}) to validate`
+      );
+    } else if (q.questionType === 'dual-input') {
+      assert.deepEqual(
+        evaluateExerciseQuestion(q, {
+          questionType: 'dual-input',
+          valueA: q.fieldA.expected,
+          valueB: q.fieldB.expected,
+        }),
+        { isCorrect: true, fieldACorrect: true, fieldBCorrect: true },
+        `Expected Ch. 8 ${q.id} to validate`
+      );
+    }
+  }
+
+  const ex1By = (label: string) =>
+    VERIFIED_BANKING_TAX_EX1_QUESTIONS.find((q) => q.shortLabel === label)!;
+  const ex2By = (label: string) =>
+    VERIFIED_BANKING_TAX_EX2_QUESTIONS.find((q) => q.shortLabel === label)!;
+
+  // Ex 1 Q1: 3787.5 / 3787.50 / ₹3787.50, steps contain 187.50 and never 189.5
+  for (const equiv of ['3787.5', '3787.50', '₹3787.50']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex1By('1'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+  const q1 = ex1By('1');
+  assert.equal(q1.questionType, 'expression');
+  assert.ok(q1.solutionWorking.includes('187.50'));
+  assert.ok(!q1.solutionWorking.includes('189.5'));
+
+  // Ex 1 Q10: accepts 54121.61, 54121.6, and 54121.60
+  for (const equiv of ['54121.61', '54121.6', '54121.60', '₹54121.61']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex1By('10'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true },
+      `Expected Ex 1 Q10 to accept ${equiv}`
+    );
+  }
+
+  // Ex 1 Q12: accepts 22510.18 and 22510.17
+  for (const equiv of ['22510.18', '22510.17', '₹22510.18']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex1By('12'), { questionType: 'expression', answer: equiv }),
+      { isCorrect: true, answerCorrect: true },
+      `Expected Ex 1 Q12 to accept ${equiv}`
+    );
+  }
+
+  // Ex 2 Q4 = 528, Ex 2 Q5 = 23175
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('4'), { questionType: 'expression', answer: '528' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('4'), { questionType: 'expression', answer: '₹528' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('5'), { questionType: 'expression', answer: '23175' }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Ex 2 Q6: ordered dual-input accepting (31312, 14812), rejecting swapped
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('6'), {
+      questionType: 'dual-input',
+      valueA: '31312',
+      valueB: '14812',
+    }),
+    { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2By('6'), {
+      questionType: 'dual-input',
+      valueA: '14812',
+      valueB: '31312',
     }),
     { isCorrect: false, fieldACorrect: false, fieldBCorrect: false }
   );

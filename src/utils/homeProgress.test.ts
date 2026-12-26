@@ -26,6 +26,8 @@ import {
   getRealCoordGeomEx2Progress,
   getRealCoordGeomEx3Progress,
   getRealGraphsEx1Progress,
+  getRealBankingTaxEx1Progress,
+  getRealBankingTaxEx2Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -69,6 +71,11 @@ import {
   GRAPHS_STORAGE_KEY_PREFIX,
   VERIFIED_GRAPHS_EX1_QUESTIONS,
 } from '../data/cgbseClass10MathGraphsData';
+import {
+  BANKING_TAX_STORAGE_KEY_PREFIX,
+  VERIFIED_BANKING_TAX_EX1_QUESTIONS,
+  VERIFIED_BANKING_TAX_EX2_QUESTIONS,
+} from '../data/cgbseClass10MathBankingTaxData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1162,6 +1169,62 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_graphs_questions_cgbse-g10-math-c7-ex1'
+      )
+    );
+  });
+
+  it('persists Chapter 8 Banking and Taxation Exercises 1-2 under isolated keys without affecting Ch. 7', () => {
+    assert.equal(getRealBankingTaxEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealBankingTaxEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    // Seed Ch. 7 Ex. 1 to ensure isolation
+    submitModuleExerciseAttempt(
+      GRAPHS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c7-ex1',
+      VERIFIED_GRAPHS_EX1_QUESTIONS,
+      'cgbse-g10-math-c7-ex1-q3',
+      { questionType: 'expression', answer: '15' }
+    );
+
+    submitModuleExerciseAttempt(
+      BANKING_TAX_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c8-ex1',
+      VERIFIED_BANKING_TAX_EX1_QUESTIONS,
+      'cgbse-g10-math-c8-ex1-q1',
+      { questionType: 'expression', answer: '3787.50' }
+    );
+    submitModuleExerciseAttempt(
+      BANKING_TAX_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c8-ex1',
+      VERIFIED_BANKING_TAX_EX1_QUESTIONS,
+      'cgbse-g10-math-c8-ex1-q10',
+      { questionType: 'expression', answer: '54121.6' }
+    );
+    submitModuleExerciseAttempt(
+      BANKING_TAX_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c8-ex2',
+      VERIFIED_BANKING_TAX_EX2_QUESTIONS,
+      'cgbse-g10-math-c8-ex2-q6',
+      { questionType: 'dual-input', valueA: '31312', valueB: '14812' }
+    );
+
+    const ch7Ex1 = getRealGraphsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch8Ex1 = getRealBankingTaxEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch8Ex2 = getRealBankingTaxEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch7Ex1 && ch8Ex1 && ch8Ex2);
+    assert.equal(ch7Ex1.solvedCount, 1);
+    assert.equal(ch8Ex1.solvedCount, 2);
+    assert.equal(ch8Ex1.totalQuestions, 12);
+    assert.equal(ch8Ex2.solvedCount, 1);
+    assert.equal(ch8Ex2.totalQuestions, 7);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_banking_tax_questions_cgbse-g10-math-c8-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_banking_tax_questions_cgbse-g10-math-c8-ex2'
       )
     );
   });

@@ -320,6 +320,28 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c8': [
+    {
+      id: 'cgbse-g10-math-c8-ex1',
+      chapterId: 'cgbse-g10-math-c8',
+      name: 'Exercise 1: Recurring & Fixed Deposits',
+      description:
+        'Calculating interest, rate, and maturity amount for recurring deposits and compounded fixed deposits.',
+      order: 1,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c8-ex2',
+      chapterId: 'cgbse-g10-math-c8',
+      name: 'Exercise 2: Income Tax & Rebates',
+      description:
+        'Computing taxable income, savings and donation exemptions, tax slabs, education cess, and final-month tax.',
+      order: 2,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -398,6 +420,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh5 = id === 'cgbse-g10-math-c5';
         const isMathCh6 = id === 'cgbse-g10-math-c6';
         const isMathCh7 = id === 'cgbse-g10-math-c7';
+        const isMathCh8 = id === 'cgbse-g10-math-c8';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -420,6 +443,8 @@ export const fetchChaptersBySubject = async (
             ? 'Cartesian plane, distance formula, equidistant points, slope, and line equations.'
             : isMathCh7
             ? 'Linear and non-linear graphs, constant slope, parabolas, and reading real-life graphs.'
+            : isMathCh8
+            ? 'Recurring deposits, compounded fixed deposits, income tax slabs, exemptions, and cess.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

@@ -52,6 +52,11 @@ import {
   getRealProofsEx1Progress,
   getRealProofsEx2Progress,
   getRealProofsEx3Progress,
+  getRealSolidsEx1Progress,
+  getRealSolidsEx2Progress,
+  getRealSolidsEx3Progress,
+  getRealSolidsEx4Progress,
+  getRealSolidsEx5Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -384,6 +389,41 @@ export const ChaptersView: React.FC = () => {
     return getRealProofsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const solidsEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSolidsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const solidsEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSolidsEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const solidsEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSolidsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const solidsEx4Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSolidsEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const solidsEx5Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealSolidsEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -606,6 +646,26 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c14' &&
             Boolean(proofsEx3Progress?.hasStarted);
+          const showSolidsEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c15' &&
+            Boolean(solidsEx1Progress?.hasStarted);
+          const showSolidsEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c15' &&
+            Boolean(solidsEx2Progress?.hasStarted);
+          const showSolidsEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c15' &&
+            Boolean(solidsEx3Progress?.hasStarted);
+          const showSolidsEx4Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c15' &&
+            Boolean(solidsEx4Progress?.hasStarted);
+          const showSolidsEx5Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c15' &&
+            Boolean(solidsEx5Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -956,6 +1016,46 @@ export const ChaptersView: React.FC = () => {
                       {proofsEx3Progress.isComplete
                         ? 'Ex 3 Complete'
                         : `Ex 3: ${proofsEx3Progress.solvedCount}/${proofsEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSolidsEx1Progress && solidsEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {solidsEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${solidsEx1Progress.solvedCount}/${solidsEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSolidsEx2Progress && solidsEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {solidsEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${solidsEx2Progress.solvedCount}/${solidsEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSolidsEx3Progress && solidsEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {solidsEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${solidsEx3Progress.solvedCount}/${solidsEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSolidsEx4Progress && solidsEx4Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {solidsEx4Progress.isComplete
+                        ? 'Ex 4 Complete'
+                        : `Ex 4: ${solidsEx4Progress.solvedCount}/${solidsEx4Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showSolidsEx5Progress && solidsEx5Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {solidsEx5Progress.isComplete
+                        ? 'Ex 5 Complete'
+                        : `Ex 5: ${solidsEx5Progress.solvedCount}/${solidsEx5Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

@@ -48,6 +48,11 @@ import {
   getRealProofsEx1Progress,
   getRealProofsEx2Progress,
   getRealProofsEx3Progress,
+  getRealSolidsEx1Progress,
+  getRealSolidsEx2Progress,
+  getRealSolidsEx3Progress,
+  getRealSolidsEx4Progress,
+  getRealSolidsEx5Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -134,6 +139,14 @@ import {
   VERIFIED_PROOFS_EX2_QUESTIONS,
   VERIFIED_PROOFS_EX3_QUESTIONS,
 } from '../data/cgbseClass10MathProofsData';
+import {
+  SOLIDS_STORAGE_KEY_PREFIX,
+  VERIFIED_SOLIDS_EX1_QUESTIONS,
+  VERIFIED_SOLIDS_EX2_QUESTIONS,
+  VERIFIED_SOLIDS_EX3_QUESTIONS,
+  VERIFIED_SOLIDS_EX4_QUESTIONS,
+  VERIFIED_SOLIDS_EX5_QUESTIONS,
+} from '../data/cgbseClass10MathSolidsData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1721,5 +1734,91 @@ describe('homeProgress utilities', () => {
         'nieve_cgbse_g10_math_proofs_questions_cgbse-g10-math-c14-ex3'
       )
     );
+  });
+
+  it('persists Chapter 15 Surface Area and Volume of Solids Exercises 1-5 under dedicated keys without affecting Ch. 14', () => {
+    assert.equal(getRealSolidsEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSolidsEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSolidsEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSolidsEx4Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealSolidsEx5Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitModuleExerciseAttempt(
+      PROOFS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c14-ex3',
+      VERIFIED_PROOFS_EX3_QUESTIONS,
+      'cgbse-g10-math-c14-ex3-q5',
+      { questionType: 'mcq', selectedOptionId: 'opt-c' }
+    );
+
+    submitModuleExerciseAttempt(
+      SOLIDS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c15-ex1',
+      VERIFIED_SOLIDS_EX1_QUESTIONS,
+      VERIFIED_SOLIDS_EX1_QUESTIONS[0].id,
+      VERIFIED_SOLIDS_EX1_QUESTIONS[0].questionType === 'expression'
+        ? { questionType: 'expression', answer: VERIFIED_SOLIDS_EX1_QUESTIONS[0].expectedAnswer }
+        : VERIFIED_SOLIDS_EX1_QUESTIONS[0].questionType === 'mcq'
+          ? { questionType: 'mcq', selectedOptionId: VERIFIED_SOLIDS_EX1_QUESTIONS[0].correctOptionId }
+          : {
+              questionType: 'dual-input',
+              valueA: (VERIFIED_SOLIDS_EX1_QUESTIONS[0] as { fieldA: { expected: string } }).fieldA.expected,
+              valueB: (VERIFIED_SOLIDS_EX1_QUESTIONS[0] as { fieldB: { expected: string } }).fieldB.expected,
+            }
+    );
+    submitModuleExerciseAttempt(
+      SOLIDS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c15-ex2',
+      VERIFIED_SOLIDS_EX2_QUESTIONS,
+      'cgbse-g10-math-c15-ex2-q4',
+      { questionType: 'expression', answer: '68.75' }
+    );
+    submitModuleExerciseAttempt(
+      SOLIDS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c15-ex3',
+      VERIFIED_SOLIDS_EX3_QUESTIONS,
+      'cgbse-g10-math-c15-ex3-q2',
+      { questionType: 'mcq', selectedOptionId: 'opt-b' }
+    );
+    submitModuleExerciseAttempt(
+      SOLIDS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c15-ex4',
+      VERIFIED_SOLIDS_EX4_QUESTIONS,
+      'cgbse-g10-math-c15-ex4-q8',
+      { questionType: 'expression', answer: '179.67' }
+    );
+    submitModuleExerciseAttempt(
+      SOLIDS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c15-ex5',
+      VERIFIED_SOLIDS_EX5_QUESTIONS,
+      'cgbse-g10-math-c15-ex5-q5',
+      { questionType: 'expression', answer: '70.04' }
+    );
+
+    const ch14Ex3 = getRealProofsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch15Ex1 = getRealSolidsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch15Ex2 = getRealSolidsEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch15Ex3 = getRealSolidsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch15Ex4 = getRealSolidsEx4Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch15Ex5 = getRealSolidsEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch14Ex3 && ch15Ex1 && ch15Ex2 && ch15Ex3 && ch15Ex4 && ch15Ex5);
+    assert.equal(ch14Ex3.solvedCount, 1);
+    assert.equal(ch15Ex1.solvedCount, 1);
+    assert.equal(ch15Ex1.totalQuestions, 3);
+    assert.equal(ch15Ex2.solvedCount, 1);
+    assert.equal(ch15Ex2.totalQuestions, 16);
+    assert.equal(ch15Ex3.solvedCount, 1);
+    assert.equal(ch15Ex3.totalQuestions, 11);
+    assert.equal(ch15Ex4.solvedCount, 1);
+    assert.equal(ch15Ex4.totalQuestions, 13);
+    assert.equal(ch15Ex5.solvedCount, 1);
+    assert.equal(ch15Ex5.totalQuestions, 5);
+    for (let i = 1; i <= 5; i++) {
+      assert.ok(
+        globalThis.localStorage.getItem(
+          `nieve_cgbse_g10_math_solids_questions_cgbse-g10-math-c15-ex${i}`
+        )
+      );
+    }
   });
 });

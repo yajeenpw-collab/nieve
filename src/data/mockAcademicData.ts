@@ -554,6 +554,58 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c15': [
+    {
+      id: 'cgbse-g10-math-c15-ex1',
+      chapterId: 'cgbse-g10-math-c15',
+      name: 'Exercise 1: Diagonals of Cube & Cuboid',
+      description:
+        'Calculating face diagonals and space diagonals of cubes and cuboids using Pythagoras theorem.',
+      order: 1,
+      durationMinutes: 15,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c15-ex2',
+      chapterId: 'cgbse-g10-math-c15',
+      name: 'Exercise 2: Surface Area & Volume of Cylinders',
+      description:
+        'Curved and total surface area, painting and roller applications, capacity, melting, and recasting cylinders.',
+      order: 2,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c15-ex3',
+      chapterId: 'cgbse-g10-math-c15',
+      name: 'Exercise 3: Surface Area & Volume of Cones',
+      description:
+        'Slant height, curved and total surface area, tents, conical vessels, revolutions, and cylinder-cone ratios.',
+      order: 3,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c15-ex4',
+      chapterId: 'cgbse-g10-math-c15',
+      name: 'Exercise 4: Surface Area & Volume of Spheres',
+      description:
+        'Surface area, volume, melting and recasting spheres, balloons, and area-volume scaling ratios.',
+      order: 4,
+      durationMinutes: 40,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c15-ex5',
+      chapterId: 'cgbse-g10-math-c15',
+      name: 'Exercise 5: Combination of Solids',
+      description:
+        'Composite surface area and volume problems combining cubes, cuboids, cylinders, cones, spheres, and hemispheres.',
+      order: 5,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -639,6 +691,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh12 = id === 'cgbse-g10-math-c12';
         const isMathCh13 = id === 'cgbse-g10-math-c13';
         const isMathCh14 = id === 'cgbse-g10-math-c14';
+        const isMathCh15 = id === 'cgbse-g10-math-c15';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -675,6 +728,8 @@ export const fetchChaptersBySubject = async (
             ? 'Compass transfer, angle bisection, similar triangles, perpendiculars, quadrilaterals, incircle, and circumcircle.'
             : isMathCh14
             ? 'Mathematical statements, axioms, counterexamples, logical implications, negations, and deductive proofs.'
+            : isMathCh15
+            ? 'Diagonals of cubes and cuboids, cylinders, cones, spheres, hemispheres, and combinations of solids.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

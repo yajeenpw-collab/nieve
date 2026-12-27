@@ -238,6 +238,16 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Implications, Counterexamples & Negations'
       : topic.id === 'cgbse-g10-math-c14-ex3'
       ? 'Deductive Proofs & Algebraic Identities'
+      : topic.id === 'cgbse-g10-math-c15-ex1'
+      ? 'Diagonals of Cube & Cuboid'
+      : topic.id === 'cgbse-g10-math-c15-ex2'
+      ? 'Surface Area & Volume of Cylinders'
+      : topic.id === 'cgbse-g10-math-c15-ex3'
+      ? 'Surface Area & Volume of Cones'
+      : topic.id === 'cgbse-g10-math-c15-ex4'
+      ? 'Surface Area & Volume of Spheres'
+      : topic.id === 'cgbse-g10-math-c15-ex5'
+      ? 'Combination of Solids'
       : null;
 
   const solvedCount = useMemo(() => {

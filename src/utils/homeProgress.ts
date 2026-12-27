@@ -1298,6 +1298,96 @@ export function getRealCirclesEx5Progress(
   );
 }
 
+function getRealConstructionsExerciseProgress(
+  board: BoardType,
+  myClass: Grade | null,
+  exerciseId: string,
+  exerciseTitle: string,
+  totalQuestions: number
+): ExerciseProgressSummary | null {
+  if (board !== 'cgbse' || myClass?.id !== 'cgbse-g10') {
+    return null;
+  }
+
+  let savedList: Record<string, unknown>[] = [];
+  try {
+    const raw = localStorage.getItem(
+      `nieve_cgbse_g10_math_constructions_questions_${exerciseId}`
+    );
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      savedList = parsed.filter(
+        (item): item is Record<string, unknown> =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof (item as Record<string, unknown>).id === 'string'
+          )
+      );
+    }
+  } catch {
+    return null;
+  }
+
+  const solvedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted && q.isCorrect)
+  ).length;
+  const attemptedCount = savedList.filter(
+    (q) => Boolean(q.isSubmitted || (typeof q.attemptsCount === 'number' && q.attemptsCount > 0))
+  ).length;
+
+  return {
+    exerciseId,
+    subjectName: 'Mathematics',
+    chapterName: 'Geometrical Constructions',
+    exerciseTitle,
+    solvedCount,
+    attemptedCount,
+    totalQuestions,
+    hasStarted: attemptedCount > 0,
+    isComplete: solvedCount >= totalQuestions,
+  };
+}
+
+export function getRealConstructionsEx1Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealConstructionsExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c13-ex1',
+    'Exercise 1',
+    6
+  );
+}
+
+export function getRealConstructionsEx2Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealConstructionsExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c13-ex2',
+    'Exercise 2',
+    4
+  );
+}
+
+export function getRealConstructionsEx3Progress(
+  board: BoardType,
+  myClass: Grade | null
+): ExerciseProgressSummary | null {
+  return getRealConstructionsExerciseProgress(
+    board,
+    myClass,
+    'cgbse-g10-math-c13-ex3',
+    'Exercise 3',
+    12
+  );
+}
+
 /**
  * Builds the exact Grade -> Subject -> Chapter -> Topic resume target for CGBSE Class 10 Polynomials Exercise 1.
  */

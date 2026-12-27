@@ -226,6 +226,12 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Cyclic Quadrilaterals'
       : topic.id === 'cgbse-g10-math-c12-ex5'
       ? 'Tangents to a Circle'
+      : topic.id === 'cgbse-g10-math-c13-ex1'
+      ? 'Segments, Angles & Triangles'
+      : topic.id === 'cgbse-g10-math-c13-ex2'
+      ? 'Similar Triangles (Scale Factor)'
+      : topic.id === 'cgbse-g10-math-c13-ex3'
+      ? 'Perpendiculars, Quadrilaterals & Circles'
       : null;
 
   const solvedCount = useMemo(() => {

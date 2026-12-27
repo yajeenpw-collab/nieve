@@ -68,6 +68,11 @@ import {
   VERIFIED_CIRCLES_EX4_QUESTIONS,
   VERIFIED_CIRCLES_EX5_QUESTIONS,
 } from './cgbseClass10MathCirclesData';
+import {
+  VERIFIED_CONSTRUCTIONS_EX1_QUESTIONS,
+  VERIFIED_CONSTRUCTIONS_EX2_QUESTIONS,
+  VERIFIED_CONSTRUCTIONS_EX3_QUESTIONS,
+} from './cgbseClass10MathConstructionsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -136,10 +141,11 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(run1[9].id, 'cgbse-g10-math-c10');
   assert.equal(run1[10].id, 'cgbse-g10-math-c11');
   assert.equal(run1[11].id, 'cgbse-g10-math-c12');
-  assert.notEqual(run1[12].id, 'cgbse-g10-math-c13');
+  assert.equal(run1[12].id, 'cgbse-g10-math-c13');
+  assert.notEqual(run1[13].id, 'cgbse-g10-math-c14');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Geometrical Constructions'),
-    run1[12].id
+    buildStableChapterId('cgbse-g10-math', 'Proof of Mathematical Statements'),
+    run1[13].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -2515,4 +2521,108 @@ test('All 36 verified Chapter 12 (Circle and Tangents) questions across Exercise
       { isCorrect: true, answerCorrect: true }
     );
   }
+});
+
+test('All 22 verified Chapter 13 Geometrical Constructions questions evaluate accurately via evaluateExerciseQuestion', () => {
+  const ex1 = VERIFIED_CONSTRUCTIONS_EX1_QUESTIONS;
+  const ex2 = VERIFIED_CONSTRUCTIONS_EX2_QUESTIONS;
+  const ex3 = VERIFIED_CONSTRUCTIONS_EX3_QUESTIONS;
+  assert.equal(ex1.length, 6);
+  assert.equal(ex2.length, 4);
+  assert.equal(ex3.length, 12);
+
+  const allQuestions = [...ex1, ...ex2, ...ex3];
+  assert.equal(allQuestions.length, 22);
+
+  for (const q of allQuestions) {
+    assert.ok(q.steps && q.steps.length >= 3, `Expected numbered construction steps for ${q.id}`);
+    if (q.questionType === 'mcq') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: q.correctOptionId,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} correct option to pass`);
+      const wrongOpt = q.options.find((opt) => opt.id !== q.correctOptionId);
+      assert.ok(wrongOpt, `Expected distractor option for ${q.id}`);
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: wrongOpt.id,
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} distractor option to fail`);
+    } else if (q.questionType === 'expression') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: q.expectedAnswer,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} expected answer to pass`);
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: '999',
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} wrong answer to fail`);
+    } else {
+      assert.fail(`Unexpected question type ${q.questionType} in ${q.id}`);
+    }
+  }
+
+  const byId = (list: typeof allQuestions, id: string) => {
+    const found = list.find((item) => item.id === id);
+    assert.ok(found, `Missing question ${id}`);
+    return found;
+  };
+
+  // Explicit check: Ex 1 Q4(a) = No (r + s = 3.4 < 3.8 = t)
+  const ex1Q4a = byId(ex1, 'cgbse-g10-math-c13-ex1-q4a');
+  assert.equal(ex1Q4a.questionType, 'mcq');
+  assert.equal(ex1Q4a.options.find((o) => o.id === ex1Q4a.correctOptionId)?.text.startsWith('No'), true);
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex1Q4a, { questionType: 'mcq', selectedOptionId: 'opt-b' }),
+    { isCorrect: true, choiceCorrect: true }
+  );
+
+  // Explicit check: Ex 1 Q4(b) = No (degenerate 2.2 + 3.8 = 6.0)
+  const ex1Q4b = byId(ex1, 'cgbse-g10-math-c13-ex1-q4b');
+  assert.equal(ex1Q4b.questionType, 'mcq');
+  assert.equal(ex1Q4b.options.find((o) => o.id === ex1Q4b.correctOptionId)?.text.startsWith('No'), true);
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex1Q4b, { questionType: 'mcq', selectedOptionId: 'opt-b' }),
+    { isCorrect: true, choiceCorrect: true }
+  );
+  assert.ok(ex1Q4b.explanation.includes('5.0 cm'));
+
+  // Explicit check: Ex 1 Q5 = 180
+  for (const equiv of ['180', '180°']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(ex1, 'cgbse-g10-math-c13-ex1-q5'), {
+        questionType: 'expression',
+        answer: equiv,
+      }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Explicit check: Ex 2 Q2 enforces scale factor 4/3 for PQ = (3/4)AB
+  const ex2Q2 = byId(ex2, 'cgbse-g10-math-c13-ex2-q2');
+  assert.equal(ex2Q2.questionType, 'mcq');
+  const ex2Q2CorrectText = ex2Q2.options.find((o) => o.id === ex2Q2.correctOptionId)?.text ?? '';
+  assert.ok(ex2Q2CorrectText.includes('4/3'));
+  assert.ok(ex2Q2CorrectText.includes('join Q₃ to R'));
+  assert.ok(ex2Q2CorrectText.includes('Q₄'));
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2Q2, { questionType: 'mcq', selectedOptionId: 'opt-a' }),
+    { isCorrect: false, choiceCorrect: false }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex2Q2, { questionType: 'mcq', selectedOptionId: 'opt-c' }),
+    { isCorrect: true, choiceCorrect: true }
+  );
+
+  // Explicit check: Ex 3 Q5 = Yes (incentre and circumcentre coincide in equilateral triangle)
+  const ex3Q5 = byId(ex3, 'cgbse-g10-math-c13-ex3-q5');
+  assert.equal(ex3Q5.questionType, 'mcq');
+  assert.equal(ex3Q5.options.find((o) => o.id === ex3Q5.correctOptionId)?.text.startsWith('Yes'), true);
+  assert.deepEqual(
+    evaluateExerciseQuestion(ex3Q5, { questionType: 'mcq', selectedOptionId: 'opt-a' }),
+    { isCorrect: true, choiceCorrect: true }
+  );
 });

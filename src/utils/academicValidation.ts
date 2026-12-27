@@ -43,6 +43,7 @@ const LEGACY_CHAPTER_IDS: Record<string, string> = {
   'cgbse-g10-math::Height and Distance: Trigonometrical Applications': 'cgbse-g10-math-c10',
   'cgbse-g10-math::Similarity in Geometrical Shapes': 'cgbse-g10-math-c11',
   'cgbse-g10-math::Circle and Tangents': 'cgbse-g10-math-c12',
+  'cgbse-g10-math::Geometrical Constructions': 'cgbse-g10-math-c13',
   'cgbse-g10-hin::चंद्रगहना से लौटती बेर': 'cgbse-g10-hin-c1',
 };
 

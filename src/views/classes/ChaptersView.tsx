@@ -46,6 +46,9 @@ import {
   getRealCirclesEx3Progress,
   getRealCirclesEx4Progress,
   getRealCirclesEx5Progress,
+  getRealConstructionsEx1Progress,
+  getRealConstructionsEx2Progress,
+  getRealConstructionsEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -336,6 +339,27 @@ export const ChaptersView: React.FC = () => {
     return getRealCirclesEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const constructionsEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealConstructionsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const constructionsEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealConstructionsEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const constructionsEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealConstructionsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -534,6 +558,18 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c12' &&
             Boolean(circlesEx5Progress?.hasStarted);
+          const showConstructionsEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c13' &&
+            Boolean(constructionsEx1Progress?.hasStarted);
+          const showConstructionsEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c13' &&
+            Boolean(constructionsEx2Progress?.hasStarted);
+          const showConstructionsEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c13' &&
+            Boolean(constructionsEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -836,6 +872,30 @@ export const ChaptersView: React.FC = () => {
                       {circlesEx5Progress.isComplete
                         ? 'Ex 5 Complete'
                         : `Ex 5: ${circlesEx5Progress.solvedCount}/${circlesEx5Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showConstructionsEx1Progress && constructionsEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {constructionsEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${constructionsEx1Progress.solvedCount}/${constructionsEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showConstructionsEx2Progress && constructionsEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {constructionsEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${constructionsEx2Progress.solvedCount}/${constructionsEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showConstructionsEx3Progress && constructionsEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {constructionsEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${constructionsEx3Progress.solvedCount}/${constructionsEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

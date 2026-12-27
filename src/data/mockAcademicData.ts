@@ -490,6 +490,38 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c13': [
+    {
+      id: 'cgbse-g10-math-c13-ex1',
+      chapterId: 'cgbse-g10-math-c13',
+      name: 'Exercise 1: Segments, Angles & Triangles',
+      description:
+        'Compass transfer of line segments, angle bisection strategies, triangle inequality checks, and angle-sum verification.',
+      order: 1,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c13-ex2',
+      chapterId: 'cgbse-g10-math-c13',
+      name: 'Exercise 2: Similar Triangles (Scale Factor)',
+      description:
+        'Constructing similar triangles using ray division and parallel lines for both proper and improper scale factors.',
+      order: 2,
+      durationMinutes: 25,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c13-ex3',
+      chapterId: 'cgbse-g10-math-c13',
+      name: 'Exercise 3: Perpendiculars, Quadrilaterals, Incircle & Circumcircle',
+      description:
+        'Perpendicular bisectors, parallel lines, quadrilaterals, circumcircle, incircle, and finding the centre of a circle.',
+      order: 3,
+      durationMinutes: 45,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -573,6 +605,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh10 = id === 'cgbse-g10-math-c10';
         const isMathCh11 = id === 'cgbse-g10-math-c11';
         const isMathCh12 = id === 'cgbse-g10-math-c12';
+        const isMathCh13 = id === 'cgbse-g10-math-c13';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -605,6 +638,8 @@ export const fetchChaptersBySubject = async (
             ? 'Scale factors, Basic Proportionality Theorem, similar polygons, triangle areas, and Pythagoras theorem.'
             : isMathCh12
             ? 'Chords, equidistance from the centre, arc/inscribed angles, cyclic quadrilaterals, and tangents.'
+            : isMathCh13
+            ? 'Compass transfer, angle bisection, similar triangles, perpendiculars, quadrilaterals, incircle, and circumcircle.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

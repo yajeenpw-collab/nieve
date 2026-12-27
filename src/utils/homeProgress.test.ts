@@ -42,6 +42,9 @@ import {
   getRealCirclesEx3Progress,
   getRealCirclesEx4Progress,
   getRealCirclesEx5Progress,
+  getRealConstructionsEx1Progress,
+  getRealConstructionsEx2Progress,
+  getRealConstructionsEx3Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -116,6 +119,12 @@ import {
   VERIFIED_CIRCLES_EX4_QUESTIONS,
   VERIFIED_CIRCLES_EX5_QUESTIONS,
 } from '../data/cgbseClass10MathCirclesData';
+import {
+  CONSTRUCTIONS_STORAGE_KEY_PREFIX,
+  VERIFIED_CONSTRUCTIONS_EX1_QUESTIONS,
+  VERIFIED_CONSTRUCTIONS_EX2_QUESTIONS,
+  VERIFIED_CONSTRUCTIONS_EX3_QUESTIONS,
+} from '../data/cgbseClass10MathConstructionsData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1573,6 +1582,70 @@ describe('homeProgress utilities', () => {
     assert.ok(
       globalThis.localStorage.getItem(
         'nieve_cgbse_g10_math_circles_questions_cgbse-g10-math-c12-ex5'
+      )
+    );
+  });
+
+  it('persists Chapter 13 Geometrical Constructions Exercises 1-3 under dedicated keys without affecting Ch. 12', () => {
+    assert.equal(getRealConstructionsEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealConstructionsEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealConstructionsEx3Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitModuleExerciseAttempt(
+      CIRCLES_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c12-ex5',
+      VERIFIED_CIRCLES_EX5_QUESTIONS,
+      'cgbse-g10-math-c12-ex5-q2',
+      { questionType: 'expression', answer: '40' }
+    );
+
+    submitModuleExerciseAttempt(
+      CONSTRUCTIONS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c13-ex1',
+      VERIFIED_CONSTRUCTIONS_EX1_QUESTIONS,
+      'cgbse-g10-math-c13-ex1-q5',
+      { questionType: 'expression', answer: '180' }
+    );
+    submitModuleExerciseAttempt(
+      CONSTRUCTIONS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c13-ex2',
+      VERIFIED_CONSTRUCTIONS_EX2_QUESTIONS,
+      'cgbse-g10-math-c13-ex2-q2',
+      { questionType: 'mcq', selectedOptionId: 'opt-c' }
+    );
+    submitModuleExerciseAttempt(
+      CONSTRUCTIONS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c13-ex3',
+      VERIFIED_CONSTRUCTIONS_EX3_QUESTIONS,
+      'cgbse-g10-math-c13-ex3-q5',
+      { questionType: 'mcq', selectedOptionId: 'opt-a' }
+    );
+
+    const ch12Ex5 = getRealCirclesEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch13Ex1 = getRealConstructionsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch13Ex2 = getRealConstructionsEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch13Ex3 = getRealConstructionsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch12Ex5 && ch13Ex1 && ch13Ex2 && ch13Ex3);
+    assert.equal(ch12Ex5.solvedCount, 1);
+    assert.equal(ch13Ex1.solvedCount, 1);
+    assert.equal(ch13Ex1.totalQuestions, 6);
+    assert.equal(ch13Ex2.solvedCount, 1);
+    assert.equal(ch13Ex2.totalQuestions, 4);
+    assert.equal(ch13Ex3.solvedCount, 1);
+    assert.equal(ch13Ex3.totalQuestions, 12);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_constructions_questions_cgbse-g10-math-c13-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_constructions_questions_cgbse-g10-math-c13-ex2'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_constructions_questions_cgbse-g10-math-c13-ex3'
       )
     );
   });

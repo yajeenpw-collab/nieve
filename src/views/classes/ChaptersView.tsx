@@ -49,6 +49,9 @@ import {
   getRealConstructionsEx1Progress,
   getRealConstructionsEx2Progress,
   getRealConstructionsEx3Progress,
+  getRealProofsEx1Progress,
+  getRealProofsEx2Progress,
+  getRealProofsEx3Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -360,6 +363,27 @@ export const ChaptersView: React.FC = () => {
     return getRealConstructionsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const proofsEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealProofsEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const proofsEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealProofsEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const proofsEx3Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealProofsEx3Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -570,6 +594,18 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c13' &&
             Boolean(constructionsEx3Progress?.hasStarted);
+          const showProofsEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c14' &&
+            Boolean(proofsEx1Progress?.hasStarted);
+          const showProofsEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c14' &&
+            Boolean(proofsEx2Progress?.hasStarted);
+          const showProofsEx3Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c14' &&
+            Boolean(proofsEx3Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -896,6 +932,30 @@ export const ChaptersView: React.FC = () => {
                       {constructionsEx3Progress.isComplete
                         ? 'Ex 3 Complete'
                         : `Ex 3: ${constructionsEx3Progress.solvedCount}/${constructionsEx3Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showProofsEx1Progress && proofsEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {proofsEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${proofsEx1Progress.solvedCount}/${proofsEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showProofsEx2Progress && proofsEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {proofsEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${proofsEx2Progress.solvedCount}/${proofsEx2Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showProofsEx3Progress && proofsEx3Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {proofsEx3Progress.isComplete
+                        ? 'Ex 3 Complete'
+                        : `Ex 3: ${proofsEx3Progress.solvedCount}/${proofsEx3Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

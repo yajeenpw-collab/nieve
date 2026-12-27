@@ -522,6 +522,38 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c14': [
+    {
+      id: 'cgbse-g10-math-c14-ex1',
+      chapterId: 'cgbse-g10-math-c14',
+      name: 'Exercise 1: Mathematical Statements, Axioms & Definitions',
+      description:
+        'Evaluating truth values of mathematical statements, applying axioms and definitions, and identifying permissible rational values.',
+      order: 1,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c14-ex2',
+      chapterId: 'cgbse-g10-math-c14',
+      name: 'Exercise 2: Logical Implications, Counterexamples & Negations',
+      description:
+        'Symbolic form, counterexamples, quantifiers, negations, and one-way vs. two-way implications.',
+      order: 2,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c14-ex3',
+      chapterId: 'cgbse-g10-math-c14',
+      name: 'Exercise 3: Deductive Proofs & Algebraic Identities',
+      description:
+        'Step-by-step deductive proofs for polygon angles, arithmetic progressions, consecutive integers, and divisibility.',
+      order: 3,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -606,6 +638,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh11 = id === 'cgbse-g10-math-c11';
         const isMathCh12 = id === 'cgbse-g10-math-c12';
         const isMathCh13 = id === 'cgbse-g10-math-c13';
+        const isMathCh14 = id === 'cgbse-g10-math-c14';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -640,6 +673,8 @@ export const fetchChaptersBySubject = async (
             ? 'Chords, equidistance from the centre, arc/inscribed angles, cyclic quadrilaterals, and tangents.'
             : isMathCh13
             ? 'Compass transfer, angle bisection, similar triangles, perpendiculars, quadrilaterals, incircle, and circumcircle.'
+            : isMathCh14
+            ? 'Mathematical statements, axioms, counterexamples, logical implications, negations, and deductive proofs.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

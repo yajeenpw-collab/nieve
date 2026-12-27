@@ -73,6 +73,11 @@ import {
   VERIFIED_CONSTRUCTIONS_EX2_QUESTIONS,
   VERIFIED_CONSTRUCTIONS_EX3_QUESTIONS,
 } from './cgbseClass10MathConstructionsData';
+import {
+  VERIFIED_PROOFS_EX1_QUESTIONS,
+  VERIFIED_PROOFS_EX2_QUESTIONS,
+  VERIFIED_PROOFS_EX3_QUESTIONS,
+} from './cgbseClass10MathProofsData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -142,10 +147,11 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(run1[10].id, 'cgbse-g10-math-c11');
   assert.equal(run1[11].id, 'cgbse-g10-math-c12');
   assert.equal(run1[12].id, 'cgbse-g10-math-c13');
-  assert.notEqual(run1[13].id, 'cgbse-g10-math-c14');
+  assert.equal(run1[13].id, 'cgbse-g10-math-c14');
+  assert.notEqual(run1[14].id, 'cgbse-g10-math-c15');
   assert.equal(
-    buildStableChapterId('cgbse-g10-math', 'Proof of Mathematical Statements'),
-    run1[13].id
+    buildStableChapterId('cgbse-g10-math', 'Surface Area and Volume of Solids'),
+    run1[14].id
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -2625,4 +2631,156 @@ test('All 22 verified Chapter 13 Geometrical Constructions questions evaluate ac
     evaluateExerciseQuestion(ex3Q5, { questionType: 'mcq', selectedOptionId: 'opt-a' }),
     { isCorrect: true, choiceCorrect: true }
   );
+});
+
+test('All 32 verified Chapter 14 Proof of Mathematical Statements questions evaluate accurately via evaluateExerciseQuestion', () => {
+  const ex1 = VERIFIED_PROOFS_EX1_QUESTIONS;
+  const ex2 = VERIFIED_PROOFS_EX2_QUESTIONS;
+  const ex3 = VERIFIED_PROOFS_EX3_QUESTIONS;
+  assert.equal(ex1.length, 15);
+  assert.equal(ex2.length, 12);
+  assert.equal(ex3.length, 5);
+
+  const allQuestions = [...ex1, ...ex2, ...ex3];
+  assert.equal(allQuestions.length, 32);
+
+  for (const q of allQuestions) {
+    assert.ok(q.steps && q.steps.length >= 3, `Expected step-by-step proof for ${q.id}`);
+    if (q.questionType === 'mcq') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: q.correctOptionId,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} correct option to pass`);
+      const wrongOpt = q.options.find((opt) => opt.id !== q.correctOptionId);
+      assert.ok(wrongOpt, `Expected distractor option for ${q.id}`);
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: wrongOpt.id,
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} distractor option to fail`);
+    } else if (q.questionType === 'expression') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: q.expectedAnswer,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} expected answer to pass`);
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: '999',
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} wrong answer to fail`);
+    } else if (q.questionType === 'dual-input') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'dual-input',
+        valueA: q.fieldA.expected,
+        valueB: q.fieldB.expected,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} expected pair to pass`);
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'dual-input',
+        valueA: '0',
+        valueB: '1',
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} wrong pair to fail`);
+    } else {
+      assert.fail(`Unexpected question type ${q.questionType} in ${q.id}`);
+    }
+  }
+
+  const byId = (list: typeof allQuestions, id: string) => {
+    const found = list.find((item) => item.id === id);
+    assert.ok(found, `Missing question ${id}`);
+    return found;
+  };
+
+  // Explicit check: Ex 1 Q1(i)–(ix) exact boolean truth values
+  const expectedEx1Booleans: Array<[string, 'Yes' | 'No']> = [
+    ['cgbse-g10-math-c14-ex1-q1-1', 'No'],
+    ['cgbse-g10-math-c14-ex1-q1-2', 'Yes'],
+    ['cgbse-g10-math-c14-ex1-q1-3', 'Yes'],
+    ['cgbse-g10-math-c14-ex1-q1-4', 'No'],
+    ['cgbse-g10-math-c14-ex1-q1-5', 'No'],
+    ['cgbse-g10-math-c14-ex1-q1-6', 'No'],
+    ['cgbse-g10-math-c14-ex1-q1-7', 'Yes'],
+    ['cgbse-g10-math-c14-ex1-q1-8', 'No'],
+    ['cgbse-g10-math-c14-ex1-q1-9', 'Yes'],
+  ];
+  for (const [id, expectedPrefix] of expectedEx1Booleans) {
+    const q = byId(ex1, id);
+    assert.equal(q.questionType, 'mcq');
+    const correctText = q.options.find((o) => o.id === q.correctOptionId)?.text ?? '';
+    assert.equal(
+      correctText.startsWith(expectedPrefix),
+      true,
+      `Expected ${id} to start with ${expectedPrefix}, got "${correctText}"`
+    );
+  }
+
+  // Explicit check: Ex 1 Q5(iv) = 5
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(ex1, 'cgbse-g10-math-c14-ex1-q5-4'), {
+      questionType: 'expression',
+      answer: '5',
+    }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Explicit check: Ex 1 Q5(v) = unordered {5, -5}
+  for (const [a, b] of [
+    ['5', '-5'],
+    ['-5', '5'],
+  ]) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(byId(ex1, 'cgbse-g10-math-c14-ex1-q5-5'), {
+        questionType: 'dual-input',
+        valueA: a,
+        valueB: b,
+      }),
+      { isCorrect: true, fieldACorrect: true, fieldBCorrect: true }
+    );
+  }
+
+  // Explicit check: Ex 2 Q2(b) = No (x = -1 counterexample over I/R)
+  const ex2Q2b = byId(ex2, 'cgbse-g10-math-c14-ex2-q2b');
+  assert.equal(ex2Q2b.questionType, 'mcq');
+  assert.equal(
+    ex2Q2b.options.find((o) => o.id === ex2Q2b.correctOptionId)?.text.startsWith('No'),
+    true
+  );
+  assert.ok(ex2Q2b.explanation.includes('−1'));
+
+  // Explicit check: Ex 2 Q3(i)–(v) exact boolean truth values
+  const expectedEx2Q3Booleans: Array<[string, 'Yes' | 'No']> = [
+    ['cgbse-g10-math-c14-ex2-q3-1', 'No'],
+    ['cgbse-g10-math-c14-ex2-q3-2', 'Yes'],
+    ['cgbse-g10-math-c14-ex2-q3-3', 'No'],
+    ['cgbse-g10-math-c14-ex2-q3-4', 'Yes'],
+    ['cgbse-g10-math-c14-ex2-q3-5', 'No'],
+  ];
+  for (const [id, expectedPrefix] of expectedEx2Q3Booleans) {
+    const q = byId(ex2, id);
+    assert.equal(q.questionType, 'mcq');
+    const correctText = q.options.find((o) => o.id === q.correctOptionId)?.text ?? '';
+    assert.equal(
+      correctText.startsWith(expectedPrefix),
+      true,
+      `Expected ${id} to start with ${expectedPrefix}, got "${correctText}"`
+    );
+  }
+
+  // Explicit check: Ex 3 Q2 uses a_n (not S_n), Q3 does not say "odd numbers", Q5 proves 4m + 1
+  const ex3Q2 = byId(ex3, 'cgbse-g10-math-c14-ex3-q2');
+  assert.ok(ex3Q2.questionText.includes('a_n'));
+  assert.equal(ex3Q2.questionText.includes('S_n'), false);
+
+  const ex3Q3 = byId(ex3, 'cgbse-g10-math-c14-ex3-q3');
+  assert.equal(ex3Q3.questionType, 'mcq');
+  assert.equal(ex3Q3.explanation.toLowerCase().includes('odd numbers'), false);
+  assert.ok(ex3Q3.explanation.includes('6k'));
+
+  const ex3Q5 = byId(ex3, 'cgbse-g10-math-c14-ex3-q5');
+  assert.equal(ex3Q5.questionType, 'mcq');
+  assert.ok(ex3Q5.explanation.includes('4m + 1'));
+  assert.ok(ex3Q5.explanation.includes('2x(x + 1) + 1'));
 });

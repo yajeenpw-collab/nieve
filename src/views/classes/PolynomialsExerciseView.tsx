@@ -232,6 +232,12 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Similar Triangles (Scale Factor)'
       : topic.id === 'cgbse-g10-math-c13-ex3'
       ? 'Perpendiculars, Quadrilaterals & Circles'
+      : topic.id === 'cgbse-g10-math-c14-ex1'
+      ? 'Statements, Axioms & Definitions'
+      : topic.id === 'cgbse-g10-math-c14-ex2'
+      ? 'Implications, Counterexamples & Negations'
+      : topic.id === 'cgbse-g10-math-c14-ex3'
+      ? 'Deductive Proofs & Algebraic Identities'
       : null;
 
   const solvedCount = useMemo(() => {

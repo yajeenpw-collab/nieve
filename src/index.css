@@ -7,8 +7,29 @@
     --font-mono: 'JetBrains Mono', monospace;
   }
 
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
+  }
+
   body {
     font-family: var(--font-sans);
+  }
+
+  @media (max-width: 639px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 }
 

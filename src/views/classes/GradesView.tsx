@@ -98,7 +98,7 @@ export const GradesView: React.FC = () => {
   const myClassReadiness = myClass ? getGradeReadiness(myClass.id, board) : null;
 
   return (
-    <div className="space-y-10">
+    <div className="w-full min-w-0 space-y-10">
       {/* My Class Banner */}
       <div>
         {myClass ? (
@@ -109,8 +109,8 @@ export const GradesView: React.FC = () => {
           >
             <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-linear-to-l from-blue-100/50 to-transparent pointer-events-none" />
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-              <div className="flex items-center gap-4 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10 min-w-0">
+              <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-white border border-blue-100 flex items-center justify-center text-blue-600 shadow-sm shrink-0">
                   <GraduationCap className="w-6 h-6" />
                 </div>
@@ -244,7 +244,7 @@ export const GradesView: React.FC = () => {
                       key={grade.id}
                       variant="default"
                       padding="md"
-                      className={`flex flex-col h-full transition-all duration-200 hover:shadow-md hover:border-blue-300 ${
+                      className={`w-full min-w-0 box-border flex flex-col h-full transition-all duration-200 hover:shadow-md hover:border-blue-300 ${
                         isActive ? 'ring-2 ring-blue-500 border-transparent' : ''
                       }`}
                     >
@@ -253,7 +253,7 @@ export const GradesView: React.FC = () => {
                         type="button"
                         onClick={() => setSelectedGrade(grade)}
                         aria-label={`Browse ${grade.name} curriculum`}
-                        className="flex-1 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg cursor-pointer"
+                        className="w-full min-w-0 flex-1 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg cursor-pointer"
                       >
                         <div className="flex justify-between items-start gap-2 mb-3">
                           <div
@@ -302,7 +302,7 @@ export const GradesView: React.FC = () => {
                       </button>
 
                       {/* Distinct Footer Actions: Browse vs. Set as My Class */}
-                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 min-w-0">
                         {isActive ? (
                           <button
                             type="button"
@@ -326,7 +326,7 @@ export const GradesView: React.FC = () => {
                               type="button"
                               onClick={() => setMyClass(grade)}
                               aria-label={`Set ${grade.name} as My Class`}
-                              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                              className="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             >
                               Set as My Class
                             </button>

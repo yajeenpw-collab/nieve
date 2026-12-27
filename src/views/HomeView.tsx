@@ -191,14 +191,14 @@ export const HomeView: React.FC = () => {
       : 0;
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="w-full min-w-0 space-y-8 pb-8">
       {/* Hero / Continue Learning Card */}
       <Card
         padding="lg"
         className="border-slate-200 bg-white shadow-2xs"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 min-w-0">
+          <div className="space-y-3 max-w-2xl min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-700">
               <span className="inline-flex items-center gap-1.5">
                 <GraduationCap className="w-4 h-4 text-blue-600 shrink-0" />
@@ -257,7 +257,7 @@ export const HomeView: React.FC = () => {
             )}
           </div>
 
-          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 w-full lg:w-auto lg:shrink-0 min-w-0">
             {myClass ? (
               <>
                 <Button
@@ -455,7 +455,7 @@ export const HomeView: React.FC = () => {
             </div>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
             {subjects.map((subject) => {
               const isLive = hasLiveSubjectContent(subject.id, board);
               return (
@@ -464,9 +464,9 @@ export const HomeView: React.FC = () => {
                   variant="interactive"
                   padding="md"
                   onClick={() => handleOpenSubject(subject)}
-                  className="flex flex-col justify-between h-full group"
+                  className="w-full min-w-0 box-border flex flex-col justify-between h-full group"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <div
                         className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${getSubjectThemeClasses(
@@ -515,16 +515,16 @@ export const HomeView: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
           {studyTools.map((tool) => (
             <Card
               key={tool.id}
               variant="interactive"
               padding="md"
               onClick={() => setActiveSection(tool.id)}
-              className="flex flex-col justify-between group"
+              className="w-full min-w-0 box-border flex flex-col justify-between group"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center group-hover:bg-blue-50 group-hover:border-blue-200 transition-colors shrink-0">
                     {tool.icon}

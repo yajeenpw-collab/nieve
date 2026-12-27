@@ -24,7 +24,7 @@ export const ClassesBreadcrumbs: React.FC = () => {
   return (
     <nav
       aria-label="Curriculum Breadcrumb"
-      className="flex items-center space-x-1.5 text-xs text-slate-600 mb-6 overflow-x-auto no-scrollbar pb-2"
+      className="w-full max-w-full min-w-0 flex items-center space-x-1.5 text-xs text-slate-600 mb-6 overflow-x-auto no-scrollbar pb-2"
     >
       <button
         onClick={() => setSelectedGrade(null)}

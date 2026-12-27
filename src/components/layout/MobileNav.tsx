@@ -8,6 +8,7 @@ import { BrandLogo } from '../brand/BrandLogo';
 import { NavIcon } from '../common/NavIcon';
 import { Badge } from '../ui/Badge';
 import { formatBoardClassLabel } from '../../utils/homeProgress';
+import { PWAInstallButton } from '../pwa/PWAInstallButton';
 
 export const MobileNav: React.FC = () => {
   const { mobileMenuOpen, setMobileMenuOpen, activeSection, setActiveSection } = useNavigation();
@@ -35,7 +36,7 @@ export const MobileNav: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 280 }}
-            className="relative w-4/5 max-w-xs bg-white h-full max-h-screen shadow-2xl flex flex-col z-10 overflow-hidden"
+            className="relative w-4/5 max-w-xs bg-white h-dvh max-h-dvh shadow-2xl flex flex-col z-10 overflow-hidden pt-[env(safe-area-inset-top)]"
           >
             {/* Drawer Header */}
             <div className="h-14 sm:h-16 flex items-center justify-between px-4 border-b border-slate-100 shrink-0">
@@ -95,7 +96,7 @@ export const MobileNav: React.FC = () => {
             </div>
 
             {/* Student Active Board & Class Context Footer + Profile Link */}
-            <div className="p-3 border-t border-slate-100 bg-slate-50/70 shrink-0 space-y-2">
+            <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 bg-slate-50/70 shrink-0 space-y-2">
               <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200/80">
                 <GraduationCap className="w-4 h-4 text-blue-600 shrink-0" />
                 <div className="flex flex-col min-w-0">
@@ -107,6 +108,7 @@ export const MobileNav: React.FC = () => {
                   </span>
                 </div>
               </div>
+              <PWAInstallButton />
               <button
                 onClick={() => setActiveSection('profile')}
                 className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors ${

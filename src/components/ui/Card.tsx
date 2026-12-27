@@ -14,9 +14,9 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   const paddingClasses = {
     none: '',
-    sm: 'p-4',
-    md: 'p-5 sm:p-6',
-    lg: 'p-6 sm:p-8',
+    sm: 'p-3.5 sm:p-4',
+    md: 'p-4 sm:p-6',
+    lg: 'p-4 sm:p-6 lg:p-8',
   };
 
   const variantClasses = {
@@ -32,7 +32,7 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`${variantClasses[variant]} ${paddingClasses[padding]} ${className}`}
+      className={`w-full min-w-0 box-border ${variantClasses[variant]} ${paddingClasses[padding]} ${className}`}
       {...props}
     >
       {children}

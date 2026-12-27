@@ -70,20 +70,20 @@ export const SubjectsView: React.FC = () => {
     ];
 
     return (
-      <div className="space-y-6">
+      <div className="w-full min-w-0 space-y-6">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-bold text-slate-900 tracking-tight">Select your Stream</h2>
           <p className="text-sm text-slate-600">
             Choose an academic stream to view the corresponding curriculum for {selectedGrade.name}.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 min-w-0">
           {streams.map((stream) => (
             <button
               key={stream.id}
               type="button"
               onClick={() => setSelectedStream(stream.id)}
-              className="bg-white border border-slate-200/90 rounded-xl shadow-2xs hover:shadow-md hover:border-blue-300 transition-all duration-200 cursor-pointer p-6 sm:p-8 flex flex-col items-center text-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="w-full min-w-0 box-border bg-white border border-slate-200/90 rounded-xl shadow-2xs hover:shadow-md hover:border-blue-300 transition-all duration-200 cursor-pointer p-4 sm:p-6 lg:p-8 flex flex-col items-center text-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${stream.color}`}>
                 {stream.icon}
@@ -153,8 +153,8 @@ export const SubjectsView: React.FC = () => {
   ).length;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+    <div className="w-full min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 min-w-0">
         <span className="tabular-nums">
           {readySubjectsCount > 0 ? (
             <>
@@ -170,7 +170,7 @@ export const SubjectsView: React.FC = () => {
       </div>
 
       {/* Preserves textbook subject order and clean responsive grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
         {subjects.map((subject) => {
           const readiness = getSubjectReadiness(subject.id, board, subject.totalChapters);
 
@@ -179,13 +179,13 @@ export const SubjectsView: React.FC = () => {
               key={subject.id}
               type="button"
               onClick={() => setSelectedSubject(subject)}
-              className={`bg-white rounded-xl shadow-2xs hover:shadow-md transition-all duration-200 cursor-pointer p-5 sm:p-6 flex flex-col justify-between h-full text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 border ${
+              className={`w-full min-w-0 box-border bg-white rounded-xl shadow-2xs hover:shadow-md transition-all duration-200 cursor-pointer p-4 sm:p-6 flex flex-col justify-between h-full text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 border ${
                 readiness.isReady
                   ? 'border-slate-200 hover:border-blue-300'
                   : 'border-slate-200/80 hover:border-slate-300'
               }`}
             >
-              <div className="w-full">
+              <div className="w-full min-w-0">
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors shrink-0 ${getThemeClasses(

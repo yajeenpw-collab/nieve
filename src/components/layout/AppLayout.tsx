@@ -10,7 +10,7 @@ interface AppLayoutProps {
 
 export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   return (
-    <div id="app-root-layout" className="flex h-screen w-full bg-slate-50 overflow-hidden font-sans">
+    <div id="app-root-layout" className="flex h-dvh w-full max-w-full bg-slate-50 overflow-x-clip overflow-y-hidden font-sans">
       {/* Desktop Collapsible Sidebar */}
       <Sidebar />
 
@@ -18,11 +18,11 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       <MobileNav />
 
       {/* Main Content Area */}
-      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+      <div className="flex flex-col flex-1 min-w-0 max-w-full overflow-x-clip overflow-y-hidden">
         <TopBar />
         <BoardSelector />
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          <div className="max-w-7xl mx-auto w-full">
+        <main className="flex-1 min-h-0 w-full max-w-full min-w-0 overflow-y-auto overflow-x-clip px-3 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 lg:p-8">
+          <div className="max-w-7xl mx-auto w-full min-w-0">
             {children}
           </div>
         </main>

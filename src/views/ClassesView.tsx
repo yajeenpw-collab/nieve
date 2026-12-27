@@ -49,7 +49,7 @@ const ClassesContent: React.FC = () => {
   }
 
   return (
-    <div className={isInStudyView ? 'space-y-3.5' : 'space-y-6'}>
+    <div className={`w-full min-w-0 ${isInStudyView ? 'space-y-3.5' : 'space-y-6'}`}>
       {!isInStudyView && (
         <SectionHeader
           title={title}
@@ -62,7 +62,7 @@ const ClassesContent: React.FC = () => {
 
       <ClassesBreadcrumbs />
 
-      <div className="pb-10">
+      <div className="w-full min-w-0 pb-10">
         {!selectedGrade && <GradesView />}
         {selectedGrade && !selectedSubject && <SubjectsView />}
         {selectedSubject && !selectedChapter && <ChaptersView />}

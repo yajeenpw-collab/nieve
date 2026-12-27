@@ -477,8 +477,8 @@ export const ChaptersView: React.FC = () => {
   ).length;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+    <div className="w-full min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 min-w-0">
         <span className="tabular-nums">
           {readyChaptersCount > 0 ? (
             <>
@@ -493,7 +493,7 @@ export const ChaptersView: React.FC = () => {
         </span>
       </div>
 
-      <div className="space-y-3">
+      <div className="w-full min-w-0 space-y-3">
         {chapters.map((chapter) => {
           const readiness = getChapterReadiness(chapter.id, board);
           const displayTitle = formatChapterDisplayTitle(chapter.name);
@@ -697,9 +697,9 @@ export const ChaptersView: React.FC = () => {
                 key={chapter.id}
                 type="button"
                 onClick={() => setSelectedChapter(chapter)}
-                className="w-full text-left bg-white border border-slate-200/90 rounded-xl shadow-2xs hover:shadow-md hover:border-blue-300 transition-all duration-200 cursor-pointer p-4 sm:p-5 group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="w-full min-w-0 box-border text-left bg-white border border-slate-200/90 rounded-xl shadow-2xs hover:shadow-md hover:border-blue-300 transition-all duration-200 cursor-pointer p-3.5 sm:p-5 group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
-                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-700 font-mono tabular-nums text-sm font-bold shrink-0">
                     {orderLabel}
                   </div>
@@ -713,7 +713,7 @@ export const ChaptersView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-center pl-13 sm:pl-0">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0 max-w-full sm:shrink-0 self-start sm:self-center">
                   {showPolyProgress && polynomialsProgress && (
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
@@ -1117,9 +1117,9 @@ export const ChaptersView: React.FC = () => {
             <div
               key={chapter.id}
               aria-disabled="true"
-              className="w-full bg-slate-50/75 border border-slate-200/75 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 cursor-default select-none"
+              className="w-full min-w-0 box-border bg-slate-50/75 border border-slate-200/75 rounded-xl p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 cursor-default select-none"
             >
-              <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+              <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-500 font-mono tabular-nums text-sm font-semibold shrink-0">
                   {orderLabel}
                 </div>
@@ -1133,7 +1133,7 @@ export const ChaptersView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center shrink-0 self-start sm:self-center pl-13 sm:pl-0">
+              <div className="flex items-center shrink-0 self-start sm:self-center">
                 <Badge variant="neutral" size="sm">
                   {readiness.label}
                 </Badge>

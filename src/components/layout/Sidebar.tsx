@@ -7,6 +7,7 @@ import { BrandLogo } from '../brand/BrandLogo';
 import { NavIcon } from '../common/NavIcon';
 import { Badge } from '../ui/Badge';
 import { formatBoardClassLabel } from '../../utils/homeProgress';
+import { PWAInstallButton } from '../pwa/PWAInstallButton';
 
 export const Sidebar: React.FC = () => {
   const { activeSection, setActiveSection, sidebarCollapsed, toggleSidebar } = useNavigation();
@@ -114,6 +115,7 @@ export const Sidebar: React.FC = () => {
                 </span>
               </div>
             </div>
+            <PWAInstallButton />
             <button
               onClick={() => setActiveSection('profile')}
               className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
@@ -127,18 +129,21 @@ export const Sidebar: React.FC = () => {
             </button>
           </>
         ) : (
-          <button
-            onClick={() => setActiveSection('profile')}
-            className={`w-full flex justify-center py-2 rounded-lg transition-colors ${
-              isProfileActive
-                ? 'bg-blue-50 text-blue-700'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
-            title={`Profile (${boardClassLabel})`}
-            aria-label="Profile"
-          >
-            <User className="w-4 h-4" />
-          </button>
+          <>
+            <PWAInstallButton collapsed />
+            <button
+              onClick={() => setActiveSection('profile')}
+              className={`w-full flex justify-center py-2 rounded-lg transition-colors ${
+                isProfileActive
+                  ? 'bg-blue-50 text-blue-700'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+              title={`Profile (${boardClassLabel})`}
+              aria-label="Profile"
+            >
+              <User className="w-4 h-4" />
+            </button>
+          </>
         )}
       </div>
     </aside>

@@ -53,6 +53,8 @@ import {
   getRealSolidsEx3Progress,
   getRealSolidsEx4Progress,
   getRealSolidsEx5Progress,
+  getRealDataAnalysisEx1Progress,
+  getRealDataAnalysisEx2Progress,
   migrateLegacyArithmeticProgEx2Storage,
   hasLiveSubjectContent,
 } from './homeProgress';
@@ -147,6 +149,11 @@ import {
   VERIFIED_SOLIDS_EX4_QUESTIONS,
   VERIFIED_SOLIDS_EX5_QUESTIONS,
 } from '../data/cgbseClass10MathSolidsData';
+import {
+  DATA_ANALYSIS_STORAGE_KEY_PREFIX,
+  VERIFIED_DATA_ANALYSIS_EX1_QUESTIONS,
+  VERIFIED_DATA_ANALYSIS_EX2_QUESTIONS,
+} from '../data/cgbseClass10MathDataAnalysisData';
 import { submitModuleExerciseAttempt } from './exerciseStorage';
 
 class MemoryStorage implements Storage {
@@ -1820,5 +1827,53 @@ describe('homeProgress utilities', () => {
         )
       );
     }
+  });
+
+  it('persists Chapter 16 Data Analysis Exercises 1-2 under dedicated keys without affecting Ch. 15', () => {
+    assert.equal(getRealDataAnalysisEx1Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+    assert.equal(getRealDataAnalysisEx2Progress('cbse', CGBSE_CLASS_10_GRADE), null);
+
+    submitModuleExerciseAttempt(
+      SOLIDS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c15-ex5',
+      VERIFIED_SOLIDS_EX5_QUESTIONS,
+      'cgbse-g10-math-c15-ex5-q5',
+      { questionType: 'expression', answer: '70.04' }
+    );
+
+    submitModuleExerciseAttempt(
+      DATA_ANALYSIS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c16-ex1',
+      VERIFIED_DATA_ANALYSIS_EX1_QUESTIONS,
+      'cgbse-g10-math-c16-ex1-q2',
+      { questionType: 'expression', answer: '278.47' }
+    );
+    submitModuleExerciseAttempt(
+      DATA_ANALYSIS_STORAGE_KEY_PREFIX,
+      'cgbse-g10-math-c16-ex2',
+      VERIFIED_DATA_ANALYSIS_EX2_QUESTIONS,
+      'cgbse-g10-math-c16-ex2-q5',
+      { questionType: 'expression', answer: '31.56' }
+    );
+
+    const ch15Ex5 = getRealSolidsEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch16Ex1 = getRealDataAnalysisEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    const ch16Ex2 = getRealDataAnalysisEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+    assert.ok(ch15Ex5 && ch16Ex1 && ch16Ex2);
+    assert.equal(ch15Ex5.solvedCount, 1);
+    assert.equal(ch16Ex1.solvedCount, 1);
+    assert.equal(ch16Ex1.totalQuestions, 13);
+    assert.equal(ch16Ex2.solvedCount, 1);
+    assert.equal(ch16Ex2.totalQuestions, 5);
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_data_analysis_questions_cgbse-g10-math-c16-ex1'
+      )
+    );
+    assert.ok(
+      globalThis.localStorage.getItem(
+        'nieve_cgbse_g10_math_data_analysis_questions_cgbse-g10-math-c16-ex2'
+      )
+    );
   });
 });

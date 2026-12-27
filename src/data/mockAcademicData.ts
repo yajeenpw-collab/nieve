@@ -606,6 +606,28 @@ const CGBSE_TOPICS_BY_CHAPTER: Record<string, Topic[]> = {
       type: 'interactive',
     },
   ],
+  'cgbse-g10-math-c16': [
+    {
+      id: 'cgbse-g10-math-c16-ex1',
+      chapterId: 'cgbse-g10-math-c16',
+      name: 'Exercise 1: Mean, Median & Mode of Ungrouped Data',
+      description:
+        'Choosing the right measure of central tendency and calculating mean, median, and mode for ungrouped data.',
+      order: 1,
+      durationMinutes: 30,
+      type: 'interactive',
+    },
+    {
+      id: 'cgbse-g10-math-c16-ex2',
+      chapterId: 'cgbse-g10-math-c16',
+      name: 'Exercise 2: Mean, Median & Mode of Grouped Data',
+      description:
+        'Frequency distribution tables, computing mean, mode, and median for grouped classes, and drawing data conclusions.',
+      order: 2,
+      durationMinutes: 35,
+      type: 'interactive',
+    },
+  ],
 };
 
 // Strictly isolated CBSE registries (populated only with verified CBSE curriculum)
@@ -692,6 +714,7 @@ export const fetchChaptersBySubject = async (
         const isMathCh13 = id === 'cgbse-g10-math-c13';
         const isMathCh14 = id === 'cgbse-g10-math-c14';
         const isMathCh15 = id === 'cgbse-g10-math-c15';
+        const isMathCh16 = id === 'cgbse-g10-math-c16';
         const authoredTopicsCount = topicRegistry[id]?.length ?? 0;
 
         return {
@@ -730,6 +753,8 @@ export const fetchChaptersBySubject = async (
             ? 'Mathematical statements, axioms, counterexamples, logical implications, negations, and deductive proofs.'
             : isMathCh15
             ? 'Diagonals of cubes and cuboids, cylinders, cones, spheres, hemispheres, and combinations of solids.'
+            : isMathCh16
+            ? 'Mean, median, and mode for ungrouped and grouped data, frequency tables, and interpreting conclusions.'
             : `Learn about ${name}.`,
           order: i + 1,
           totalTopics: authoredTopicsCount,

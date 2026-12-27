@@ -57,6 +57,8 @@ import {
   getRealSolidsEx3Progress,
   getRealSolidsEx4Progress,
   getRealSolidsEx5Progress,
+  getRealDataAnalysisEx1Progress,
+  getRealDataAnalysisEx2Progress,
 } from '../../utils/homeProgress';
 import { AlertCircle, ArrowRight, CheckCircle2, Layers, Loader2 } from 'lucide-react';
 
@@ -424,6 +426,20 @@ export const ChaptersView: React.FC = () => {
     return getRealSolidsEx5Progress('cgbse', CGBSE_CLASS_10_GRADE);
   }, [board, selectedSubject?.id]);
 
+  const dataAnalysisEx1Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealDataAnalysisEx1Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
+  const dataAnalysisEx2Progress = useMemo(() => {
+    if (board !== 'cgbse' || selectedSubject?.id !== 'cgbse-g10-math') {
+      return null;
+    }
+    return getRealDataAnalysisEx2Progress('cgbse', CGBSE_CLASS_10_GRADE);
+  }, [board, selectedSubject?.id]);
+
   if (!selectedSubject) return null;
 
   if (loading) {
@@ -666,6 +682,14 @@ export const ChaptersView: React.FC = () => {
             readiness.isReady &&
             chapter.id === 'cgbse-g10-math-c15' &&
             Boolean(solidsEx5Progress?.hasStarted);
+          const showDataAnalysisEx1Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c16' &&
+            Boolean(dataAnalysisEx1Progress?.hasStarted);
+          const showDataAnalysisEx2Progress =
+            readiness.isReady &&
+            chapter.id === 'cgbse-g10-math-c16' &&
+            Boolean(dataAnalysisEx2Progress?.hasStarted);
 
           if (readiness.isReady) {
             return (
@@ -1056,6 +1080,22 @@ export const ChaptersView: React.FC = () => {
                       {solidsEx5Progress.isComplete
                         ? 'Ex 5 Complete'
                         : `Ex 5: ${solidsEx5Progress.solvedCount}/${solidsEx5Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showDataAnalysisEx1Progress && dataAnalysisEx1Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {dataAnalysisEx1Progress.isComplete
+                        ? 'Ex 1 Complete'
+                        : `Ex 1: ${dataAnalysisEx1Progress.solvedCount}/${dataAnalysisEx1Progress.totalQuestions} solved`}
+                    </span>
+                  )}
+                  {showDataAnalysisEx2Progress && dataAnalysisEx2Progress && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 tabular-nums whitespace-nowrap">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      {dataAnalysisEx2Progress.isComplete
+                        ? 'Ex 2 Complete'
+                        : `Ex 2: ${dataAnalysisEx2Progress.solvedCount}/${dataAnalysisEx2Progress.totalQuestions} solved`}
                     </span>
                   )}
                   <Badge variant="brand" size="sm">

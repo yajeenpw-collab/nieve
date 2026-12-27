@@ -248,6 +248,10 @@ export const PolynomialsExerciseView: React.FC<PolynomialsExerciseViewProps> = (
       ? 'Surface Area & Volume of Spheres'
       : topic.id === 'cgbse-g10-math-c15-ex5'
       ? 'Combination of Solids'
+      : topic.id === 'cgbse-g10-math-c16-ex1'
+      ? 'Mean, Median & Mode of Ungrouped Data'
+      : topic.id === 'cgbse-g10-math-c16-ex2'
+      ? 'Mean, Median & Mode of Grouped Data'
       : null;
 
   const solvedCount = useMemo(() => {

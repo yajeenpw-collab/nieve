@@ -85,6 +85,10 @@ import {
   VERIFIED_SOLIDS_EX4_QUESTIONS,
   VERIFIED_SOLIDS_EX5_QUESTIONS,
 } from './cgbseClass10MathSolidsData';
+import {
+  VERIFIED_DATA_ANALYSIS_EX1_QUESTIONS,
+  VERIFIED_DATA_ANALYSIS_EX2_QUESTIONS,
+} from './cgbseClass10MathDataAnalysisData';
 
 test('CBSE and CGBSE remain strictly isolated across Classes 1-12 and all streams', async () => {
   const streams = ['science', 'commerce', 'humanities'] as const;
@@ -156,10 +160,11 @@ test('Chapters have deterministic totalTopics (no Math.random) and order-indepen
   assert.equal(run1[12].id, 'cgbse-g10-math-c13');
   assert.equal(run1[13].id, 'cgbse-g10-math-c14');
   assert.equal(run1[14].id, 'cgbse-g10-math-c15');
-  assert.notEqual(run1[15].id, 'cgbse-g10-math-c16');
+  assert.equal(run1[15].id, 'cgbse-g10-math-c16');
+  assert.equal(run1.length, 16);
   assert.equal(
     buildStableChapterId('cgbse-g10-math', 'Data Analysis'),
-    run1[15].id
+    'cgbse-g10-math-c16'
   );
   // Unicode titles also produce deterministic IDs
   assert.equal(
@@ -2950,4 +2955,143 @@ test('All 48 verified Chapter 15 Surface Area and Volume of Solids questions eva
     evaluateExerciseQuestion(ex5Q5, { questionType: 'expression', answer: '70.04' }),
     { isCorrect: true, answerCorrect: true }
   );
+});
+
+test('All 18 verified Chapter 16 Data Analysis questions evaluate accurately via evaluateExerciseQuestion', () => {
+  const ex1 = VERIFIED_DATA_ANALYSIS_EX1_QUESTIONS;
+  const ex2 = VERIFIED_DATA_ANALYSIS_EX2_QUESTIONS;
+  assert.equal(ex1.length, 13);
+  assert.equal(ex2.length, 5);
+
+  const allQuestions = [...ex1, ...ex2];
+  assert.equal(allQuestions.length, 18);
+
+  for (const q of allQuestions) {
+    assert.ok(q.steps && q.steps.length >= 2, `Expected step-by-step solution for ${q.id}`);
+    if (q.questionType === 'mcq') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: q.correctOptionId,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} correct option to pass`);
+      const wrongOpt = q.options.find((opt) => opt.id !== q.correctOptionId);
+      assert.ok(wrongOpt, `Expected distractor option for ${q.id}`);
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'mcq',
+        selectedOptionId: wrongOpt.id,
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} distractor option to fail`);
+    } else if (q.questionType === 'expression') {
+      const correct = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: q.expectedAnswer,
+      });
+      assert.equal(correct.isCorrect, true, `Expected ${q.id} (${q.expectedAnswer}) to pass`);
+      if (q.alternateExpectedAnswers) {
+        for (const alt of q.alternateExpectedAnswers) {
+          const altRes = evaluateExerciseQuestion(q, {
+            questionType: 'expression',
+            answer: alt,
+          });
+          assert.equal(altRes.isCorrect, true, `Expected ${q.id} alternate (${alt}) to pass`);
+        }
+      }
+      const wrong = evaluateExerciseQuestion(q, {
+        questionType: 'expression',
+        answer: '999999',
+      });
+      assert.equal(wrong.isCorrect, false, `Expected ${q.id} wrong answer to fail`);
+    } else {
+      assert.fail(`Unexpected question type ${q.questionType} in ${q.id}`);
+    }
+  }
+
+  const byId = (list: typeof allQuestions, id: string) => {
+    const found = list.find((item) => item.id === id);
+    assert.ok(found, `Missing question ${id}`);
+    return found;
+  };
+
+  // Explicit check: Ex 1 Q1(i) = Mode
+  const q1i = byId(ex1, 'cgbse-g10-math-c16-ex1-q1-1');
+  assert.equal(q1i.questionType, 'mcq');
+  assert.equal(q1i.options.find((o) => o.id === q1i.correctOptionId)?.text, 'Mode');
+
+  // Explicit check: Ex 1 Q1(v) = None of these (guide error fix)
+  const q1v = byId(ex1, 'cgbse-g10-math-c16-ex1-q1-5');
+  assert.equal(q1v.questionType, 'mcq');
+  assert.equal(q1v.options.find((o) => o.id === q1v.correctOptionId)?.text, 'None of these');
+
+  // Explicit check: Ex 1 Q2 = 278.47
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(ex1, 'cgbse-g10-math-c16-ex1-q2'), {
+      questionType: 'expression',
+      answer: '278.47',
+    }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Explicit check: Ex 1 Q4 accepts 29.2 and 29.20
+  const ex1Q4 = byId(ex1, 'cgbse-g10-math-c16-ex1-q4');
+  for (const val of ['29.2', '29.20', '₹29.20']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex1Q4, { questionType: 'expression', answer: val }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Explicit check: Ex 1 Q6 = 35.75, Q7 = 1269
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(ex1, 'cgbse-g10-math-c16-ex1-q6'), {
+      questionType: 'expression',
+      answer: '35.75',
+    }),
+    { isCorrect: true, answerCorrect: true }
+  );
+  assert.deepEqual(
+    evaluateExerciseQuestion(byId(ex1, 'cgbse-g10-math-c16-ex1-q7'), {
+      questionType: 'expression',
+      answer: '1269',
+    }),
+    { isCorrect: true, answerCorrect: true }
+  );
+
+  // Explicit check: Ex 2 Q2 accepts 136.67, 410/3, and 136.66
+  const ex2Q2 = byId(ex2, 'cgbse-g10-math-c16-ex2-q2');
+  for (const val of ['136.67', '410/3', '136.66']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex2Q2, { questionType: 'expression', answer: val }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Explicit check: Ex 2 Q3 accepts 69.43, 486/7, and 69.42, and uses 45–55% (not 45–5%)
+  const ex2Q3 = byId(ex2, 'cgbse-g10-math-c16-ex2-q3');
+  assert.equal(ex2Q3.questionType, 'expression');
+  for (const val of ['69.43', '486/7', '69.42']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex2Q3, { questionType: 'expression', answer: val }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+  assert.ok(ex2Q3.solutionWorking?.includes('45–55%'));
+  assert.equal(ex2Q3.solutionWorking?.includes('45–5%'), false);
+
+  // Explicit check: Ex 2 Q4 accepts 35.375, 35.38, and 35.37
+  const ex2Q4 = byId(ex2, 'cgbse-g10-math-c16-ex2-q4');
+  for (const val of ['35.375', '35.38', '35.37', '283/8']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex2Q4, { questionType: 'expression', answer: val }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
+
+  // Explicit check: Ex 2 Q5 accepts 31.56 and 31.5625
+  const ex2Q5 = byId(ex2, 'cgbse-g10-math-c16-ex2-q5');
+  for (const val of ['31.56', '31.5625', '505/16']) {
+    assert.deepEqual(
+      evaluateExerciseQuestion(ex2Q5, { questionType: 'expression', answer: val }),
+      { isCorrect: true, answerCorrect: true }
+    );
+  }
 });
